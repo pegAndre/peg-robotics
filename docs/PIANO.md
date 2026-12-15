@@ -1,6 +1,6 @@
 # Piano di lavoro Peg Robotics
 
-> Stato: **bozza v0.2** (15 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D**. Budget, compiti precisi e hardware disponibile dipendono dalle domande in fondo.
+> Stato: **bozza v0.3** (15 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D**, con architettura modulare per portare avanti sia ruote sia bipede (vedi sotto).
 
 ## Obiettivo
 
@@ -36,6 +36,37 @@ Un mix tra B e A: il **carattere** di Microduck con la **mobilita'** di un robot
 - **Budget indicativo**: 500-1.000 EUR per la prima versione.
 
 Perche' non bipede puro: un bipede di 30-40 cm cammina piano, cade su tappeti e soglie e ha poca autonomia, quindi aiuta poco. Con le ruote si tiene tutto il carattere (che sta nella testa, negli occhi e nei movimenti) e si guadagna l'utilita'.
+
+## Le 3 attivita' quotidiane proposte per l'MVP
+
+1. **Buongiorno e routine.** La mattina ti viene incontro, ti saluta, dice meteo e impegni del giorno, ricorda farmaci/acqua/pause e chiede conferma ("fatto?"). La sera ripassa cosa resta da fare.
+2. **Giro di guardia della casa.** Quando esci o prima di dormire fa un giro: controlla luci accese, finestre aperte, fornelli, porta d'ingresso, e ti manda un riepilogo con foto sul telefono. Puo' farlo anche a comando da fuori casa.
+3. **"Dove ho lasciato...?"** Durante i giri memorizza dove vede gli oggetti abituali (chiavi, occhiali, telefono, telecomando, portafoglio). Quando chiedi, ti dice dov'erano l'ultima volta e ti accompagna li'.
+
+Tutte e tre sfruttano il carattere (saluti, sguardo, animazioni) e richiedono solo camera, voce e mobilita' su un piano: niente braccio nell'MVP.
+
+## Ruote e bipede insieme: architettura modulare
+
+Portare avanti entrambe le forme non e' sbagliato, a patto di non costruire due robot da zero. Il robot si divide in due moduli:
+
+- **Testa / cervello (comune)**: computer di bordo, camera, microfono, speaker, display occhi, collo a servo, tutto il software (voce, LLM, percezione, personalita'). Si sviluppa una volta sola.
+- **Corpo (intercambiabile)**: stesso connettore meccanico ed elettrico e stessa interfaccia software ("muoviti con velocita' v, gira di w").
+  - **Corpo a ruote**: per l'utilita' quotidiana. Si costruisce per primo.
+  - **Corpo bipede**: per il fascino tipo Microduck. Si sviluppa **prima solo in simulazione** (MuJoCo, riusando il lavoro open source su Microduck / Open Duck), poi si costruisce quando la camminata in sim e' solida.
+
+Ordine: testa -> corpo a ruote -> bipede in sim in parallelo -> bipede reale. Cosi' il lavoro sul bipede non rallenta l'MVP.
+
+## Budget a tappe
+
+Budget non ancora fissato, quindi si procede a tappe e si decide prima di ogni acquisto:
+
+| Tappa | Cosa | Stima |
+|---|---|---|
+| 1 | Testa/cervello (Raspberry Pi 5 o Jetson se gia' disponibile, camera, mic, speaker, display, 3-4 servo) | 150-300 EUR |
+| 2 | Corpo a ruote (motori con encoder, driver, batteria, lidar economico, base di ricarica) | 200-400 EUR |
+| 3 | Corpo bipede (circa 10-14 servo tipo Feetech STS3215, IMU, batteria) | 250-450 EUR |
+
+Hardware gia' disponibile secondo Andrea: stampante 3D, GPU NVIDIA, Raspberry o Jetson, saldatore. Competenze: Python, elettronica, CAD e ML a buon livello.
 
 ## Fasi e milestone
 
@@ -108,8 +139,8 @@ robot/      software di bordo (controllo, percezione, voce)
 
 ## Domande aperte per Andrea (Fase 0)
 
-1. Quali 3 cose concrete vorresti che il robot facesse per te ogni giorno?
-2. ~~Ruote o bipede?~~ Risposta: un mix (ipotesi D). In casa ci sono scale o soglie alte?
-3. Che budget hai in mente per la prima versione?
-4. Cosa hai gia': stampante 3D, PC con GPU NVIDIA, Raspberry Pi o Jetson, attrezzi per saldare?
-5. Quanto sei a tuo agio con Python, elettronica, CAD e machine learning?
+1. ~~Quali 3 cose concrete?~~ Proposte sopra, da confermare.
+2. ~~Ruote o bipede?~~ Risposta: un mix (ipotesi D). Scale o soglie: da verificare; il corpo a ruote parte per un solo piano.
+3. Budget: non ancora definito, si procede a tappe (vedi tabella).
+4. Hardware: si', disponibile. Da precisare: modello di GPU e se e' Raspberry Pi 5 o Jetson.
+5. Competenze: abbastanza su tutto.
