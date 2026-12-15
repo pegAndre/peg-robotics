@@ -4,7 +4,7 @@
 
 ## 1. Visione
 
-Una "papera di casa": simpatica come Microduck, utile ogni giorno. Una **testa/cervello** comune (percezione, voce, personalita') si aggancia a un **corpo a ruote** (MVP, utilita') o a un **corpo bipede** (fascino, prima solo in simulazione).
+Una "scimmietta di casa": simpatica come Microduck, utile ogni giorno. Una **testa/cervello** comune (percezione, voce, personalita') si aggancia a un **corpo a ruote** (MVP, utilita') o a un **corpo bipede** (fascino, prima solo in simulazione).
 
 ## 2. Casi d'uso (scenari)
 
@@ -36,7 +36,9 @@ Criteri di accettazione:
 - Occhi animati su display, con almeno 6 espressioni (felice, curioso, assonnato, triste, sorpreso, concentrato).
 - Collo con almeno 3 gradi di liberta' (sì, no, inclinazione), segue il volto di chi parla.
 - Voce propria in italiano, risposta vocale entro 2 secondi dalla fine della domanda.
-- Movimento "dondolante" durante gli spostamenti (corpo a ruote).
+- Orecchie mobili (1 servo piccolo ciascuna o 1 servo per entrambe) per esprimere attenzione e umore.
+- Due braccine espressive con almeno 2 gradi di liberta' ciascuna (salutare, indicare l'oggetto trovato in UC3); nell'MVP senza presa.
+- Movimento "dondolante" da scimmietta durante gli spostamenti (corpo a ruote).
 
 ## 4. Requisiti tecnici
 

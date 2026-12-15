@@ -1,6 +1,6 @@
 # Piano di lavoro Peg Robotics
 
-> Stato: **bozza v0.3** (15 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D**, con architettura modulare per portare avanti sia ruote sia bipede (vedi sotto).
+> Stato: **bozza v0.4** (15 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D**, con architettura modulare per portare avanti sia ruote sia bipede (vedi sotto).
 
 ## Obiettivo
 
@@ -25,14 +25,14 @@ Principi:
 | Contro | Non sale le scale | Poco utile fisicamente, autonomia breve, cammino fragile | Il piu' difficile e costoso |
 | Budget indicativo | 400-900 EUR | 300-600 EUR | 900-1.800 EUR |
 
-### D. "Papera di casa": simpatica e utile (direzione scelta)
+### D. "Scimmietta di casa": simpatica e utile (direzione scelta)
 
 Un mix tra B e A: il **carattere** di Microduck con la **mobilita'** di un robot su ruote.
 
-- **Corpo e personalita'**: testa e collo espressivi (3-4 servo: annuisce, inclina la testa, "guarda" chi parla), occhi animati su un piccolo display, antenne o ali mobili, suoni e voce propri. Le animazioni si progettano e si provano in MuJoCo, come per Microduck.
+- **Corpo e personalita'**: testa e collo espressivi (3-4 servo: annuisce, inclina la testa, "guarda" chi parla), grandi occhi animati su due display rotondi, orecchie mobili, due braccine espressive (salutano, indicano, gesticolano) ed eventualmente una coda, suoni e voce propri. Personaggio: scimmietta curiosa e affettuosa (scelta di Andrea al posto della papera). Le animazioni si progettano e si provano in MuJoCo, come per Microduck.
 - **Mobilita'**: base a ruote stabile che "dondola" quando si muove, per dare l'effetto camminata senza la fragilita' del bipede. Va in tutte le stanze dello stesso piano e torna da sola alla base di ricarica.
 - **Utilita' quotidiana** (esempi da confermare): ti saluta e ti ricorda impegni e routine, giro di controllo della casa, cerca oggetti ("dove sono le chiavi?"), comandi domotica, trasporta piccoli oggetti in un vano sul dorso.
-- **Upgrade futuri**: un piccolo braccio/becco prensile (verso C) e, come sfida avanzata, gambe con ruote ai piedi (*wheel-legged*) che bilanciano con una policy RL allenata in MuJoCo: il massimo del "simpatico + utile".
+- **Upgrade futuri**: mani prensili sulle braccine (verso C: la forma da scimmietta si presta in modo naturale a manipolare oggetti) e, come sfida avanzata, gambe con ruote ai piedi (*wheel-legged*) che bilanciano con una policy RL allenata in MuJoCo: il massimo del "simpatico + utile".
 - **Budget indicativo**: 500-1.000 EUR per la prima versione.
 
 Perche' non bipede puro: un bipede di 30-40 cm cammina piano, cade su tappeti e soglie e ha poca autonomia, quindi aiuta poco. Con le ruote si tiene tutto il carattere (che sta nella testa, negli occhi e nei movimenti) e si guadagna l'utilita'.

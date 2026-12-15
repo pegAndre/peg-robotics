@@ -32,6 +32,7 @@ L'AI HAT+ 2 si puo' comprare in un secondo momento: per i primi test della testa
 | 5 | Speaker + amplificatore | 1 | Speaker 3 W + modulo MAX98357A I2S | 8-15 EUR | |
 | 6 | Display occhi | 1-2 | Display rotondo 1,28" GC9A01 (x2) o OLED/LCD 2" | 10-25 EUR | due occhi rotondi = piu' espressivo |
 | 7 | Servo collo | 3-4 | Feetech STS3215 (stessi di Microduck e LeRobot SO-101) | 15-25 EUR cad. | servo seriali con encoder magnetico e feedback |
+| 7b | Servo orecchie e braccine | 2 + 4 | Micro servo seriali (es. Feetech SCS0009) per orecchie, STS3215 o SCS per braccine | 40-90 EUR | look da scimmietta; le braccine si montano sul busto |
 | 8 | Scheda driver servo | 1 | Waveshare Bus Servo Adapter (o simile) | 10-15 EUR | collega i servo via USB/UART |
 | 9 | IMU | 1 | BNO085 / BNO055 | 15-30 EUR | serve anche al corpo bipede |
 | 10 | Alimentazione testa | 1 | Step-down 5 V 5 A + 7,4 V per i servo | 15-25 EUR | in tappa 1 da alimentatore da banco o batteria temporanea |
@@ -39,7 +40,7 @@ L'AI HAT+ 2 si puo' comprare in un secondo momento: per i primi test della testa
 | 12 | Struttura stampata 3D | - | PLA/PETG, viteria M2/M3, cuscinetti | 20-30 EUR | progettata in Fusion |
 | 13 | Cavi e connettori | - | JST, XT30, cavi servo | 10-15 EUR | |
 
-**Totale stimato tappa 1**: circa **330-500 EUR** con Pi 5 e AI HAT+ 2, oppure circa **200-350 EUR** rimandando l'AI HAT+ 2.
+**Totale stimato tappa 1** (orecchie e braccine incluse): circa **370-590 EUR** con Pi 5 e AI HAT+ 2, oppure circa **240-440 EUR** rimandando l'AI HAT+ 2.
 
 ## Prossimi passi
 1. Andrea ordina Raspberry Pi 5 8 GB, camera e 4 servo STS3215 per iniziare i test del collo.
