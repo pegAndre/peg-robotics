@@ -17,8 +17,12 @@ Prime immagini di concept del robot (15 dicembre 2026), generate con IA (ElevenL
 | `10-bipede-testa.png` | **Scimmietta bipede**: dettaglio testa e collo |
 | `11-bipede-cammina-scatola.png` | **Scimmietta bipede**: cammina in salotto portando una scatola |
 | `12-bipede-raccoglie.png` | **Scimmietta bipede**: accovacciata mentre raccoglie una pallina da terra |
+| `13-tre-facce-affiancate.png` | **v3**: busto più sottile e robusto (telaio in alluminio), braccia e gambe più grandi, con le 3 facce a confronto |
+| `14-faccia-A.png` | **Faccia A, visiera**: un unico display curvo dietro vetro scuro, camera al centro, muso crema con griglia altoparlante |
+| `15-faccia-B.png` | **Faccia B, scimpanzé**: arcata sopraccigliare, occhi a display incassati, muso grande con narici e bocca |
+| `16-faccia-C.png` | **Faccia C, occhi-telecamera**: due telecamere stereo come occhi, con anello LED animato come iride |
 | `03-dettaglio-testa.png` | Dettaglio della testa: occhi su display rotondi, camera, microfoni, becco, antennine, giunto del collo |
 
-I render 05-08 sono fatti in Blender (Cycles) con il modello 3D procedurale `3d/scimmietta_blender.py` (altezza circa 66 cm, due braccia con pinze a tre dita, base a 3 ruote omnidirezionali). I render 09-12 usano `3d/scimmietta_bipede_blender.py` (scene `studio`, `head`, `room`, `pick`). Per rifarli: `pip install bpy` (Python 3.11), poi `python scimmietta_blender.py --scene studio|head|room|reach --out file.png` (l'immagine degli occhi `eye.png` va in `/tmp/render/`).
+I render 05-08 sono fatti in Blender (Cycles) con il modello 3D procedurale `3d/scimmietta_blender.py` (altezza circa 66 cm, due braccia con pinze a tre dita, base a 3 ruote omnidirezionali). I render 13-16 usano `3d/scimmietta_v3_blender.py` (scene `lineup`, `face --face A|B|C`, `full`). I render 09-12 usano `3d/scimmietta_bipede_blender.py` (scene `studio`, `head`, `room`, `pick`). Per rifarli: `pip install bpy` (Python 3.11), poi `python scimmietta_blender.py --scene studio|head|room|reach --out file.png` (l'immagine degli occhi `eye.png` va in `/tmp/render/`).
 
 Da fare: foto IA della scimmietta (render prodotto, in casa, dettaglio testa), poi base di ricarica e variante bipede. Bloccate oggi dal limite giornaliero del piano gratuito.
