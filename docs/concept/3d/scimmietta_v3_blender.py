@@ -370,8 +370,21 @@ def build_robot(arms='relax', legs='stand', face='A', scale=0.62, head_rot=(math
     piv.rotation_euler = head_rot
     piv.location = (0, 0, 0.525)
     piv.scale = (0.78, 0.78, 0.78)
-    SH = {sx: Vector((sx * 0.085, 0, 0.44)) for sx in (-1, 1)}
-    if arms == 'relax':
+    M = Matrix.Identity(4)
+    if legs == 'crouch':
+        piv0 = Vector((0, 0, 0.225))
+        M = Matrix.Translation((0, 0, -0.07)) @ Matrix.Translation(piv0) @ Matrix.Rotation(math.radians(40), 4, 'X') @ Matrix.Translation(-piv0)
+        for o in [o for o in bpy.data.objects if o not in start and o.parent is None]:
+            o.matrix_world = M @ o.matrix_world
+    SH = {sx: M @ Vector((sx * 0.085, 0, 0.44)) for sx in (-1, 1)}
+    if arms == 'pick':
+        S = SH[1]; E = S + Vector((0.035, -0.06, -0.1)); W = E + Vector((-0.02, -0.04, -0.1))
+        arm(1, S, E, W, (0, -0.25, -1))
+        tip = W + Vector((0, -0.25, -1)).normalized() * 0.08
+        sphere(tip + Vector((0, 0, -0.014)), (0.024, 0.024, 0.024), mat('toy', (0.6, 0.05, 0.03), rough=0.35, coat=0.5))
+        S = SH[-1]; E = S + Vector((-0.04, 0.02, -0.095)); W = E + Vector((-0.005, 0.06, -0.07))
+        arm(-1, S, E, W, (0, 0.3, -1))
+    elif arms == 'relax':
         for sx in (-1, 1):
             S = SH[sx]; E = S + Vector((sx * 0.03, -0.015, -0.1)); W = E + Vector((sx * 0.0, -0.05, -0.08))
             arm(sx, S, E, W, (sx * -0.15, -0.45, -1))
@@ -383,7 +396,10 @@ def build_robot(arms='relax', legs='stand', face='A', scale=0.62, head_rot=(math
     else:  # swing
         arm(1, SH[1], (0.115, 0.06, 0.36), (0.12, 0.09, 0.27), (0.05, 0.35, -1))
         arm(-1, SH[-1], (-0.12, -0.07, 0.37), (-0.11, -0.15, 0.31), (0.1, -1, -0.5))
-    if legs == 'walk':
+    if legs == 'crouch':
+        for sx in (-1, 1):
+            leg(sx, (sx * 0.06, 0, 0.155), (sx * 0.072, -0.085, 0.105), (sx * 0.066, 0.0, 0.054))
+    elif legs == 'walk':
         leg(1, (0.06, 0, 0.225), (0.065, -0.085, 0.16), (0.064, -0.06, 0.08), foot_pitch=math.radians(-12))
         leg(-1, (-0.06, 0, 0.225), (-0.066, -0.005, 0.135), (-0.064, 0.055, 0.054), foot_pitch=0)
     else:
@@ -462,6 +478,80 @@ def studio():
     area((0.5, 1.0, 1.2), (0, 0, 0.45), 0.5, 90)            # rim
     area((0, -0.2, 2.2), (0, 0, 0), 2.0, 40)                # top
 
+def room_env():
+    # wooden floor
+    bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, 0))
+    fl = bpy.context.active_object
+    wm = bpy.data.materials.new('wood')
+    try:
+        wm.use_nodes = True
+    except Exception:
+        pass
+    nt = wm.node_tree; p = nt.nodes.get('Principled BSDF')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    brick = nt.nodes.new('ShaderNodeTexBrick')
+    brick.inputs['Scale'].default_value = 1.0
+    brick.inputs['Brick Width'].default_value = 1.2
+    brick.inputs['Row Height'].default_value = 0.16
+    brick.inputs['Mortar Size'].default_value = 0.002
+    brick.inputs['Color1'].default_value = (0.30, 0.16, 0.07, 1)
+    brick.inputs['Color2'].default_value = (0.38, 0.21, 0.10, 1)
+    brick.inputs['Mortar'].default_value = (0.08, 0.04, 0.02, 1)
+    brick.offset = 0.37
+    nt.links.new(tc.outputs['Object'], brick.inputs['Vector'])
+    wave = nt.nodes.new('ShaderNodeTexWave'); wave.inputs['Scale'].default_value = 6; wave.inputs['Distortion'].default_value = 8
+    wave.bands_direction = 'Y'
+    nt.links.new(tc.outputs['Object'], wave.inputs['Vector'])
+    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
+    mix.inputs['Factor'].default_value = 0.35
+    nt.links.new(brick.outputs['Color'], mix.inputs[6]); nt.links.new(wave.outputs['Color'], mix.inputs[7])
+    nt.links.new(mix.outputs[2], p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value = 0.35
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.2
+    nt.links.new(brick.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
+    fl.data.materials.append(wm)
+    # back wall + baseboard
+    box((0, 1.4, 1.4), (8, 0.05, 2.8), mat('wall', (0.78, 0.74, 0.68), rough=0.9), bevel=0)
+    box((0, 1.37, 0.05), (8, 0.02, 0.1), mat('base', (0.85, 0.84, 0.8), rough=0.5), bevel=0.002)
+    # side wall with window opening (light comes through)
+    box((-2.0, 0, 1.4), (0.05, 6, 2.8), mat('wall2', (0.8, 0.76, 0.7), rough=0.9), bevel=0)
+    # low wooden table behind-right where the box goes
+    tw = mat('tablewood', (0.2, 0.1, 0.04), rough=0.4)
+    box((0.55, 0.35, 0.42), (0.7, 0.45, 0.035), tw, bevel=0.004)
+    for dx in (-0.31, 0.31):
+        for dy in (-0.18, 0.18):
+            box((0.55 + dx, 0.35 + dy, 0.2), (0.035, 0.035, 0.4), tw, bevel=0.003)
+    # pot plant on table
+    cyl((0.75, 0.42, 0.5), 0.06, 0.13, mat('pot', (0.75, 0.72, 0.66), rough=0.6), bevel=0.004)
+    leaf = mat('leaf', (0.05, 0.22, 0.05), rough=0.45)
+    for k in range(14):
+        a = k * 2.4
+        L = 0.12 + (k % 4) * 0.03
+        base = Vector((0.75, 0.42, 0.56))
+        tip = base + Vector((math.cos(a) * 0.08, math.sin(a) * 0.08, L))
+        link(base, tip, 0.003, leaf)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1, location=tip)
+        o = bpy.context.active_object; o.scale = (0.035, 0.012, 0.05)
+        o.rotation_euler = (0.4, 0, a); assign(smooth(o), leaf)
+    # rug
+    box((-0.2, -0.2, 0.004), (1.6, 1.1, 0.008), mat('rug', (0.28, 0.25, 0.21), rough=1.0), bevel=0.003)
+    # sofa hint at left back
+    sofa = mat('sofa', (0.22, 0.28, 0.33), rough=0.9)
+    box((-1.2, 1.0, 0.22), (1.6, 0.6, 0.36), sofa, bevel=0.06)
+    box((-1.2, 1.25, 0.5), (1.6, 0.18, 0.5), sofa, bevel=0.06)
+    world((0.85, 0.9, 1.0), 0.35)
+    # window light (sun + big area from left)
+    bpy.ops.object.light_add(type='SUN', location=(0, 0, 3))
+    sun = bpy.context.active_object; sun.data.energy = 3.5; sun.data.angle = math.radians(3)
+    sun.data.color = (1.0, 0.92, 0.8)
+    sun.rotation_euler = Vector((0, 0, -1)).rotation_difference(Vector((1.0, 0.35, -0.55)).normalized()).to_euler()
+    area((-1.9, -0.2, 1.2), (0, 0, 0.3), 1.8, 350, (1, 0.95, 0.88))
+    area((0.8, -1.6, 1.4), (0, 0, 0.3), 1.5, 80, (0.9, 0.95, 1))
+    # wall needs a hole for the sun: just hide side wall from camera rays is complex; remove side wall instead
+    for o in list(scn.objects):
+        if o.data and hasattr(o.data, 'materials') and o.data.materials and o.data.materials[0] and o.data.materials[0].name == 'wall2':
+            bpy.data.objects.remove(o)
+
 if SCENE == 'lineup':
     for i, f in enumerate('ABC'):
         build_robot('relax', 'stand', f, offset=((i - 1) * 0.3, 0, 0), yaw=math.radians((1 - i) * 8), head_rot=(math.radians(4), 0, math.radians(8 - (i - 1) * 6)))
@@ -471,6 +561,14 @@ elif SCENE == 'face':
     build_robot('relax', 'stand', FACE, head_rot=(math.radians(4), 0, math.radians(14)))
     studio()
     camera((0.27, -0.58, 0.38), (0.0, -0.01, 0.345), 62, fstop=4, focus=0.6)
+elif SCENE == 'room':
+    build_robot('carry', 'walk', FACE, head_rot=(math.radians(14), math.radians(-4), math.radians(12)))
+    room_env()
+    camera((0.5, -0.85, 0.21), (0.03, 0.0, 0.2), 35, fstop=2.8, focus=0.97)
+elif SCENE == 'pick':
+    build_robot('pick', 'crouch', FACE, head_rot=(0, 0, math.radians(8)))
+    room_env()
+    camera((0.42, -0.72, 0.17), (0.0, -0.05, 0.13), 40, fstop=2.8, focus=0.8)
 elif SCENE == 'full':
     build_robot('swing', 'walk', FACE, head_rot=(math.radians(4), math.radians(-4), math.radians(18)))
     studio()
