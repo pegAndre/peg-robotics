@@ -89,10 +89,13 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 - **Milestone M0**: `docs/REQUISITI.md` approvato da Andrea, con 3 casi d'uso scritti come scenari. **Completata (bozza 1.0).**
 
 ### Fase 1. Architettura, hardware e BOM (2-3 settimane)
+- **Si parte dall'immagine di riferimento approvata da Andrea.**
+- **Studio di fattibilita' ingegneristico** (`docs/FATTIBILITA.md`): bilancio di massa per ogni parte, calcolo delle coppie a ogni giunto (statico e in camminata, accovacciata e rialzata da terra) confrontato con i servo candidati, centro di massa e stabilita', bilancio energetico e autonomia, budget di calcolo a bordo, rischi principali con piano B. Esito: fattibile / fattibile con modifiche / non fattibile.
+- **Piano di approvvigionamento** (`hardware/ACQUISTI.md`): per ogni pezzo fornitore consigliato in Europa con link e prezzo, alternative, tempi di consegna; elenco delle parti da stampare in 3D con materiale, impostazioni e tempo di stampa; ordine di acquisto a tappe (prima i pezzi per una gamba di prova).
 - Architettura a blocchi: computer di bordo (Raspberry Pi 5 + AI HAT+ 2, o scheda piu' leggera tipo Microduck), microcontrollore per motori (ESP32 / RP2040), motori o servo (es. Feetech STS3215 come Microduck/LeRobot), IMU, camera, microfono array, speaker, batteria e BMS.
 - Scelta di cosa gira a bordo e cosa su PC/cloud (LLM, riconoscimento).
 - CAD della struttura (Fusion), parti stampabili in 3D.
-- **Milestone M1**: `hardware/BOM.md` con prezzi e link, schema elettrico, primo CAD; costo totale entro budget.
+- **Milestone M1**: studio di fattibilita' con esito positivo, `hardware/BOM.md` e `hardware/ACQUISTI.md` con fornitori e link, schema elettrico, primo CAD; costo totale entro budget.
 
 ### Fase 2. Simulazione (3-4 settimane, in parallelo agli ordini)
 - Modello MJCF/URDF del robot esportato dal CAD (masse, inerzie, attuatori realistici).
