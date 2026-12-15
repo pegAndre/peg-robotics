@@ -1,4 +1,4 @@
-# BOM: testa / cervello e braccia (tappe 1 e 1b)
+# BOM: scimmietta bipede (testa, gambe, braccia)
 
 > Versione 0.1 (15 dicembre 2026). **Prezzi indicativi**, da verificare al momento dell'acquisto: nel 2026 i prezzi di Raspberry Pi sono aumentati per la crisi delle memorie DRAM. Le voci gia' in possesso di Andrea non vanno ricomprate.
 
@@ -42,22 +42,43 @@ L'AI HAT+ 2 si puo' comprare in un secondo momento: per i primi test della testa
 
 **Totale stimato tappa 1** (testa con orecchie): circa **345-525 EUR** con Pi 5 e AI HAT+ 2, oppure circa **215-375 EUR** rimandando l'AI HAT+ 2.
 
-## Busto e braccia (tappa 1b)
+## Gambe (tappa 2)
 
-Due braccia ispirate al **SO-101 di LeRobot** (open source, 5 gradi di liberta' + pinza, servo STS3215), adattate all'aspetto da scimmietta, piu' due braccia "leader" economiche per insegnare i movimenti in teleoperazione.
+Gambe a 5 gradi di liberta' ciascuna (anca imbardata, rollio, beccheggio, ginocchio, caviglia), stessa impostazione di Microduck / Open Duck Mini, scalata per un robot di 35-45 cm e 2-3 kg.
 
 | # | Componente | Q.ta' | Esempio | Prezzo indicativo | Note |
 |---|---|---|---|---|---|
-| 14 | Servo braccia "follower" | 12 | Feetech STS3215 12 V 30 kg.cm | 20-30 EUR cad. (240-360 EUR) | versione 12 V per piu' coppia |
-| 15 | Servo braccia "leader" | 12 | Feetech STS3215 7,4 V | 15-20 EUR cad. (180-240 EUR) | solo per insegnare, restano sul banco |
-| 16 | Driver bus servo | 2 | Waveshare Bus Servo Adapter | 20-30 EUR | uno per coppia follower/leader |
-| 17 | Camera sul polso | 2 | Modulo camera USB piccolo grandangolare | 30-50 EUR | aiuta molto le policy di presa |
-| 18 | Pinze / dita | 2 | stampate 3D in TPU + PETG | 5-10 EUR | punte morbide antiscivolo |
-| 19 | Struttura busto e braccia | - | PETG, cuscinetti, viteria | 30-50 EUR | |
+| 14 | Servo gambe | 10 (+2 di scorta) | Feetech STS3215 12 V 30 kg.cm | 20-30 EUR cad. (240-360 EUR) | coppia da verificare in simulazione: se non basta per anca e ginocchio si passa a servo piu' forti (es. Feetech STS3250 / HLS) |
+| 15 | IMU corpo | 1 | BNO085 sul bacino | 15-30 EUR | la seconda IMU e' quella della testa |
+| 16 | Sensori di contatto piedi | 4 | microswitch o FSR | 5-15 EUR | sapere quando il piede tocca terra |
+| 17 | Batteria | 1-2 | Li-ion 3S o 4S 2.500-3.500 mAh + BMS | 35-60 EUR | portata in basso nel bacino per stabilita' |
+| 18 | Base di ricarica | 1 | contatti a molla + alimentatore | 15-25 EUR | il robot si "siede" sopra |
+| 19 | Sensore di distanza | 1 | ToF 8x8 (VL53L8CX) | 15-25 EUR | come Microduck, per ostacoli vicini |
+| 20 | Struttura gambe | - | PETG/nylon caricato carbonio, cuscinetti, viteria, piedi in TPU | 30-50 EUR | deve sopportare le cadute |
 
-**Totale stimato tappa 1b**: circa **500-740 EUR**.
+**Totale stimato tappa 2**: circa **355-565 EUR** (budget di piano 300-450 EUR se si usano servo gia' acquistati per i test).
+
+## Braccia leggere (tappa 3)
+
+Due braccia corte da scimmietta, 4 gradi di liberta' + pinza a tre dita, piu' un braccio "leader" per insegnare le prese con LeRobot.
+
+| # | Componente | Q.ta' | Esempio | Prezzo indicativo | Note |
+|---|---|---|---|---|---|
+| 21 | Servo spalla e gomito | 6 | Feetech STS3215 7,4 V | 15-20 EUR cad. (90-120 EUR) | spalle anche per rialzarsi da terra |
+| 22 | Servo polso e pinza | 4 | Feetech SCS0009 o STS3032 (micro) | 8-15 EUR cad. (32-60 EUR) | leggeri per non sbilanciare |
+| 23 | Camera sul polso | 1 | micro camera USB grandangolare | 20-35 EUR | almeno sul braccio "principale" |
+| 24 | Braccio leader | 1 | 5 servo economici + struttura | 60-100 EUR | resta sul banco, per teleoperazione |
+| 25 | Pinze a tre dita | 2 | stampate in TPU + PETG | 5-10 EUR | punte morbide |
+| 26 | Struttura busto e braccia | - | PETG, viteria | 20-40 EUR | |
+
+**Totale stimato tappa 3**: circa **230-365 EUR**.
+
+## Nota sul computer di bordo per il bipede
+
+Raspberry Pi 5 + AI HAT+ 2 pesa circa 100 g e consuma 8-15 W: si puo' usare, ma riduce l'autonomia. Alternativa da valutare in Fase 1: un computer piu' leggero a bordo (come la scheda RK3566 di Microduck) per camminata e sensori, con visione e LLM spostati sul PC o in cloud via Wi-Fi.
 
 ## Prossimi passi
-1. Andrea ordina Raspberry Pi 5 8 GB, camera, servo per collo e un primo braccio follower + leader (kit SO-101) per iniziare i test di presa con LeRobot.
-2. Schema elettrico della testa (`hardware/schema-testa`).
-3. Primo CAD della testa in Fusion e modello MuJoCo del collo per provare le animazioni.
+1. Prima di comprare: modello MuJoCo della scimmietta e verifica in simulazione della coppia necessaria ai servo delle gambe.
+2. Poi si ordinano Raspberry Pi 5 8 GB, camera e 12 servo STS3215 12 V per una prima gamba di prova e il collo.
+3. Schema elettrico (`hardware/schema`).
+4. Primo CAD della testa in Fusion e modello MuJoCo del collo per provare le animazioni.

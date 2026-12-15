@@ -1,6 +1,6 @@
 # Piano di lavoro Peg Robotics
 
-> Stato: **bozza v0.5** (15 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D** (scimmietta realistica, agile, che sposta oggetti), con architettura modulare per portare avanti sia ruote sia bipede (vedi sotto).
+> Stato: **bozza v0.6** (15 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D, versione con le gambe** (scimmietta bipede tipo Microduck, realistica, agile, che sposta oggetti leggeri). Andrea ha scelto il **bipede piccolo** (15 dicembre 2026).
 
 ## Obiettivo
 
@@ -25,51 +25,60 @@ Principi:
 | Contro | Non sale le scale | Poco utile fisicamente, autonomia breve, cammino fragile | Il piu' difficile e costoso |
 | Budget indicativo | 400-900 EUR | 300-600 EUR | 900-1.800 EUR |
 
-### D. "Scimmietta di casa": simpatica e utile (direzione scelta)
+### D. "Scimmietta di casa" con le gambe (scelta di Andrea, v0.6)
 
-Un mix tra B e C: il **carattere** di Microduck, la **mobilita'** di un robot su ruote e **due braccia con mani** per spostare oggetti. Aspetto realistico da scimmietta (non cartoon).
+Andrea vuole le **gambe come Microduck**, piu' braccia per spostare oggetti e agilita'. Proposta: una **scimmietta bipede piccola**, la "sorella maggiore" di Microduck.
 
-- **Corpo e personalita'**: testa e collo espressivi (3-4 servo: annuisce, inclina la testa, "guarda" chi parla), grandi occhi animati su due display rotondi, orecchie mobili, due braccia con pinza/mano che servono sia a gesticolare sia a prendere oggetti, coda, suoni e voce propri. Personaggio: scimmietta curiosa e affettuosa (scelta di Andrea al posto della papera). Le animazioni si progettano e si provano in MuJoCo, come per Microduck.
-- **Mobilita' e agilita'**: base a ruote veloce e reattiva (fino a 1 m/s, gira sul posto) con busto che si alza e si abbassa per arrivare dal pavimento al tavolo; si muove in modo fluido "da scimmia". Va in tutte le stanze dello stesso piano e torna da sola alla base di ricarica.
-- **Utilita' quotidiana** (esempi da confermare): ti saluta e ti ricorda impegni e routine, giro di controllo della casa, cerca oggetti ("dove sono le chiavi?"), comandi domotica, raccoglie oggetti da terra, li rimette a posto, ti porta piccoli oggetti.
-- **Upgrade futuri**: mani a piu' dita e, come sfida avanzata, gambe con ruote ai piedi (*wheel-legged*) che bilanciano con una policy RL allenata in MuJoCo: il massimo del "simpatico + utile".
-- **Budget indicativo**: 1.200-1.850 EUR per la prima versione (le braccia pesano molto sul costo).
+Riferimento: [Microduck](https://cnx-software.com/2026/08/28/microduck-a-duck-like-biped-robot-designed-for-physical-ai-experimentation-and-fun) e' alto 25 cm, pesa meno di 800 g, ha 15 gradi di liberta', circa 1 ora di autonomia, e il suo training RL in simulazione e' open source (`microduck_rl`).
 
-Perche' non bipede puro: un bipede di 30-40 cm cammina piano, cade su tappeti e soglie e ha poca autonomia, quindi aiuta poco. Con le ruote si tiene tutto il carattere (che sta nella testa, negli occhi e nei movimenti) e si guadagna l'utilita'.
+- **Forma**: bipede di 35-45 cm, circa 2-3 kg, aspetto realistico da scimmietta. Gambe a 5 gradi di liberta' ciascuna (anca x3, ginocchio, caviglia) come Microduck/Open Duck, ma con servo piu' forti.
+- **Braccia**: due braccia a 4 gradi di liberta' + pinza a tre dita. Spostano oggetti leggeri (fino a circa 100 g) presi da terra o da superfici basse, e servono per gesti espressivi e per rialzarsi dopo una caduta.
+- **Agilita'**: camminata e rotazione allenate con RL in MuJoCo, piu' movimenti "da scimmia": accovacciarsi per prendere, rialzarsi da terra, piccoli balzi in avanti, recupero dalle spinte.
+- **Testa**: occhi su display, camera, microfoni, collo e orecchie mobili (invariata).
+- **Budget indicativo**: 1.000-1.400 EUR.
+- **Tempi**: 8-10 mesi.
 
-## Le 4 attivita' quotidiane dell'MVP
+### Compromessi onesti delle gambe
 
-1. **Buongiorno e routine.** La mattina ti viene incontro, ti saluta, dice meteo e impegni del giorno, ricorda farmaci/acqua/pause e chiede conferma ("fatto?"). La sera ripassa cosa resta da fare.
-2. **Giro di guardia della casa.** Quando esci o prima di dormire fa un giro: controlla luci accese, finestre aperte, fornelli, porta d'ingresso, e ti manda un riepilogo con foto sul telefono. Puo' farlo anche a comando da fuori casa.
-3. **"Dove ho lasciato...?"** Durante i giri memorizza dove vede gli oggetti abituali (chiavi, occhiali, telefono, telecomando, portafoglio). Quando chiedi, ti dice dov'erano l'ultima volta e ti accompagna li'.
+Rispetto alla versione a ruote, con le gambe si guadagna molto fascino ma si perde utilita' pratica:
 
-4. **Riordino e "portami...".** Raccoglie da terra o dal tavolo oggetti piccoli e leggeri (calzini, giochi, telecomando, tazza vuota, bottiglietta), li mette nel posto giusto o in una cesta, e ti porta un oggetto quando lo chiedi ("portami il telecomando").
+| | Ruote (v0.5) | Bipede piccolo (v0.6) |
+|---|---|---|
+| Velocita' | fino a 1 m/s | circa 0,1-0,2 m/s |
+| Autonomia | 2+ ore | 45-60 minuti |
+| Oggetti | fino a 300 g, anche dal tavolo | fino a circa 100 g, solo da terra o superfici basse |
+| Tappeti e soglie | ok fino a 1,5 cm | tappeti bassi ok, soglie oltre 1 cm difficili |
+| Cadute | quasi mai | capitano: serve un corpo robusto e la capacita' di rialzarsi |
+| Difficolta' | media | alta (camminare portando un oggetto e' la parte piu' difficile) |
+| Fascino | buono | altissimo |
 
-Tutte sfruttano il carattere (saluti, sguardo, gesti con le braccia) e lavorano su un piano della casa. La manipolazione e' ora **parte dell'MVP** (richiesta di Andrea: deve spostare cose ed essere agile).
+Alternative considerate e scartate per la prima versione:
+- **Bipede grande (60-70 cm) con braccia vere**: servono motori da umanoide (attuatori brushless "quasi direct drive"), 3.000-6.000 EUR, 12-18 mesi e un robot pesante che cade in casa e' pericoloso. Sconsigliato come prima versione.
+- **Gambe con ruote ai piedi** (*wheel-legged*): gambe vere che si piegano, si accovacciano e saltellano, ma si sposta rotolando; piu' veloce e autonomo. 1.500-2.500 EUR. Buon compromesso se l'utilita' conta piu' della camminata.
 
-## Ruote e bipede insieme: architettura modulare
+## Le 4 attivita' quotidiane dell'MVP (adattate al bipede)
 
-Portare avanti entrambe le forme non e' sbagliato, a patto di non costruire due robot da zero. Il robot si divide in due moduli:
+1. **Buongiorno e routine.** Ti viene incontro camminando, saluta con la mano, dice meteo e impegni, ricorda farmaci/acqua/pause.
+2. **Giro di guardia.** Giro breve dei punti di controllo (fornelli, finestre, porta, luci) con riepilogo e foto sul telefono. Con la camminata lenta, conviene limitarlo a 4-6 punti o a una zona della casa.
+3. **"Dove ho lasciato...?"** Ricorda dove ha visto chiavi, occhiali, telefono, telecomando; ti dice dov'erano e ti accompagna.
+4. **Riordino leggero e "portami...".** Raccoglie da terra oggetti leggeri (calzini, giochi, telecomando, chiavi) e li porta in una cesta bassa o a te.
 
-- **Testa / cervello e busto con braccia (comune)**: computer di bordo, camera, microfono, speaker, display occhi, collo a servo, due braccia, tutto il software (voce, LLM, percezione, personalita'). Si sviluppa una volta sola.
-- **Corpo (intercambiabile)**: stesso connettore meccanico ed elettrico e stessa interfaccia software ("muoviti con velocita' v, gira di w").
-  - **Corpo a ruote**: per l'utilita' quotidiana. Si costruisce per primo.
-  - **Corpo bipede**: per il fascino tipo Microduck. Si sviluppa **prima solo in simulazione** (MuJoCo, riusando il lavoro open source su Microduck / Open Duck), poi si costruisce quando la camminata in sim e' solida.
+## Architettura modulare
 
-Ordine: testa -> corpo a ruote -> bipede in sim in parallelo -> bipede reale. Cosi' il lavoro sul bipede non rallenta l'MVP.
+- **Testa e busto con braccia (comune)**: computer di bordo, camera, microfoni, speaker, occhi, collo, braccia e tutto il software (voce, LLM, percezione, personalita'). Si progettano gia' leggeri, per stare sopra le gambe.
+- **Gambe**: il corpo principale. Si sviluppano **prima in simulazione** (MuJoCo, partendo da `microduck_rl` / Open Duck), poi sul robot reale.
+- Interfaccia software comune `move(v, w)`: se in futuro si vuole un corpo a ruote o wheel-legged, la testa e il software restano gli stessi.
 
 ## Budget a tappe
-
-Budget non ancora fissato, quindi si procede a tappe e si decide prima di ogni acquisto:
 
 | Tappa | Cosa | Stima |
 |---|---|---|
 | 1 | Testa/cervello (Raspberry Pi 5 8 GB + AI HAT+ 2, camera, mic, speaker, display, collo, orecchie) | 330-500 EUR (200-350 senza AI HAT+ 2) |
-| 1b | Busto e braccia (2 braccia da 6 servo STS3215 con pinza, camera sul polso, 2 braccia "leader" per insegnare i movimenti) | 500-740 EUR |
-| 2 | Corpo a ruote agile con busto sollevabile (motori brushless o DC con encoder, driver, attuatore lineare, batteria, lidar, base di ricarica) | 350-600 EUR |
-| 3 | Corpo bipede (circa 10-14 servo tipo Feetech STS3215, IMU, batteria) | 250-450 EUR |
+| 2 | Gambe (10 servo STS3215 12 V, 2 IMU, batteria Li-ion 3S/4S, sensori di contatto ai piedi, struttura) | 300-450 EUR |
+| 3 | Braccia leggere (8 servo + 2 pinze, camera sul polso) e un braccio "leader" per insegnare le prese | 280-420 EUR |
+| - | Training in cloud (Hugging Face Jobs) | 30-100 EUR |
 
-Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Raspberry Pi 5 + AI HAT+ 2); niente GPU dedicata, il training si fa in cloud (Hugging Face Jobs). Competenze: Python, elettronica, CAD e ML a buon livello.
+Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Raspberry Pi 5 + AI HAT+ 2); niente GPU dedicata, il training si fa in cloud. Competenze: Python, elettronica, CAD e ML a buon livello.
 
 ## Fasi e milestone
 
@@ -88,14 +97,14 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 ### Fase 2. Simulazione (3-4 settimane, in parallelo agli ordini)
 - Modello MJCF/URDF del robot esportato dal CAD (masse, inerzie, attuatori realistici).
 - Ambiente MuJoCo con una stanza tipo (ostacoli, tappeto, soglia).
-- Ruote: controllo di base, odometria, navigazione simulata. Animazioni espressive della testa e del corpo provate in sim. Upgrade wheel-legged: policy di bilanciamento allenata con RL (MuJoCo Playground) come fa Microduck.
-- **Milestone M2**: video in simulazione del robot che va da A a B evitando ostacoli (o cammina per 2 minuti senza cadere), con codice in `sim/`.
+- Policy di camminata del bipede allenata con RL partendo da `microduck_rl` (MuJoCo Playground), con randomizzazione di masse, attriti e ritardi dei servo per il passaggio al reale. Animazioni espressive della testa e del corpo provate in sim.
+- **Milestone M2**: video in simulazione: la scimmietta cammina per 2 minuti senza cadere, recupera da spinte laterali, si accovaccia e si rialza; codice in `sim/`.
 
 ### Fase 3. Assemblaggio e firmware (3-4 settimane)
 - Montaggio meccanico ed elettrico, test di ogni motore e sensore.
 - Firmware sul microcontrollore: controllo motori, lettura IMU ed encoder, sicurezza (arresto d'emergenza, limiti di corrente, batteria scarica).
 - Software di bordo con ROS 2 (o un framework leggero in Python) e teleoperazione da telefono/PC.
-- **Milestone M3**: il robot reale si guida a distanza per 10 minuti in casa, con arresto d'emergenza testato.
+- **Milestone M3**: il robot reale cammina guidato a distanza per 10 minuti in casa, cade al massimo 2 volte e si rialza da solo; arresto d'emergenza testato.
 
 ### Fase 4. Percezione (3-4 settimane)
 - Camera: rilevamento persone e oggetti di casa (chiavi, telefono, tazza...) con modelli pronti, poi un dataset proprio annotato su Roboflow.
@@ -106,7 +115,7 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 - Braccia in simulazione MuJoCo (modello dal CAD), poi sul robot reale.
 - Teleoperazione con braccia "leader" e raccolta di dimostrazioni (50-100 per compito) con **LeRobot** di Hugging Face.
 - Training in cloud (Hugging Face Jobs) di policy di imitazione (es. ACT o modelli visione-linguaggio-azione come SmolVLA) per: prendere da terra, prendere dal tavolo, posare in cesta, consegnare in mano.
-- **Milestone M4b**: il robot prende e posa in cesta 5 oggetti diversi da terra con successo in almeno 7 casi su 10, e consegna un oggetto in mano a comando.
+- **Milestone M4b**: il robot si accovaccia, prende e posa in una cesta bassa 5 oggetti leggeri diversi da terra con successo in almeno 7 casi su 10, e cammina 3 m tenendo un oggetto in mano.
 
 ### Fase 5. Voce e cervello (LLM) (2-3 settimane)
 - Parola di attivazione, riconoscimento vocale (Whisper locale o servizio), sintesi vocale (ElevenLabs o locale).
@@ -130,7 +139,7 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 
 ## Tempi indicativi
 
-Circa **7-9 mesi** per l'MVP lavorando a tempo parziale (la manipolazione aggiunge circa 2 mesi); le fasi 2 e 3 si sovrappongono (la sim procede mentre arrivano i pezzi).
+Circa **8-10 mesi** per l'MVP lavorando a tempo parziale (gambe e manipolazione sono le parti piu' lunghe); le fasi 2 e 3 si sovrappongono (la sim procede mentre arrivano i pezzi).
 
 ## Strumenti gia' disponibili
 
@@ -149,7 +158,7 @@ robot/      software di bordo (controllo, percezione, voce)
 ## Domande aperte per Andrea (Fase 0)
 
 1. ~~Quali cose concrete?~~ 3 attivita' approvate + riordino/"portami" aggiunto (richiesta: spostare oggetti, essere agile).
-2. ~~Ruote o bipede?~~ Risposta: un mix (ipotesi D). Scale o soglie: da verificare; il corpo a ruote parte per un solo piano.
+2. ~~Ruote o bipede?~~ Risposta: gambe tipo Microduck. Scelto il bipede piccolo (35-45 cm). Scale o soglie: da verificare; si lavora su un piano.
 3. Budget: non ancora definito, si procede a tappe (vedi tabella).
 4. Hardware: Raspberry Pi 5 + AI HAT+ 2 da comprare; training in cloud (niente GPU locale).
 5. Competenze: abbastanza su tutto.
