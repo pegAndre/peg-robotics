@@ -1,6 +1,6 @@
 # Piano di lavoro Peg Robotics
 
-> Stato: **bozza v0.1** (15 dicembre 2026). Alcune scelte (forma, budget, compiti) dipendono dalle risposte di Andrea alle domande in fondo: il piano verra' aggiornato dopo la Fase 0.
+> Stato: **bozza v0.2** (15 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D**. Budget, compiti precisi e hardware disponibile dipendono dalle domande in fondo.
 
 ## Obiettivo
 
@@ -9,12 +9,13 @@ Costruire un robottino domestico open source che **aiuta in casa ogni giorno**, 
 (bipede piccolo, servomotori, camera, IMU, camminata allenata in simulazione MuJoCo), ma pensato per essere **utile** e non solo espressivo.
 
 Principi:
-- Prima l'utilita', poi la forma: si parte da 3 compiti quotidiani concreti e si sceglie l'hardware che li rende possibili.
+- Simpatico **e** utile: il carattere e' un requisito come l'utilita'.
+- Prima i compiti, poi la forma: si parte da 3 compiti quotidiani concreti e si sceglie l'hardware che li rende possibili.
 - Simulazione prima del ferro: ogni comportamento motorio nasce in MuJoCo e passa al robot reale solo quando funziona in sim.
 - Iterazioni brevi: ogni fase chiude con una milestone verificabile (demo, video o test misurabile).
 - Tutto nel repo GitHub `pegAndre/peg-robotics` (master), commit e push dopo ogni modifica.
 
-## Tre ipotesi di robot (da scegliere in Fase 0)
+## Ipotesi di robot considerate
 
 | | A. Assistente su ruote (consigliata) | B. Compagno bipede da scrivania | C. Assistente su ruote con braccio |
 |---|---|---|---|
@@ -24,13 +25,23 @@ Principi:
 | Contro | Non sale le scale | Poco utile fisicamente, autonomia breve, cammino fragile | Il piu' difficile e costoso |
 | Budget indicativo | 400-900 EUR | 300-600 EUR | 900-1.800 EUR |
 
-Proposta: partire con **A** come MVP e progettarla in modo che il braccio (C) si aggiunga dopo. Un bipede (B) puo' restare un progetto parallelo "divertente" che riusa voce e percezione.
+### D. "Papera di casa": simpatica e utile (direzione scelta)
+
+Un mix tra B e A: il **carattere** di Microduck con la **mobilita'** di un robot su ruote.
+
+- **Corpo e personalita'**: testa e collo espressivi (3-4 servo: annuisce, inclina la testa, "guarda" chi parla), occhi animati su un piccolo display, antenne o ali mobili, suoni e voce propri. Le animazioni si progettano e si provano in MuJoCo, come per Microduck.
+- **Mobilita'**: base a ruote stabile che "dondola" quando si muove, per dare l'effetto camminata senza la fragilita' del bipede. Va in tutte le stanze dello stesso piano e torna da sola alla base di ricarica.
+- **Utilita' quotidiana** (esempi da confermare): ti saluta e ti ricorda impegni e routine, giro di controllo della casa, cerca oggetti ("dove sono le chiavi?"), comandi domotica, trasporta piccoli oggetti in un vano sul dorso.
+- **Upgrade futuri**: un piccolo braccio/becco prensile (verso C) e, come sfida avanzata, gambe con ruote ai piedi (*wheel-legged*) che bilanciano con una policy RL allenata in MuJoCo: il massimo del "simpatico + utile".
+- **Budget indicativo**: 500-1.000 EUR per la prima versione.
+
+Perche' non bipede puro: un bipede di 30-40 cm cammina piano, cade su tappeti e soglie e ha poca autonomia, quindi aiuta poco. Con le ruote si tiene tutto il carattere (che sta nella testa, negli occhi e nei movimenti) e si guadagna l'utilita'.
 
 ## Fasi e milestone
 
 ### Fase 0. Concept e requisiti (1-2 settimane)
 - Elenco dei compiti quotidiani, in ordine di priorita' (massimo 3 per l'MVP).
-- Scelta della forma (A, B o C), budget, vincoli di casa (scale, tappeti, soglie, Wi-Fi, animali).
+- Conferma della forma (ipotesi D), design del personaggio (aspetto, voce, animazioni chiave), budget, vincoli di casa (scale, tappeti, soglie, Wi-Fi, animali).
 - Requisiti misurabili: autonomia, velocita', peso, rumore, privacy (cosa resta in locale).
 - **Milestone M0**: `docs/REQUISITI.md` approvato da Andrea, con 3 casi d'uso scritti come scenari ("Alle 8:00 il robot...").
 
@@ -43,7 +54,7 @@ Proposta: partire con **A** come MVP e progettarla in modo che il braccio (C) si
 ### Fase 2. Simulazione (3-4 settimane, in parallelo agli ordini)
 - Modello MJCF/URDF del robot esportato dal CAD (masse, inerzie, attuatori realistici).
 - Ambiente MuJoCo con una stanza tipo (ostacoli, tappeto, soglia).
-- Ruote: controllo di base, odometria, navigazione simulata. Bipede: policy di camminata allenata con RL (MuJoCo Playground) come fa Microduck.
+- Ruote: controllo di base, odometria, navigazione simulata. Animazioni espressive della testa e del corpo provate in sim. Upgrade wheel-legged: policy di bilanciamento allenata con RL (MuJoCo Playground) come fa Microduck.
 - **Milestone M2**: video in simulazione del robot che va da A a B evitando ostacoli (o cammina per 2 minuti senza cadere), con codice in `sim/`.
 
 ### Fase 3. Assemblaggio e firmware (3-4 settimane)
@@ -98,7 +109,7 @@ robot/      software di bordo (controllo, percezione, voce)
 ## Domande aperte per Andrea (Fase 0)
 
 1. Quali 3 cose concrete vorresti che il robot facesse per te ogni giorno?
-2. Preferisci la forma utile (ruote) o quella simpatica (bipede tipo Microduck)? In casa ci sono scale o soglie alte?
+2. ~~Ruote o bipede?~~ Risposta: un mix (ipotesi D). In casa ci sono scale o soglie alte?
 3. Che budget hai in mente per la prima versione?
 4. Cosa hai gia': stampante 3D, PC con GPU NVIDIA, Raspberry Pi o Jetson, attrezzi per saldare?
 5. Quanto sei a tuo agio con Python, elettronica, CAD e machine learning?
