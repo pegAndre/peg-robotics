@@ -74,7 +74,7 @@ Hardware gia' disponibile secondo Andrea: stampante 3D, GPU NVIDIA, Raspberry o 
 - Elenco dei compiti quotidiani, in ordine di priorita' (massimo 3 per l'MVP).
 - Conferma della forma (ipotesi D), design del personaggio (aspetto, voce, animazioni chiave), budget, vincoli di casa (scale, tappeti, soglie, Wi-Fi, animali).
 - Requisiti misurabili: autonomia, velocita', peso, rumore, privacy (cosa resta in locale).
-- **Milestone M0**: `docs/REQUISITI.md` approvato da Andrea, con 3 casi d'uso scritti come scenari ("Alle 8:00 il robot...").
+- **Milestone M0**: `docs/REQUISITI.md` approvato da Andrea, con 3 casi d'uso scritti come scenari. **Completata (bozza 1.0).**
 
 ### Fase 1. Architettura, hardware e BOM (2-3 settimane)
 - Architettura a blocchi: computer di bordo (Raspberry Pi 5 o Jetson Orin Nano), microcontrollore per motori (ESP32 / RP2040), motori o servo (es. Feetech STS3215 come Microduck/LeRobot), IMU, camera, microfono array, speaker, batteria e BMS.
