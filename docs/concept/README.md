@@ -9,6 +9,12 @@ Prime immagini di concept del robot (15 dicembre 2026), generate con IA (ElevenL
 | `01-render-prodotto.png` | Render prodotto: testa tonda con due display-occhi e camera, collo snodato, alette, corpo a ruote bianco/giallo stampato in 3D, vano sul dorso |
 | `02-in-cucina.png` | Il robot in una cucina di casa, al mattino, mentre guarda la persona (scenario "Buongiorno") |
 | `04-scimmietta-schizzo.png` (+ `.svg`) | **Scimmietta**: schizzo vettoriale, vista frontale e laterale. Muso crema a cuore, occhi su display, camera sopra gli occhi, orecchie con microfoni, collo a 3 assi, braccine, pulsante STOP, vano sul dorso, coda con LED di stato, corpo a ruote |
+| `05-scimmietta-studio.png` | **Scimmietta 3D**: render in studio mentre tiene una scatola con le due pinze |
+| `06-scimmietta-testa.png` | **Scimmietta 3D**: dettaglio testa (occhi su display, camera, orecchie con microfoni, antenna LED) |
+| `07-scimmietta-salotto-scatola.png` | **Scimmietta 3D**: in salotto mentre porta una scatola |
+| `08-scimmietta-raccoglie.png` | **Scimmietta 3D**: si piega e raccoglie una pallina da terra con un braccio |
 | `03-dettaglio-testa.png` | Dettaglio della testa: occhi su display rotondi, camera, microfoni, becco, antennine, giunto del collo |
+
+I render 05-08 sono fatti in Blender (Cycles) con il modello 3D procedurale `3d/scimmietta_blender.py` (altezza circa 66 cm, due braccia con pinze a tre dita, base a 3 ruote omnidirezionali). Per rifarli: `pip install bpy` (Python 3.11), poi `python scimmietta_blender.py --scene studio|head|room|reach --out file.png` (l'immagine degli occhi `eye.png` va in `/tmp/render/`).
 
 Da fare: foto IA della scimmietta (render prodotto, in casa, dettaglio testa), poi base di ricarica e variante bipede. Bloccate oggi dal limite giornaliero del piano gratuito.
