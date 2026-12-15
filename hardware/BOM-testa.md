@@ -1,4 +1,4 @@
-# BOM: testa / cervello (tappa 1)
+# BOM: testa / cervello e braccia (tappe 1 e 1b)
 
 > Versione 0.1 (15 dicembre 2026). **Prezzi indicativi**, da verificare al momento dell'acquisto: nel 2026 i prezzi di Raspberry Pi sono aumentati per la crisi delle memorie DRAM. Le voci gia' in possesso di Andrea non vanno ricomprate.
 
@@ -32,7 +32,7 @@ L'AI HAT+ 2 si puo' comprare in un secondo momento: per i primi test della testa
 | 5 | Speaker + amplificatore | 1 | Speaker 3 W + modulo MAX98357A I2S | 8-15 EUR | |
 | 6 | Display occhi | 1-2 | Display rotondo 1,28" GC9A01 (x2) o OLED/LCD 2" | 10-25 EUR | due occhi rotondi = piu' espressivo |
 | 7 | Servo collo | 3-4 | Feetech STS3215 (stessi di Microduck e LeRobot SO-101) | 15-25 EUR cad. | servo seriali con encoder magnetico e feedback |
-| 7b | Servo orecchie e braccine | 2 + 4 | Micro servo seriali (es. Feetech SCS0009) per orecchie, STS3215 o SCS per braccine | 40-90 EUR | look da scimmietta; le braccine si montano sul busto |
+| 7b | Servo orecchie | 2 | Micro servo seriali (es. Feetech SCS0009) | 15-25 EUR | |
 | 8 | Scheda driver servo | 1 | Waveshare Bus Servo Adapter (o simile) | 10-15 EUR | collega i servo via USB/UART |
 | 9 | IMU | 1 | BNO085 / BNO055 | 15-30 EUR | serve anche al corpo bipede |
 | 10 | Alimentazione testa | 1 | Step-down 5 V 5 A + 7,4 V per i servo | 15-25 EUR | in tappa 1 da alimentatore da banco o batteria temporanea |
@@ -40,9 +40,24 @@ L'AI HAT+ 2 si puo' comprare in un secondo momento: per i primi test della testa
 | 12 | Struttura stampata 3D | - | PLA/PETG, viteria M2/M3, cuscinetti | 20-30 EUR | progettata in Fusion |
 | 13 | Cavi e connettori | - | JST, XT30, cavi servo | 10-15 EUR | |
 
-**Totale stimato tappa 1** (orecchie e braccine incluse): circa **370-590 EUR** con Pi 5 e AI HAT+ 2, oppure circa **240-440 EUR** rimandando l'AI HAT+ 2.
+**Totale stimato tappa 1** (testa con orecchie): circa **345-525 EUR** con Pi 5 e AI HAT+ 2, oppure circa **215-375 EUR** rimandando l'AI HAT+ 2.
+
+## Busto e braccia (tappa 1b)
+
+Due braccia ispirate al **SO-101 di LeRobot** (open source, 5 gradi di liberta' + pinza, servo STS3215), adattate all'aspetto da scimmietta, piu' due braccia "leader" economiche per insegnare i movimenti in teleoperazione.
+
+| # | Componente | Q.ta' | Esempio | Prezzo indicativo | Note |
+|---|---|---|---|---|---|
+| 14 | Servo braccia "follower" | 12 | Feetech STS3215 12 V 30 kg.cm | 20-30 EUR cad. (240-360 EUR) | versione 12 V per piu' coppia |
+| 15 | Servo braccia "leader" | 12 | Feetech STS3215 7,4 V | 15-20 EUR cad. (180-240 EUR) | solo per insegnare, restano sul banco |
+| 16 | Driver bus servo | 2 | Waveshare Bus Servo Adapter | 20-30 EUR | uno per coppia follower/leader |
+| 17 | Camera sul polso | 2 | Modulo camera USB piccolo grandangolare | 30-50 EUR | aiuta molto le policy di presa |
+| 18 | Pinze / dita | 2 | stampate 3D in TPU + PETG | 5-10 EUR | punte morbide antiscivolo |
+| 19 | Struttura busto e braccia | - | PETG, cuscinetti, viteria | 30-50 EUR | |
+
+**Totale stimato tappa 1b**: circa **500-740 EUR**.
 
 ## Prossimi passi
-1. Andrea ordina Raspberry Pi 5 8 GB, camera e 4 servo STS3215 per iniziare i test del collo.
+1. Andrea ordina Raspberry Pi 5 8 GB, camera, servo per collo e un primo braccio follower + leader (kit SO-101) per iniziare i test di presa con LeRobot.
 2. Schema elettrico della testa (`hardware/schema-testa`).
 3. Primo CAD della testa in Fusion e modello MuJoCo del collo per provare le animazioni.
