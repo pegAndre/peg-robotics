@@ -66,5 +66,4 @@ Braccio e manipolazione, scale, piu' piani, corpo bipede reale (solo simulazione
 
 ## 8. Da definire
 - Budget totale (si procede a tappe, vedi `docs/PIANO.md`).
-- Modello di GPU e scheda gia' disponibili (Raspberry Pi 5 o Jetson).
 - Scale e soglie in casa.

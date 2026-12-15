@@ -62,11 +62,11 @@ Budget non ancora fissato, quindi si procede a tappe e si decide prima di ogni a
 
 | Tappa | Cosa | Stima |
 |---|---|---|
-| 1 | Testa/cervello (Raspberry Pi 5 o Jetson se gia' disponibile, camera, mic, speaker, display, 3-4 servo) | 150-300 EUR |
+| 1 | Testa/cervello (Raspberry Pi 5 8 GB + AI HAT+ 2, camera, mic, speaker, display, 3-4 servo) | 330-500 EUR (200-350 senza AI HAT+ 2) |
 | 2 | Corpo a ruote (motori con encoder, driver, batteria, lidar economico, base di ricarica) | 200-400 EUR |
 | 3 | Corpo bipede (circa 10-14 servo tipo Feetech STS3215, IMU, batteria) | 250-450 EUR |
 
-Hardware gia' disponibile secondo Andrea: stampante 3D, GPU NVIDIA, Raspberry o Jetson, saldatore. Competenze: Python, elettronica, CAD e ML a buon livello.
+Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Raspberry Pi 5 + AI HAT+ 2); niente GPU dedicata, il training si fa in cloud (Hugging Face Jobs). Competenze: Python, elettronica, CAD e ML a buon livello.
 
 ## Fasi e milestone
 
@@ -142,5 +142,5 @@ robot/      software di bordo (controllo, percezione, voce)
 1. ~~Quali 3 cose concrete?~~ Proposte sopra, da confermare.
 2. ~~Ruote o bipede?~~ Risposta: un mix (ipotesi D). Scale o soglie: da verificare; il corpo a ruote parte per un solo piano.
 3. Budget: non ancora definito, si procede a tappe (vedi tabella).
-4. Hardware: si', disponibile. Da precisare: modello di GPU e se e' Raspberry Pi 5 o Jetson.
+4. Hardware: Raspberry Pi 5 + AI HAT+ 2 da comprare; training in cloud (niente GPU locale).
 5. Competenze: abbastanza su tutto.
