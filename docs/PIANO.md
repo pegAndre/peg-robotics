@@ -33,7 +33,7 @@ Un mix tra B e C: il **carattere** di Microduck, la **mobilita'** di un robot su
 - **Mobilita' e agilita'**: base a ruote veloce e reattiva (fino a 1 m/s, gira sul posto) con busto che si alza e si abbassa per arrivare dal pavimento al tavolo; si muove in modo fluido "da scimmia". Va in tutte le stanze dello stesso piano e torna da sola alla base di ricarica.
 - **Utilita' quotidiana** (esempi da confermare): ti saluta e ti ricorda impegni e routine, giro di controllo della casa, cerca oggetti ("dove sono le chiavi?"), comandi domotica, raccoglie oggetti da terra, li rimette a posto, ti porta piccoli oggetti.
 - **Upgrade futuri**: mani a piu' dita e, come sfida avanzata, gambe con ruote ai piedi (*wheel-legged*) che bilanciano con una policy RL allenata in MuJoCo: il massimo del "simpatico + utile".
-- **Budget indicativo**: 1.100-1.800 EUR per la prima versione (le braccia pesano molto sul costo).
+- **Budget indicativo**: 1.200-1.850 EUR per la prima versione (le braccia pesano molto sul costo).
 
 Perche' non bipede puro: un bipede di 30-40 cm cammina piano, cade su tappeti e soglie e ha poca autonomia, quindi aiuta poco. Con le ruote si tiene tutto il carattere (che sta nella testa, negli occhi e nei movimenti) e si guadagna l'utilita'.
 
@@ -65,7 +65,7 @@ Budget non ancora fissato, quindi si procede a tappe e si decide prima di ogni a
 | Tappa | Cosa | Stima |
 |---|---|---|
 | 1 | Testa/cervello (Raspberry Pi 5 8 GB + AI HAT+ 2, camera, mic, speaker, display, collo, orecchie) | 330-500 EUR (200-350 senza AI HAT+ 2) |
-| 1b | Busto e braccia (2 braccia da 6 servo STS3215 con pinza, camera sul polso, 2 braccia "leader" per insegnare i movimenti) | 450-700 EUR |
+| 1b | Busto e braccia (2 braccia da 6 servo STS3215 con pinza, camera sul polso, 2 braccia "leader" per insegnare i movimenti) | 500-740 EUR |
 | 2 | Corpo a ruote agile con busto sollevabile (motori brushless o DC con encoder, driver, attuatore lineare, batteria, lidar, base di ricarica) | 350-600 EUR |
 | 3 | Corpo bipede (circa 10-14 servo tipo Feetech STS3215, IMU, batteria) | 250-450 EUR |
 
