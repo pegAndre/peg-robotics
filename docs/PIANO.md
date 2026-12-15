@@ -83,13 +83,13 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 ## Fasi e milestone
 
 ### Fase 0. Concept e requisiti (1-2 settimane)
-- Elenco dei compiti quotidiani, in ordine di priorita' (massimo 3 per l'MVP).
+- Elenco dei compiti quotidiani, in ordine di priorita' (4 per l'MVP).
 - Conferma della forma (ipotesi D), design del personaggio (aspetto, voce, animazioni chiave), budget, vincoli di casa (scale, tappeti, soglie, Wi-Fi, animali).
 - Requisiti misurabili: autonomia, velocita', peso, rumore, privacy (cosa resta in locale).
 - **Milestone M0**: `docs/REQUISITI.md` approvato da Andrea, con 3 casi d'uso scritti come scenari. **Completata (bozza 1.0).**
 
 ### Fase 1. Architettura, hardware e BOM (2-3 settimane)
-- Architettura a blocchi: computer di bordo (Raspberry Pi 5 o Jetson Orin Nano), microcontrollore per motori (ESP32 / RP2040), motori o servo (es. Feetech STS3215 come Microduck/LeRobot), IMU, camera, microfono array, speaker, batteria e BMS.
+- Architettura a blocchi: computer di bordo (Raspberry Pi 5 + AI HAT+ 2, o scheda piu' leggera tipo Microduck), microcontrollore per motori (ESP32 / RP2040), motori o servo (es. Feetech STS3215 come Microduck/LeRobot), IMU, camera, microfono array, speaker, batteria e BMS.
 - Scelta di cosa gira a bordo e cosa su PC/cloud (LLM, riconoscimento).
 - CAD della struttura (Fusion), parti stampabili in 3D.
 - **Milestone M1**: `hardware/BOM.md` con prezzi e link, schema elettrico, primo CAD; costo totale entro budget.
@@ -108,13 +108,13 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 
 ### Fase 4. Percezione (3-4 settimane)
 - Camera: rilevamento persone e oggetti di casa (chiavi, telefono, tazza...) con modelli pronti, poi un dataset proprio annotato su Roboflow.
-- Mappa della casa (SLAM con lidar economico o visione) e localizzazione.
+- Mappa della casa (SLAM visivo con camera + ToF) e localizzazione.
 - **Milestone M4**: il robot crea la mappa della casa e trova un oggetto richiesto in almeno 7 casi su 10.
 
 ### Fase 4b. Manipolazione (4-6 settimane)
 - Braccia in simulazione MuJoCo (modello dal CAD), poi sul robot reale.
 - Teleoperazione con braccia "leader" e raccolta di dimostrazioni (50-100 per compito) con **LeRobot** di Hugging Face.
-- Training in cloud (Hugging Face Jobs) di policy di imitazione (es. ACT o modelli visione-linguaggio-azione come SmolVLA) per: prendere da terra, prendere dal tavolo, posare in cesta, consegnare in mano.
+- Training in cloud (Hugging Face Jobs) di policy di imitazione (es. ACT o modelli visione-linguaggio-azione come SmolVLA) per: accovacciarsi e prendere da terra, posare in una cesta bassa, porgere un oggetto.
 - **Milestone M4b**: il robot si accovaccia, prende e posa in una cesta bassa 5 oggetti leggeri diversi da terra con successo in almeno 7 casi su 10, e cammina 3 m tenendo un oggetto in mano.
 
 ### Fase 5. Voce e cervello (LLM) (2-3 settimane)
@@ -124,7 +124,7 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 - **Milestone M5**: conversazione in italiano di 5 turni con risposta in meno di 2 secondi, e almeno 3 azioni eseguite a comando vocale.
 
 ### Fase 6. Integrazione dei comportamenti (2-3 settimane)
-- I 3 compiti dell'MVP diventano comportamenti completi (macchina a stati o behaviour tree): ricarica, gestione errori, ritorno alla base.
+- I 4 compiti dell'MVP diventano comportamenti completi (macchina a stati o behaviour tree): ricarica, gestione errori, ritorno alla base.
 - Logging e dashboard di stato.
 - **Milestone M6**: ognuno dei 4 compiti funziona dall'inizio alla fine 5 volte di fila senza intervento.
 
@@ -135,7 +135,7 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 
 ### Fase 8. Espansioni (dopo l'MVP)
 - Mani a piu' dita, oggetti piu' pesanti, aprire cassetti e porte.
-- Nuovi compiti, aspetto ed espressivita', eventuale versione bipede.
+- Nuovi compiti, aspetto ed espressivita', versione piu' grande o con gambe a ruote.
 
 ## Tempi indicativi
 
