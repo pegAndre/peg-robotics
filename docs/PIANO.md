@@ -1,6 +1,6 @@
 # Piano di lavoro Peg Robotics
 
-> Stato: **bozza v0.6** (15 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D, versione con le gambe** (scimmietta bipede tipo Microduck, realistica, agile, che sposta oggetti leggeri). Andrea ha scelto il **bipede piccolo** (15 dicembre 2026).
+> Stato: **v0.7** (16 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D, versione con le gambe** (scimmietta bipede tipo Microduck, realistica, agile, che sposta oggetti leggeri). Andrea ha scelto il **bipede piccolo** (15 dicembre 2026) e ha approvato il **design v3 con visiera** (16 dicembre 2026, `docs/concept/20-foto-ia-visiera-cammina.png`). Studio di fattibilita': **fattibile** (`docs/FATTIBILITA.md`).
 
 ## Obiettivo
 
@@ -31,11 +31,11 @@ Andrea vuole le **gambe come Microduck**, piu' braccia per spostare oggetti e ag
 
 Riferimento: [Microduck](https://cnx-software.com/2026/08/28/microduck-a-duck-like-biped-robot-designed-for-physical-ai-experimentation-and-fun) e' alto 25 cm, pesa meno di 800 g, ha 15 gradi di liberta', circa 1 ora di autonomia, e il suo training RL in simulazione e' open source (`microduck_rl`).
 
-- **Forma**: bipede di 35-45 cm, circa 2-3 kg, aspetto realistico da scimmietta. Gambe a 5 gradi di liberta' ciascuna (anca x3, ginocchio, caviglia) come Microduck/Open Duck, ma con servo piu' forti.
+- **Forma**: bipede di circa 42 cm e 2,5 kg, design v3 approvato: busto snello con barre in alluminio, gusci caramello e crema, coda segmentata con LED, piedi con suola in gomma. Gambe a 5 gradi di liberta' ciascuna (anca x3, ginocchio, caviglia) come Microduck/Open Duck, ma con servo piu' forti.
 - **Braccia**: due braccia a 4 gradi di liberta' + pinza a tre dita. Spostano oggetti leggeri (fino a circa 100 g) presi da terra o da superfici basse, e servono per gesti espressivi e per rialzarsi dopo una caduta.
 - **Agilita'**: camminata e rotazione allenate con RL in MuJoCo, piu' movimenti "da scimmia": accovacciarsi per prendere, rialzarsi da terra, piccoli balzi in avanti, recupero dalle spinte.
-- **Testa**: occhi su display, camera, microfoni, collo e orecchie mobili (invariata).
-- **Budget indicativo**: 1.000-1.400 EUR.
+- **Testa**: visiera curva fumé con un display a barra per gli occhi, camera al centro, orecchie mobili con microfoni e altoparlante, antenna LED. Il computer sta nel busto per tenere leggera la testa.
+- **Budget indicativo**: 1.300-1.900 EUR (rivisto dallo studio di fattibilita': servono 20 servo grandi e 6 piccoli).
 - **Tempi**: 8-10 mesi.
 
 ### Compromessi onesti delle gambe
@@ -73,9 +73,11 @@ Alternative considerate e scartate per la prima versione:
 
 | Tappa | Cosa | Stima |
 |---|---|---|
-| 1 | Testa/cervello (Raspberry Pi 5 8 GB + AI HAT+ 2, camera, mic, speaker, display, collo, orecchie) | 330-500 EUR (200-350 senza AI HAT+ 2) |
-| 2 | Gambe (10 servo STS3215 12 V, 2 IMU, batteria Li-ion 3S/4S, sensori di contatto ai piedi, struttura) | 300-450 EUR |
-| 3 | Braccia leggere (8 servo + 2 pinze, camera sul polso) e un braccio "leader" per insegnare le prese | 280-420 EUR |
+| A | Gamba di prova al banco | 210-305 EUR |
+| B | Robot che cammina (seconda gamba, busto, batteria, Raspberry Pi 5) | 475-730 EUR |
+| C | Testa, collo, orecchie, coda | 225-325 EUR |
+| D | Braccia, pinze e braccio "leader" per insegnare le prese | 265-390 EUR |
+| E | AI HAT+ 2 (solo in Fase 4) | 130-150 EUR |
 | - | Training in cloud (Hugging Face Jobs) | 30-100 EUR |
 
 Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Raspberry Pi 5 + AI HAT+ 2); niente GPU dedicata, il training si fa in cloud. Competenze: Python, elettronica, CAD e ML a buon livello.
@@ -95,7 +97,7 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 - Architettura a blocchi: computer di bordo (Raspberry Pi 5 + AI HAT+ 2, o scheda piu' leggera tipo Microduck), microcontrollore per motori (ESP32 / RP2040), motori o servo (es. Feetech STS3215 come Microduck/LeRobot), IMU, camera, microfono array, speaker, batteria e BMS.
 - Scelta di cosa gira a bordo e cosa su PC/cloud (LLM, riconoscimento).
 - CAD della struttura (Fusion), parti stampabili in 3D.
-- **Milestone M1**: studio di fattibilita' con esito positivo, `hardware/BOM.md` e `hardware/ACQUISTI.md` con fornitori e link, schema elettrico, primo CAD; costo totale entro budget.
+- **Milestone M1**: studio di fattibilita' con esito positivo, `hardware/BOM.md` e `hardware/ACQUISTI.md` con fornitori e link, schema elettrico, primo CAD; costo totale entro budget. Stato: fattibilita', BOM e piano acquisti **fatti** (16 dicembre 2026); mancano schema elettrico e CAD.
 
 ### Fase 2. Simulazione (3-4 settimane, in parallelo agli ordini)
 - Modello MJCF/URDF del robot esportato dal CAD (masse, inerzie, attuatori realistici).
