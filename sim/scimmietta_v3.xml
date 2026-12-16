@@ -78,7 +78,8 @@
         </body>
       </body>
       <body name="busto" pos="0 0 0.005">
-        <geom type="box" size="0.04 0.0400 0.0683" pos="0 0 0.0683" mass="0.45" material="crema"/>
+        <joint name="vita_beccheggio" axis="0 1 0" range="-10 60" class="sts"/>
+        <geom type="box" size="0.04 0.0400 0.0683" pos="0 0 0.0683" mass="0.52" material="crema"/>
         <geom name="batteria" type="box" size="0.02 0.03 0.03" pos="-0.02 0 0.03" mass="0.16" material="scuro"/>
         <geom type="cylinder" fromto="0.041 0 0.0847 0.048 0 0.0847" size="0.008" mass="0.001" material="rosso"/>
         <geom type="capsule" fromto="0.03 0.0420 0.01 0.03 0.0420 0.1267" size="0.003" mass="0.001" material="alluminio"/>
@@ -140,8 +141,8 @@
           <geom type="cylinder" size="0.022 0.008" mass="0.07" material="alluminio"/>
           <body name="collo_pitch">
             <joint name="collo_beccheggio" axis="0 1 0" range="-35 35" class="sts"/>
-            <joint name="collo_rollio" axis="1 0 0" range="-25 25" class="scs"/>
-            <geom type="box" size="0.015 0.02 0.01" pos="0 0 0.01" mass="0.07" material="scuro"/>
+            <joint name="collo_rollio" axis="1 0 0" range="-25 25" class="sts"/>
+            <geom type="box" size="0.015 0.02 0.01" pos="0 0 0.01" mass="0.115" material="scuro"/>
             <body name="testa" pos="0 0 0.0737">
               <geom type="ellipsoid" size="0.0677 0.0817 0.0677" mass="0.26" material="caramello"/>
               <geom type="ellipsoid" size="0.01 0.0539 0.0217" pos="0.0637 0 0.008" mass="0.001" material="visiera"/>
@@ -184,9 +185,10 @@
     <position name="pinza_dx" joint="pinza_dx" class="sts" ctrlrange="0 60"/>
     <position name="collo_imbardata" joint="collo_imbardata" class="sts" ctrlrange="-80 80"/>
     <position name="collo_beccheggio" joint="collo_beccheggio" class="sts" ctrlrange="-35 35"/>
-    <position name="collo_rollio" joint="collo_rollio" class="scs" ctrlrange="-25 25"/>
+    <position name="collo_rollio" joint="collo_rollio" class="sts" ctrlrange="-25 25"/>
     <position name="orecchio_sx" joint="orecchio_sx" class="scs" ctrlrange="-40 40"/>
     <position name="orecchio_dx" joint="orecchio_dx" class="scs" ctrlrange="-40 40"/>
+    <position name="vita_beccheggio" joint="vita_beccheggio" class="sts" ctrlrange="-10 60"/>
     <position name="coda" joint="coda" class="scs" ctrlrange="-45 45"/>
   </actuator>
   <sensor>

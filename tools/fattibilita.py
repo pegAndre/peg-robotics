@@ -40,12 +40,13 @@ L_UPPER_ARM, L_FOREARM, L_HAND = DIM["braccio"], DIM["avambraccio"], DIM["mano"]
 # ---------------- Bilancio di massa ----------------
 MASS = {
     "testa grande (foto 20): guscio, visiera, display, camera, audio": 0.260,
-    "collo: 2x STS3215 + 1x SCS0009 + staffe": 0.140,
+    "collo: 3x STS3215 + staffe": 0.185,
     "orecchie: 2x SCS0009 + gusci": 0.040,
     "busto: Raspberry Pi 5 + AI HAT+ 2 + dissipatore": 0.110,
     "busto: batteria 3S1P 18650 (Molicel P28A) + BMS": 0.160,
     "busto: elettronica (bus servo, step-down, IMU, ToF, cablaggi)": 0.120,
     "busto: telaio 4 barre alluminio + gusci + pulsante STOP": 0.220,
+    "vita: 1x STS3215 + staffa": 0.070,
     "coda segmentata lunga + 1x SCS0009 + LED": 0.060,
     "braccio sx: 4x STS3215 (pinza inclusa) + 1x SCS0009 + struttura": 0.305,
     "braccio dx: 4x STS3215 (pinza inclusa) + 1x SCS0009 + struttura": 0.305,

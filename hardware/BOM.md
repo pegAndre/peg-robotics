@@ -1,6 +1,6 @@
 # BOM: scimmietta bipede v3 (faccia a visiera)
 
-> Versione 0.3 (16 dicembre 2026). Allineata al design approvato da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`) e allo studio di fattibilita' (`docs/FATTIBILITA.md`). **Prezzi indicativi** IVA inclusa, da verificare al momento dell'ordine: nel 2026 Raspberry Pi e Jetson sono rincarati per la crisi delle memorie. Fornitori e link in `hardware/ACQUISTI.md`.
+> Versione 0.4 (16 dicembre 2026). Allineata alle proporzioni della foto 20 approvata da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`, robot alto 46 cm) e allo studio di fattibilita' v2 (`docs/FATTIBILITA.md`), che aggiunge il giunto in vita e il rollio del collo con servo grande. **Prezzi indicativi** IVA inclusa, da verificare al momento dell'ordine: nel 2026 Raspberry Pi e Jetson sono rincarati per la crisi delle memorie. Fornitori e link in `hardware/ACQUISTI.md`.
 
 ## Riepilogo servo
 
@@ -9,18 +9,18 @@
 | Gambe: anca imbardata, anca rollio, anca beccheggio, ginocchio, caviglia | 2x5 = 10 | STS3215 12 V |
 | Braccia: spalla beccheggio, spalla rollio, gomito, pinza | 2x4 = 8 | STS3215 12 V |
 | Braccia: rotazione polso | 2 | SCS0009 6 V |
-| Collo: imbardata, beccheggio | 2 | STS3215 12 V |
-| Collo: inclinazione laterale | 1 | SCS0009 6 V |
+| Vita (busto che si piega in avanti) | 1 | STS3215 12 V |
+| Collo: imbardata, beccheggio, inclinazione laterale | 3 | STS3215 12 V |
 | Orecchie | 2 | SCS0009 6 V |
 | Coda (scodinzolio) | 1 | SCS0009 6 V |
-| **Totale** | **26** | **20 STS3215 + 6 SCS0009** (+ scorte: 2 STS3215, 2 SCS0009) |
+| **Totale** | **27** | **22 STS3215 + 5 SCS0009** (+ scorte: 2 STS3215, 2 SCS0009) |
 
 ## Lista componenti
 
 | # | Parte | Componente | Q.ta' | Prezzo indicativo |
 |---|---|---|---|---|
-| 1 | Servo | Feetech STS3215 12 V 30 kg.cm (C018 o C047) | 22 | 20-30 EUR cad. (440-660) |
-| 2 | Servo | Feetech SCS0009 6 V 2,3 kg.cm | 8 | 8-14 EUR cad. (65-110) |
+| 1 | Servo | Feetech STS3215 12 V 30 kg.cm (C018 o C047) | 24 | 20-30 EUR cad. (480-720) |
+| 2 | Servo | Feetech SCS0009 6 V 2,3 kg.cm | 7 | 8-14 EUR cad. (55-100) |
 | 3 | Servo | Adattatore bus servo USB (Waveshare Bus Servo Adapter A) | 3 | 10-15 EUR cad. (30-45) |
 | 4 | Calcolo | Raspberry Pi 5 8 GB + dissipatore attivo | 1 | 130-180 EUR |
 | 5 | Calcolo | Raspberry Pi AI HAT+ 2 (Hailo-10H), **solo dalla Fase 4** | 1 | 130-150 EUR |
@@ -54,10 +54,10 @@
 | Tappa | Cosa | Stima |
 |---|---|---|
 | A | Gamba di prova al banco | 210-305 EUR |
-| B | Robot che cammina (resto delle gambe, busto, batteria, Raspberry Pi) | 475-730 EUR |
-| C | Testa, collo, orecchie, coda | 225-325 EUR |
+| B | Robot che cammina (seconda gamba, vita, busto, batteria, Raspberry Pi) | 495-760 EUR |
+| C | Testa, collo (3 STS3215), orecchie, coda | 240-350 EUR |
 | D | Braccia, pinze, braccio leader | 265-390 EUR |
 | E | AI HAT+ 2 (Fase 4 percezione) | 130-150 EUR |
-| **Totale** | | **circa 1.300-1.900 EUR** |
+| **Totale** | | **circa 1.340-1.955 EUR** |
 
 Hardware gia' disponibile: stampante 3D e saldatore. Il training RL e i modelli di visione si allenano in cloud (Hugging Face Jobs, 30-100 EUR stimati).

@@ -3,7 +3,7 @@ della foto 20 (docs/concept/20-foto-ia-visiera-cammina.png).
 
 Le misure vengono da tools/fattibilita.py (stessa fonte dello studio di
 fattibilita'). Uso:
-    python sim/scimmietta.py            # scrive sim/scimmietta_v3.xml
+    python sim/scimmietta.py   # scrive sim/scimmietta_v3.xml (con vita) e sim/scimmietta_v3_senza_vita.xml
 Convenzioni: x avanti, y sinistra, z alto; unita' SI.
 """
 import os
@@ -32,8 +32,8 @@ HEAD_C = HEAD_H / 2 + 0.006   # centro testa sopra il collo
 
 # Masse (kg), coerenti con tools/fattibilita.py
 M = dict(
-    pelvis=0.09, torso_frame=0.45, battery=0.16, tail=0.06,
-    neck_yaw=0.07, neck_pitch=0.07, head=0.26, ear=0.02,
+    pelvis=0.09, torso_frame=0.52, battery=0.16, tail=0.06,
+    neck_yaw=0.07, neck_pitch=0.115, head=0.26, ear=0.02,
     hip_yaw=0.07, hip_roll=0.07, thigh=0.10, shin=0.075, foot=0.06,
     sh_pitch=0.07, upper_arm=0.08, forearm=0.07, hand=0.085,
 )
@@ -111,7 +111,9 @@ def arm(side):
         </body>'''
 
 
-def build():
+def build(waist=True):
+    """waist=True (default) include il giunto in vita (beccheggio del busto),
+    necessario per raccogliere oggetti piatti da terra (vedi sim/README.md)."""
     JOINTS.clear()
     legs = leg("sx") + leg("dx")
     arms = arm("sx") + arm("dx")
@@ -121,7 +123,7 @@ def build():
           <geom type="cylinder" size="0.022 0.008" mass="{M['neck_yaw']}" material="alluminio"/>
           <body name="collo_pitch">
             {j("collo_beccheggio", "0 1 0", LIM["neck_pitch"], "sts")}
-            {j("collo_rollio", "1 0 0", LIM["neck_roll"], "scs")}
+            {j("collo_rollio", "1 0 0", LIM["neck_roll"], "sts")}
             <geom type="box" size="0.015 0.02 0.01" pos="0 0 0.01" mass="{M['neck_pitch']}" material="scuro"/>
             <body name="testa" pos="0 0 {HEAD_C:.4f}">
               <geom type="ellipsoid" size="{HEAD_H/2:.4f} {HEAD_W/2:.4f} {HEAD_H/2:.4f}" mass="{M['head']}" material="caramello"/>
@@ -175,6 +177,7 @@ def build():
       <geom type="box" size="0.03 {HIP_Y + 0.012:.4f} 0.012" mass="{M['pelvis']}" material="scuro"/>
       {legs}
       <body name="busto" pos="0 0 0.005">
+        {j("vita_beccheggio", "0 1 0", (-10, 60), "sts") if waist else ""}
         <geom type="box" size="0.04 {D['busto_larg']/2 - 0.02:.4f} {TORSO_H/2:.4f}" pos="0 0 {TORSO_H/2:.4f}" mass="{M['torso_frame']}" material="crema"/>
         <geom name="batteria" type="box" size="0.02 0.03 0.03" pos="-0.02 0 0.03" mass="{M['battery']}" material="scuro"/>
         <geom type="cylinder" fromto="0.041 0 {TORSO_H*0.62:.4f} 0.048 0 {TORSO_H*0.62:.4f}" size="0.008" mass="0.001" material="rosso"/>
@@ -207,9 +210,10 @@ def build():
 
 
 if __name__ == "__main__":
+    for waist, fname in ((True, "scimmietta_v3.xml"), (False, "scimmietta_v3_senza_vita.xml")):
+        with open(os.path.join(os.path.dirname(__file__), fname), "w") as f:
+            f.write(build(waist))
     out = os.path.join(os.path.dirname(__file__), "scimmietta_v3.xml")
-    with open(out, "w") as f:
-        f.write(build())
     import mujoco
     m = mujoco.MjModel.from_xml_path(out)
     d = mujoco.MjData(m)

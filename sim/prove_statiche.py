@@ -40,7 +40,13 @@ def name(m, i):
 
 
 def fallen(m, d):
-    return d.qpos[2] < 0.10
+    """Caduto se tocca terra con qualcosa che non sia piedi o mani."""
+    ok = set()
+    for g in range(m.ngeom):
+        b = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, m.geom_bodyid[g]) or ""
+        if b.startswith(("piede", "mano", "dito", "pavimento")) or m.geom_bodyid[g] == 0:
+            ok.add(g)
+    return any(c.geom1 not in ok or c.geom2 not in ok for c in d.contact[:d.ncon])
 
 
 def support_check(m, d):
@@ -167,10 +173,12 @@ def single_support(side="sx"):
     return roll
 
 
-# posa trovata con una ricerca a griglia: mano piu' bassa possibile restando stabile
-CROUCH = {**P.legs(-90, 125, a_ankle=-60), "spalla_beccheggio_sx": -30, "spalla_beccheggio_dx": -30,
+# posa trovata con una ricerca a griglia (mano piu' bassa restando stabile, solo i piedi a terra):
+# accovacciata + busto piegato di 60 gradi con il giunto in vita
+CROUCH = {**P.legs(-100, 130, a_ankle=-20), "vita_beccheggio": 60,
+          "spalla_beccheggio_sx": -30, "spalla_beccheggio_dx": -30,
           "spalla_rollio_sx": 8, "spalla_rollio_dx": 8, "gomito_sx": 0, "gomito_dx": 0,
-          "collo_beccheggio": 30, "pinza_sx": 20}
+          "collo_beccheggio": -20, "pinza_sx": 20}
 REACH = {**P.STAND, "spalla_beccheggio_sx": -90, "gomito_sx": 0, "spalla_rollio_sx": 5}
 HEAD_DOWN = {**P.STAND, "collo_beccheggio": 35}
 
@@ -186,7 +194,7 @@ if __name__ == "__main__":
 
     lines = ["# Risultati prove statiche in MuJoCo", "",
              "Generato da `sim/prove_statiche.py` sul modello `sim/scimmietta_v3.xml` (proporzioni foto 20, 46 cm, "
-             "2,57 kg). Coppie medie a regime (N.m) sui 6 giunti piu' caricati. Riferimento STS3215 12 V: "
+             "2,68 kg, 27 giunti con la vita). Coppie medie a regime (N.m) sui 6 giunti piu' caricati. Riferimento STS3215 12 V: "
              f"nominale {RATED:.2f} N.m, stallo {STALL:.2f} N.m.", ""]
     for title, rows, note, fell in results:
         lines += [f"## {title}", "", f"Esito: {'**CADUTO**' if fell else 'stabile'}; {note}.", "",

@@ -1,10 +1,10 @@
 # Requisiti Peg Robotics (MVP)
 
-> Milestone **M0**, versione 1.3 (15 dicembre 2026). Approvati da Andrea: 3 attivita' quotidiane e architettura "testa comune + corpi intercambiabili". Aggiunti in v1.1: aspetto realistico da scimmietta, agilita' e manipolazione di oggetti nell'MVP (UC4). In v1.2: corpo **bipede piccolo tipo Microduck** al posto delle ruote (scelta di Andrea). In v1.3: allineati al design v3 con visiera approvato il 16 dicembre 2026 (`docs/concept/20-foto-ia-visiera-cammina.png`) e a `docs/FATTIBILITA.md`.
+> Milestone **M0**, versione 1.4 (15 dicembre 2026). Approvati da Andrea: 3 attivita' quotidiane e architettura "testa comune + corpi intercambiabili". Aggiunti in v1.1: aspetto realistico da scimmietta, agilita' e manipolazione di oggetti nell'MVP (UC4). In v1.2: corpo **bipede piccolo tipo Microduck** al posto delle ruote (scelta di Andrea). In v1.3: allineati al design v3 con visiera approvato il 16 dicembre 2026 (`docs/concept/20-foto-ia-visiera-cammina.png`) e a `docs/FATTIBILITA.md`. In v1.4: proporzioni della foto 20 (46 cm) e giunto in vita.
 
 ## 1. Visione
 
-Una "scimmietta di casa" dall'aspetto realistico: simpatica come Microduck, agile, capace di spostare oggetti, utile ogni giorno. Bipede di circa 42 cm con due braccia leggere: testa e busto con braccia (percezione, voce, personalita', presa) sopra due gambe allenate in simulazione MuJoCo.
+Una "scimmietta di casa" dall'aspetto realistico: simpatica come Microduck, agile, capace di spostare oggetti, utile ogni giorno. Bipede di circa 46 cm con le proporzioni della foto 20 (testa grande, gambe corte, braccia lunghe) e due braccia leggere: testa e busto con braccia (percezione, voce, personalita', presa) sopra due gambe allenate in simulazione MuJoCo.
 
 ## 2. Casi d'uso (scenari)
 
@@ -53,9 +53,9 @@ Criteri di accettazione:
 
 | Requisito | Valore MVP |
 |---|---|
-| Altezza totale | circa 42 cm (antenna inclusa) |
-| Peso totale | circa 2,5 kg (massimo 2,7 kg) |
-| Gradi di liberta' | 26: gambe 2x5, braccia 2x(4 + pinza), collo 3, orecchie 2, coda 1 |
+| Altezza totale | circa 46 cm (antenna inclusa), proporzioni della foto 20 |
+| Peso totale | circa 2,7 kg (massimo 2,9 kg) |
+| Gradi di liberta' | 27: gambe 2x5, vita 1, braccia 2x(4 + pinza), collo 3, orecchie 2, coda 1 |
 | Velocita' di camminata | 0,1-0,2 m/s, rotazione di 90 gradi in meno di 4 s |
 | Carico | fino a 100 g per pinza |
 | Autonomia | 45-60 minuti di uso misto, ritorno alla base sotto il 25% (si ricarica "sedendosi" sulla base) |

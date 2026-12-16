@@ -19,19 +19,19 @@
 ## Tappe di acquisto
 
 ### Tappa 0 (gratis): verifiche prima di comprare
-- Modello MuJoCo della v3 con le masse dello studio di fattibilita' e prima policy di camminata in sim.
+- Modello MuJoCo della v3 con le proporzioni della foto 20: **fatto** (`sim/`), prove statiche superate. Manca la prima policy di camminata RL.
 - Esito richiesto: coppie di picco sotto 1,8 N.m su tutti i giunti delle gambe.
 
 ### Tappa A: gamba di prova al banco (circa 210-305 EUR)
 - 6 STS3215 12 V (5 per una gamba + 1 scorta), 1 adattatore bus servo, alimentatore da banco 12 V 10 A, 1 kg PETG + 0,5 kg TPU, viteria, inserti, cuscinetti.
 - Verifica: la gamba stampata regge il carico statico (zavorra di circa 1,2 kg) in accovacciata per 60 secondi senza superare 60 gradi C sui servo; misura di ritardi e attriti dei servo per la simulazione.
 
-### Tappa B: il robot cammina (circa 475-730 EUR)
-- 6 STS3215 12 V (seconda gamba + 1 scorta), 1 adattatore, Raspberry Pi 5 8 GB + dissipatore + microSD, IMU BNO085 busto, ToF, contatti piedi, 4 celle P28A + BMS + caricatore, step-down 5 V, pulsante STOP, alluminio, resto del filamento, cavi, base di ricarica.
+### Tappa B: il robot cammina (circa 495-760 EUR)
+- 7 STS3215 12 V (seconda gamba, vita, 1 scorta), 1 adattatore, Raspberry Pi 5 8 GB + dissipatore + microSD, IMU BNO085 busto, ToF, contatti piedi, 4 celle P28A + BMS + caricatore, step-down 5 V, pulsante STOP, alluminio, resto del filamento, cavi, base di ricarica.
 - Verifica: milestone M3 (cammina guidato 10 minuti, si rialza).
 
-### Tappa C: testa, collo, orecchie, coda (circa 225-325 EUR)
-- 2 STS3215 (collo), 6 SCS0009 (collo, orecchie, coda, 2 scorte), adattatore per il bus a 6 V, step-down 6 V, camera, display a barra, visiera, microfoni, altoparlante e amplificatore, LED, IMU testa.
+### Tappa C: testa, collo, orecchie, coda (circa 240-350 EUR)
+- 3 STS3215 (collo), 5 SCS0009 (orecchie, coda, 2 scorte), adattatore per il bus a 6 V, step-down 6 V, camera, display a barra, visiera, microfoni, altoparlante e amplificatore, LED, IMU testa.
 - Verifica: espressioni sulla visiera, la testa segue un volto, voce in italiano.
 
 ### Tappa D: braccia e pinze (circa 265-390 EUR)
