@@ -1,0 +1,371 @@
+<mujoco model="scimmietta_v3_animazione">
+  <!-- Generato da movimenti/modello.py: non modificare a mano. -->
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002"/>
+  <default>
+    <geom contype="0" conaffinity="0" mass="0"/>
+  </default>
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <headlight ambient="0.34 0.34 0.36" diffuse="0.22 0.22 0.22" specular="0.05 0.05 0.05"/>
+    <map znear="0.01" zfar="30" shadowclip="1.2"/>
+  </visual>
+  <asset>
+    <texture name="cielo" type="skybox" builtin="gradient" rgb1="0.88 0.89 0.91" rgb2="0.60 0.62 0.66" width="256" height="256"/>
+    <texture name="legno" type="2d" builtin="checker" rgb1="0.78 0.70 0.60" rgb2="0.75 0.67 0.57" width="512" height="512" mark="edge" markrgb="0.66 0.58 0.48"/>
+    <material name="pavimento" texture="legno" texrepeat="3 3" texuniform="true" reflectance="0.05"/>
+    <material name="caramello" rgba="0.36 0.20 0.10 1" specular="0.25" shininess="0.35"/>
+    <material name="crema" rgba="0.86 0.78 0.62 1" specular="0.25" shininess="0.35"/>
+    <material name="scuro" rgba="0.07 0.07 0.08 1" specular="0.4" shininess="0.5"/>
+    <material name="gomma" rgba="0.03 0.03 0.03 1" specular="0.05" shininess="0.1"/>
+    <material name="alluminio" rgba="0.78 0.79 0.81 1" specular="0.9" shininess="0.9" reflectance="0.1"/>
+    <material name="rosso" rgba="0.75 0.06 0.04 1" specular="0.6" shininess="0.8"/>
+    <material name="giallo" rgba="0.90 0.70 0.10 1" specular="0.5" shininess="0.6"/>
+    <material name="visiera" rgba="0.012 0.012 0.016 1" specular="1" shininess="1" reflectance="0.2"/>
+    <material name="lente" rgba="0.05 0.08 0.12 1" specular="1" shininess="1"/>
+    <material name="griglia" rgba="0.22 0.22 0.23 1" specular="0.3"/>
+    <material name="vimini" rgba="0.62 0.45 0.25 1" specular="0.1"/>
+    <material name="mobile" rgba="0.93 0.93 0.91 1" specular="0.3"/>
+    <material name="tessuto" rgba="0.38 0.45 0.52 1" specular="0.05"/>
+    <material name="legno_porta" rgba="0.55 0.38 0.24 1" specular="0.2"/>
+    <material name="occhi" rgba="0.35 0.75 1.0 1" emission="0.75"/>
+    <material name="led_coda" rgba="1.0 0.85 0.55 1" emission="1"/>
+    <material name="led_antenna" rgba="1.0 0.90 0.65 1" emission="1"/>
+    <material name="led_base" rgba="0.3 0.9 0.5 1" emission="0.8"/>
+    <mesh name="rb0" builtin="supersphere" params="28 0.25 0.25" scale="0.019 0.015 0.011"/>
+    <mesh name="rb1" builtin="supersphere" params="28 0.25 0.25" scale="0.022 0.0225 0.0261"/>
+    <mesh name="rb2" builtin="supersphere" params="28 0.25 0.25" scale="0.0195 0.021 0.0253"/>
+    <mesh name="rb3" builtin="supersphere" params="28 0.25 0.25" scale="0.006 0.015 0.011"/>
+    <mesh name="rb4" builtin="supersphere" params="28 0.4 0.4" scale="0.0437 0.027 0.0125"/>
+    <mesh name="rb5" builtin="supersphere" params="28 0.3 0.3" scale="0.0467 0.03 0.0047"/>
+    <mesh name="rb6" builtin="supersphere" params="28 0.25 0.25" scale="0.032 0.046 0.0643"/>
+    <mesh name="rb7" builtin="supersphere" params="28 0.3 0.3" scale="0.026 0.041 0.0563"/>
+    <mesh name="rb8" builtin="supersphere" params="28 0.3 0.3" scale="0.022 0.043 0.0583"/>
+    <mesh name="rb9" builtin="supersphere" params="28 0.25 0.25" scale="0.026 0.04 0.008"/>
+    <mesh name="rb10" builtin="supersphere" params="28 0.25 0.25" scale="0.018 0.017 0.0228"/>
+    <mesh name="rb11" builtin="supersphere" params="28 0.25 0.25" scale="0.019 0.018 0.0192"/>
+    <mesh name="rb12" builtin="supersphere" params="28 0.25 0.25" scale="0.028 0.0523 0.017"/>
+    <mesh name="rb13" builtin="supersphere" params="28 0.3 0.3" scale="0.024 0.036 0.012"/>
+  </asset>
+  <worldbody>
+    <light name="sole" pos="0.6 -0.5 1.6" dir="-0.4 0.35 -1" directional="true" castshadow="true" diffuse="0.72 0.70 0.67" specular="0.25 0.25 0.25"/>
+    <light name="riempimento" pos="-1 1 1.5" dir="0.5 -0.5 -0.7" directional="true" castshadow="false" diffuse="0.22 0.24 0.27" specular="0 0 0"/>
+    <geom name="pavimento" type="plane" size="8 8 0.05" material="pavimento"/>
+    <body name="bacino" pos="0 0 0.1733">
+      <freejoint name="radice"/>
+      <inertial pos="0.0000 0.0000 0.0000" mass="0.09" diaginertia="1.44e-05 1.44e-05 1.44e-05"/>
+      <site name="imu" pos="0 0 0" size="0.004"/>
+      <geom type="mesh" mesh="rb12" pos="0.0000 0.0000 -0.0040" material="scuro" />
+      <geom type="mesh" mesh="rb13" pos="0.0060 0.0000 0.0020" material="caramello" />
+      
+      <body name="anca_yaw_sx" pos="0 0.0383 -0.0200">
+        <joint name="anca_imbardata_sx" axis="0 0 1" range="-30 30"/>
+        <inertial pos="0.0000 0.0000 0.0120" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+        <geom type="mesh" mesh="rb0" pos="0.0000 0.0000 0.0130" material="scuro" />
+        <body name="anca_roll_sx">
+          <joint name="anca_rollio_sx" axis="1 0 0" range="-30 30"/>
+          <inertial pos="0.0000 0.0000 0.0000" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+          <geom type="cylinder" size="0.0135 0.019" quat="0.7071 0 0.7071 0" material="scuro"/>
+          <body name="coscia_sx">
+            <joint name="anca_beccheggio_sx" axis="0 1 0" range="-100 50"/>
+            <inertial pos="0.0000 0.0000 -0.0283" mass="0.1" diaginertia="1.60e-05 1.60e-05 1.60e-05"/>
+            <geom type="cylinder" size="0.0145 0.0215" material="scuro" quat="0.7071 0.7071 0 0"/>
+            <geom type="mesh" mesh="rb1" pos="0.0020 0.0000 -0.0295" material="caramello" />
+            <body name="stinco_sx" pos="0 0 -0.0567">
+              <joint name="ginocchio_sx" axis="0 1 0" range="-5 130"/>
+              <inertial pos="0.0000 0.0000 -0.0317" mass="0.075" diaginertia="1.20e-05 1.20e-05 1.20e-05"/>
+              <geom type="cylinder" size="0.015 0.0225" material="scuro" quat="0.7071 0.7071 0 0"/>
+              <geom type="mesh" mesh="rb2" pos="-0.0010 0.0000 -0.0317" material="caramello" />
+              <geom type="mesh" mesh="rb3" pos="0.0180 0.0000 -0.0076" material="crema" />
+              <body name="piede_sx" pos="0 0 -0.0633">
+                <joint name="caviglia_sx" axis="0 1 0" range="-60 60"/>
+                <inertial pos="0.0120 0.0000 -0.0253" mass="0.06" diaginertia="9.60e-06 9.60e-06 9.60e-06"/>
+                <geom type="cylinder" size="0.0125 0.0205" material="scuro" quat="0.7071 0.7071 0 0"/>
+                <geom type="mesh" mesh="rb4" pos="0.0120 0.0000 -0.0163" material="crema" />
+                <geom type="mesh" mesh="rb5" pos="0.0150 0.0000 -0.0288" material="gomma" />
+                <site name="pianta_sx" pos="0.012 0 -0.0333" size="0.004"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="anca_yaw_dx" pos="0 -0.0383 -0.0200">
+        <joint name="anca_imbardata_dx" axis="0 0 1" range="-30 30"/>
+        <inertial pos="0.0000 0.0000 0.0120" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+        <geom type="mesh" mesh="rb0" pos="0.0000 0.0000 0.0130" material="scuro" />
+        <body name="anca_roll_dx">
+          <joint name="anca_rollio_dx" axis="1 0 0" range="-30 30"/>
+          <inertial pos="0.0000 0.0000 0.0000" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+          <geom type="cylinder" size="0.0135 0.019" quat="0.7071 0 0.7071 0" material="scuro"/>
+          <body name="coscia_dx">
+            <joint name="anca_beccheggio_dx" axis="0 1 0" range="-100 50"/>
+            <inertial pos="0.0000 0.0000 -0.0283" mass="0.1" diaginertia="1.60e-05 1.60e-05 1.60e-05"/>
+            <geom type="cylinder" size="0.0145 0.0215" material="scuro" quat="0.7071 0.7071 0 0"/>
+            <geom type="mesh" mesh="rb1" pos="0.0020 0.0000 -0.0295" material="caramello" />
+            <body name="stinco_dx" pos="0 0 -0.0567">
+              <joint name="ginocchio_dx" axis="0 1 0" range="-5 130"/>
+              <inertial pos="0.0000 0.0000 -0.0317" mass="0.075" diaginertia="1.20e-05 1.20e-05 1.20e-05"/>
+              <geom type="cylinder" size="0.015 0.0225" material="scuro" quat="0.7071 0.7071 0 0"/>
+              <geom type="mesh" mesh="rb2" pos="-0.0010 0.0000 -0.0317" material="caramello" />
+              <geom type="mesh" mesh="rb3" pos="0.0180 0.0000 -0.0076" material="crema" />
+              <body name="piede_dx" pos="0 0 -0.0633">
+                <joint name="caviglia_dx" axis="0 1 0" range="-60 60"/>
+                <inertial pos="0.0120 0.0000 -0.0253" mass="0.06" diaginertia="9.60e-06 9.60e-06 9.60e-06"/>
+                <geom type="cylinder" size="0.0125 0.0205" material="scuro" quat="0.7071 0.7071 0 0"/>
+                <geom type="mesh" mesh="rb4" pos="0.0120 0.0000 -0.0163" material="crema" />
+                <geom type="mesh" mesh="rb5" pos="0.0150 0.0000 -0.0288" material="gomma" />
+                <site name="pianta_dx" pos="0.012 0 -0.0333" size="0.004"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      
+      <body name="busto" pos="0 0 0.005">
+        <joint name="vita_beccheggio" axis="0 1 0" range="-10 60"/>
+        <inertial pos="-0.004 0 0.0583" mass="0.680" diaginertia="8e-4 7e-4 5e-4"/>
+        <geom type="mesh" mesh="rb6" pos="0.0000 0.0000 0.0683" material="scuro" />
+        <geom type="mesh" mesh="rb7" pos="0.0120 0.0000 0.0643" material="crema" />
+        <geom type="mesh" mesh="rb8" pos="-0.0160 0.0000 0.0683" material="caramello" />
+        <geom type="capsule" fromto="0.03 0.047 0.022 0.03 0.047 0.1147" size="0.0034" material="alluminio"/><geom type="capsule" fromto="0.03 -0.047 0.022 0.03 -0.047 0.1147" size="0.0034" material="alluminio"/><geom type="capsule" fromto="-0.03 0.047 0.022 -0.03 0.047 0.1147" size="0.0034" material="alluminio"/><geom type="capsule" fromto="-0.03 -0.047 0.022 -0.03 -0.047 0.1147" size="0.0034" material="alluminio"/>
+        <geom type="cylinder" size="0.0115 0.0015" pos="0.0385 0.010 0.0902" material="giallo" quat="0.7071 0 0.7071 0"/>
+        <geom type="cylinder" size="0.0080 0.0045" pos="0.0415 0.010 0.0902" material="rosso" quat="0.7071 0 0.7071 0"/>
+        <geom type="box" size="0.004 0.012 0.007" pos="0.039 -0.022 0.030" material="scuro"/>
+        <geom type="mesh" mesh="rb9" pos="0.0000 0.0000 0.1327" material="scuro" />
+        <site name="imu_busto" pos="0 0 0.04" size="0.003"/>
+        <body name="coda" pos="-0.045 0 0.02">
+<joint name="coda" axis="0 0 1" range="-45 45"/>
+<inertial pos="-0.0600 0.0000 0.0500" mass="0.06" diaginertia="6.00e-05 6.00e-05 6.00e-05"/>
+<geom type="capsule" fromto="0 0 0 -0.0241 0 -0.0155" size="0.0100" material="caramello"/>
+<geom type="cylinder" fromto="-0.0241 0 -0.0155 -0.0280 0 -0.0180" size="0.0072" material="scuro"/>
+<body name="coda2" pos="-0.0280 0 -0.0180">
+<joint name="coda_seg2" axis="0 0 1" range="-30 30"/>
+<inertial pos="0.0000 0.0000 0.0000" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+<geom type="capsule" fromto="0 0 0 -0.0258 0 0.0017" size="0.0095" material="caramello"/>
+<geom type="cylinder" fromto="-0.0258 0 0.0017 -0.0300 0 0.0020" size="0.0068" material="scuro"/>
+<body name="coda3" pos="-0.0300 0 0.0020">
+<joint name="coda_seg3" axis="0 0 1" range="-30 30"/>
+<inertial pos="0.0000 0.0000 0.0000" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+<geom type="capsule" fromto="0 0 0 -0.0206 0 0.0172" size="0.0090" material="caramello"/>
+<geom type="cylinder" fromto="-0.0206 0 0.0172 -0.0240 0 0.0200" size="0.0065" material="scuro"/>
+<body name="coda4" pos="-0.0240 0 0.0200">
+<joint name="coda_seg4" axis="0 0 1" range="-30 30"/>
+<inertial pos="0.0000 0.0000 0.0000" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+<geom type="capsule" fromto="0 0 0 -0.0120 0 0.0275" size="0.0085" material="caramello"/>
+<geom type="cylinder" fromto="-0.0120 0 0.0275 -0.0140 0 0.0320" size="0.0061" material="scuro"/>
+<body name="coda5" pos="-0.0140 0 0.0320">
+<joint name="coda_seg5" axis="0 0 1" range="-30 30"/>
+<inertial pos="0.0000 0.0000 0.0000" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+<geom type="capsule" fromto="0 0 0 -0.0034 0 0.0327" size="0.0080" material="caramello"/>
+<geom type="cylinder" fromto="-0.0034 0 0.0327 -0.0040 0 0.0380" size="0.0058" material="scuro"/>
+<body name="coda6" pos="-0.0040 0 0.0380">
+<joint name="coda_seg6" axis="0 0 1" range="-30 30"/>
+<inertial pos="0.0000 0.0000 0.0000" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+<geom type="capsule" fromto="0 0 0 0.0034 0 0.0327" size="0.0075" material="caramello"/>
+<geom type="cylinder" fromto="0.0034 0 0.0327 0.0040 0 0.0380" size="0.0054" material="scuro"/>
+<body name="coda7" pos="0.0040 0 0.0380">
+<joint name="coda_seg7" axis="0 0 1" range="-30 30"/>
+<inertial pos="0.0000 0.0000 0.0000" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+<geom type="capsule" fromto="0 0 0 0.0120 0 0.0258" size="0.0070" material="caramello"/>
+<geom type="cylinder" fromto="0.0120 0 0.0258 0.0140 0 0.0300" size="0.0050" material="scuro"/>
+<body name="coda8" pos="0.0140 0 0.0300">
+<joint name="coda_seg8" axis="0 0 1" range="-30 30"/>
+<inertial pos="0.0000 0.0000 0.0000" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+<geom type="capsule" fromto="0 0 0 0.0189 0 0.0138" size="0.0065" material="caramello"/>
+<geom type="cylinder" fromto="0.0189 0 0.0138 0.0220 0 0.0160" size="0.0047" material="scuro"/>
+<body name="coda9" pos="0.0220 0 0.0160">
+<joint name="coda_seg9" axis="0 0 1" range="-30 30"/>
+<inertial pos="0.0000 0.0000 0.0000" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+<geom type="capsule" fromto="0 0 0 0.0189 0 -0.0052" size="0.0060" material="caramello"/>
+<geom type="cylinder" fromto="0.0189 0 -0.0052 0.0220 0 -0.0060" size="0.0043" material="scuro"/>
+<geom name="led_coda" type="sphere" size="0.0095" pos="0.0220 0 -0.0060" material="led_coda"/>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+        
+        <body name="spalla_sx" pos="0 0.0863 0.1117">
+          <joint name="spalla_beccheggio_sx" axis="0 1 0" range="-180 60"/>
+          <inertial pos="0.0000 0.0000 0.0000" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+          <geom type="cylinder" size="0.016 0.012" pos="0 -0.0120 0" material="scuro" quat="0.7071 0.7071 0 0"/>
+          <body name="braccio_sx">
+            <joint name="spalla_rollio_sx" axis="1 0 0" range="-10 100"/>
+            <inertial pos="0.0000 0.0000 -0.0317" mass="0.08" diaginertia="1.28e-05 1.28e-05 1.28e-05"/>
+            <geom type="ellipsoid" size="0.024 0.022 0.024" pos="0 0.0020 -0.004" material="caramello"/>
+            <geom type="mesh" mesh="rb10" pos="0.0000 0.0000 -0.0348" material="caramello" />
+            <body name="avambraccio_sx" pos="0 0 -0.0633">
+              <joint name="gomito_sx" axis="0 -1 0" range="-5 130"/>
+              <inertial pos="0.0000 0.0000 -0.0267" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+              <geom type="cylinder" size="0.0125 0.0185" material="scuro" quat="0.7071 0.7071 0 0"/>
+              <geom type="mesh" mesh="rb11" pos="0.0000 0.0000 -0.0256" material="caramello" />
+              <geom type="cylinder" size="0.0175 0.003" pos="0 0 -0.0493" material="crema"/>
+              <body name="mano_sx" pos="0 0 -0.0533">
+                <joint name="polso_sx" axis="0 0 1" range="-90 90"/>
+                <inertial pos="0.0000 0.0000 -0.0150" mass="0.085" diaginertia="1.36e-05 1.36e-05 1.36e-05"/>
+                <geom type="cylinder" size="0.0165 0.0075" pos="0 0 -0.0075" material="crema"/>
+                <geom type="cylinder" size="0.012 0.003" pos="0 0 -0.0165" material="scuro"/>
+                <geom type="cylinder" size="0.0035 0.0035" pos="0.0 0.0 -0.02" material="scuro"/>
+                <site name="presa_sx" pos="0 0 -0.0533" size="0.004"/>
+                <body name="pinza_sx" pos="-0.008 0 -0.02">
+                  <joint name="pinza_sx" axis="0 1 0" range="0 60"/>
+                  <inertial pos="0.0000 0.0000 -0.0200" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+                  
+                <body name="dito0_sx" pos="0.017 0.0 0.004">
+                  <joint name="dito0_sx" axis="0 -1 0" range="-40 60"/>
+                  <inertial pos="0.0000 0.0000 -0.0150" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+                  <geom type="capsule" fromto="0 0 0 0 0 -0.016" size="0.0062" material="crema"/>
+                  <geom type="capsule" fromto="0 0 -0.017 0 0 -0.033" size="0.0058" material="gomma"/>
+                </body>
+                <body name="dito1_sx" pos="0.0 0.0075 0.004">
+                  <joint name="dito1_sx" axis="0 1 0" range="-40 60"/>
+                  <inertial pos="0.0000 0.0000 -0.0150" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+                  <geom type="capsule" fromto="0 0 0 0 0 -0.016" size="0.0062" material="crema"/>
+                  <geom type="capsule" fromto="0 0 -0.017 0 0 -0.033" size="0.0058" material="gomma"/>
+                </body>
+                <body name="dito2_sx" pos="0.0 -0.0075 0.004">
+                  <joint name="dito2_sx" axis="0 1 0" range="-40 60"/>
+                  <inertial pos="0.0000 0.0000 -0.0150" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+                  <geom type="capsule" fromto="0 0 0 0 0 -0.016" size="0.0062" material="crema"/>
+                  <geom type="capsule" fromto="0 0 -0.017 0 0 -0.033" size="0.0058" material="gomma"/>
+                </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        
+        <body name="spalla_dx" pos="0 -0.0863 0.1117">
+          <joint name="spalla_beccheggio_dx" axis="0 1 0" range="-180 60"/>
+          <inertial pos="0.0000 0.0000 0.0000" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+          <geom type="cylinder" size="0.016 0.012" pos="0 0.0120 0" material="scuro" quat="0.7071 0.7071 0 0"/>
+          <body name="braccio_dx">
+            <joint name="spalla_rollio_dx" axis="-1 0 0" range="-10 100"/>
+            <inertial pos="0.0000 0.0000 -0.0317" mass="0.08" diaginertia="1.28e-05 1.28e-05 1.28e-05"/>
+            <geom type="ellipsoid" size="0.024 0.022 0.024" pos="0 -0.0020 -0.004" material="caramello"/>
+            <geom type="mesh" mesh="rb10" pos="0.0000 0.0000 -0.0348" material="caramello" />
+            <body name="avambraccio_dx" pos="0 0 -0.0633">
+              <joint name="gomito_dx" axis="0 -1 0" range="-5 130"/>
+              <inertial pos="0.0000 0.0000 -0.0267" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+              <geom type="cylinder" size="0.0125 0.0185" material="scuro" quat="0.7071 0.7071 0 0"/>
+              <geom type="mesh" mesh="rb11" pos="0.0000 0.0000 -0.0256" material="caramello" />
+              <geom type="cylinder" size="0.0175 0.003" pos="0 0 -0.0493" material="crema"/>
+              <body name="mano_dx" pos="0 0 -0.0533">
+                <joint name="polso_dx" axis="0 0 1" range="-90 90"/>
+                <inertial pos="0.0000 0.0000 -0.0150" mass="0.085" diaginertia="1.36e-05 1.36e-05 1.36e-05"/>
+                <geom type="cylinder" size="0.0165 0.0075" pos="0 0 -0.0075" material="crema"/>
+                <geom type="cylinder" size="0.012 0.003" pos="0 0 -0.0165" material="scuro"/>
+                <geom type="cylinder" size="0.0035 0.0035" pos="0.0 0.0 -0.02" material="scuro"/>
+                <site name="presa_dx" pos="0 0 -0.0533" size="0.004"/>
+                <body name="pinza_dx" pos="-0.008 0 -0.02">
+                  <joint name="pinza_dx" axis="0 1 0" range="0 60"/>
+                  <inertial pos="0.0000 0.0000 -0.0200" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+                  
+                <body name="dito0_dx" pos="0.017 0.0 0.004">
+                  <joint name="dito0_dx" axis="0 -1 0" range="-40 60"/>
+                  <inertial pos="0.0000 0.0000 -0.0150" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+                  <geom type="capsule" fromto="0 0 0 0 0 -0.016" size="0.0062" material="crema"/>
+                  <geom type="capsule" fromto="0 0 -0.017 0 0 -0.033" size="0.0058" material="gomma"/>
+                </body>
+                <body name="dito1_dx" pos="0.0 0.0075 0.004">
+                  <joint name="dito1_dx" axis="0 1 0" range="-40 60"/>
+                  <inertial pos="0.0000 0.0000 -0.0150" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+                  <geom type="capsule" fromto="0 0 0 0 0 -0.016" size="0.0062" material="crema"/>
+                  <geom type="capsule" fromto="0 0 -0.017 0 0 -0.033" size="0.0058" material="gomma"/>
+                </body>
+                <body name="dito2_dx" pos="0.0 -0.0075 0.004">
+                  <joint name="dito2_dx" axis="0 1 0" range="-40 60"/>
+                  <inertial pos="0.0000 0.0000 -0.0150" mass="0.0001" diaginertia="4.00e-09 4.00e-09 4.00e-09"/>
+                  <geom type="capsule" fromto="0 0 0 0 0 -0.016" size="0.0062" material="crema"/>
+                  <geom type="capsule" fromto="0 0 -0.017 0 0 -0.033" size="0.0058" material="gomma"/>
+                </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        
+        <body name="collo_yaw" pos="0 0 0.1447">
+          <joint name="collo_imbardata" axis="0 0 1" range="-80 80"/>
+          <inertial pos="0.0000 0.0000 0.0000" mass="0.07" diaginertia="1.12e-05 1.12e-05 1.12e-05"/>
+          <geom type="cylinder" size="0.020 0.008" material="alluminio"/>
+          <body name="collo_pitch">
+            <joint name="collo_beccheggio" axis="0 1 0" range="-35 35"/>
+            <joint name="collo_rollio" axis="1 0 0" range="-25 25"/>
+            <inertial pos="0.0000 0.0000 0.0100" mass="0.115" diaginertia="1.84e-05 1.84e-05 1.84e-05"/>
+            <geom type="box" size="0.013 0.018 0.012" pos="0 0 0.012" material="scuro"/>
+            <body name="testa" pos="0 0 0.0737">
+              <inertial pos="0.0000 0.0000 0.0000" mass="0.26" diaginertia="3.74e-04 3.74e-04 3.74e-04"/>
+              <site name="camera" pos="0.0740 0 0.0120" size="0.003"/>
+              <geom type="ellipsoid" size="0.064 0.0817 0.0677" material="caramello"/>
+              <geom type="ellipsoid" size="0.050 0.0686 0.0582" pos="0.022 0 -0.006" material="crema"/>
+              <geom type="ellipsoid" size="0.044 0.062 0.03" pos="0.0300 0.0000 0.0120" material="visiera"/>
+              <geom type="ellipsoid" size="0.030 0.044 0.026" pos="0.046 0 -0.036" material="crema"/>
+              <geom type="ellipsoid" size="0.0022 0.0065 0.0017" pos="0.0757 0 -0.031" material="scuro"/>
+              <geom type="cylinder" size="0.0068 0.0028" pos="0.0764 0 0.012" material="alluminio" quat="0.7071 0 0.7071 0"/>
+              <geom type="cylinder" size="0.0046 0.0032" pos="0.0770 0 0.012" material="lente" quat="0.7071 0 0.7071 0"/>
+              <geom name="occhio_sx" type="ellipsoid" size="0.0022 0.0095 0.0155" pos="0.0693 0.029 0.012" euler="0 0 0.3559" material="occhi"/>
+              <geom name="occhio_dx" type="ellipsoid" size="0.0022 0.0095 0.0155" pos="0.0693 -0.029 0.012" euler="0 0 -0.3559" material="occhi"/>
+              <geom type="cylinder" size="0.0028 0.010" pos="-0.010 0 0.0737" material="scuro"/>
+              <geom name="led_antenna" type="sphere" size="0.0062" pos="-0.010 0 0.0867" material="led_antenna"/>
+              
+              <body name="orecchio_sx" pos="0 0.0817 0.005">
+                <joint name="orecchio_sx" axis="0 0 1" range="-40 40"/>
+                <inertial pos="0.0000 0.0060 0.0000" mass="0.02" diaginertia="3.20e-06 3.20e-06 3.20e-06"/>
+                <geom type="cylinder" size="0.032 0.0105" pos="0 0.0020 0" material="caramello" quat="0.7071 0.7071 0 0"/>
+                <geom type="cylinder" size="0.0235 0.0025" pos="0 0.0115 0" material="crema" quat="0.7071 0.7071 0 0"/>
+                <geom type="cylinder" size="0.017 0.0012" pos="0 0.0142 0" material="griglia" quat="0.7071 0.7071 0 0"/>
+              </body>
+              
+              <body name="orecchio_dx" pos="0 -0.0817 0.005">
+                <joint name="orecchio_dx" axis="0 0 1" range="-40 40"/>
+                <inertial pos="0.0000 -0.0060 0.0000" mass="0.02" diaginertia="3.20e-06 3.20e-06 3.20e-06"/>
+                <geom type="cylinder" size="0.032 0.0105" pos="0 -0.0020 0" material="caramello" quat="0.7071 0.7071 0 0"/>
+                <geom type="cylinder" size="0.0235 0.0025" pos="0 -0.0115 0" material="crema" quat="0.7071 0.7071 0 0"/>
+                <geom type="cylinder" size="0.017 0.0012" pos="0 -0.0142 0" material="griglia" quat="0.7071 0.7071 0 0"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="oggetto" mocap="true" pos="0 0 -1">
+      <geom type="cylinder" size="0.012 0.0018" material="alluminio"/>
+      <geom type="box" size="0.016 0.0055 0.0016" pos="0.024 0 0" material="alluminio"/>
+      <geom type="box" size="0.012 0.008 0.0035" pos="-0.017 0 0.0015" material="rosso"/>
+    </body>
+    <body name="cesta" mocap="true" pos="0 0 -1">
+      <geom type="box" size="0.075 0.075 0.004" pos="0 0 0.004" material="vimini"/>
+      <geom type="box" size="0.075 0.004 0.04" pos="0 0.073 0.04" material="vimini"/>
+      <geom type="box" size="0.075 0.004 0.04" pos="0 -0.073 0.04" material="vimini"/>
+      <geom type="box" size="0.004 0.075 0.04" pos="0.073 0 0.04" material="vimini"/>
+      <geom type="box" size="0.004 0.075 0.04" pos="-0.073 0 0.04" material="vimini"/>
+    </body>
+    <body name="base_ricarica" mocap="true" pos="0 0 -1">
+      <geom type="cylinder" size="0.12 0.008" pos="0 0 0.008" material="crema"/>
+      <geom type="cylinder" size="0.10 0.0015" pos="0 0 0.0165" material="scuro"/>
+      <geom name="led_base" type="box" size="0.004 0.05 0.003" pos="0.105 0 0.012" material="led_base"/>
+    </body>
+    <body name="fornello" mocap="true" pos="0 0 -1">
+      <geom type="box" size="0.25 0.3 0.42" pos="0 0 0.42" material="mobile"/>
+      <geom type="box" size="0.2 0.22 0.004" pos="0 0 0.844" material="scuro"/>
+      <geom type="cylinder" size="0.016 0.012" pos="0.252 0.12 0.74" quat="0.7071 0 0.7071 0" material="alluminio"/>
+      <geom type="cylinder" size="0.016 0.012" pos="0.252 -0.12 0.74" quat="0.7071 0 0.7071 0" material="alluminio"/>
+    </body>
+    <body name="porta" mocap="true" pos="0 0 -1">
+      <geom type="box" size="0.04 0.75 1.05" pos="0.04 0 1.05" material="mobile"/>
+      <geom type="box" size="0.02 0.42 1.0" pos="-0.005 0 1.0" material="legno_porta"/>
+      <geom type="cylinder" size="0.012 0.03" pos="-0.04 -0.33 0.98" quat="0.7071 0 0.7071 0" material="alluminio"/>
+      <geom type="box" size="0.006 0.04 0.012" pos="-0.034 -0.33 0.62" material="scuro"/>
+    </body>
+    <body name="divano" mocap="true" pos="0 0 -1">
+      <geom type="box" size="0.35 0.9 0.2" pos="0 0 0.2" material="tessuto"/>
+      <geom type="box" size="0.1 0.9 0.25" pos="-0.25 0 0.45" material="tessuto"/>
+    </body>
+  </worldbody>
+</mujoco>
