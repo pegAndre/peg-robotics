@@ -48,10 +48,18 @@ LIM = dict(
 JOINTS = []  # (nome, tipo servo)
 
 
-def j(name, axis, lim, servo):
+# Molla di compensazione in vita (N.m/rad, riposo a busto dritto): con il busto
+# piegato di 60 gradi per raccogliere da terra la gravita' chiede circa 1,36 N.m,
+# sopra la nominale dello STS3215. Una molla torsionale da 1,25 N.m/rad ne
+# compensa quasi tutta (vedi docs/FATTIBILITA.md, sezione 3).
+WAIST_SPRING = 1.25
+
+
+def j(name, axis, lim, servo, stiffness=0.0):
     JOINTS.append((name, servo, lim))
+    extra = f' stiffness="{stiffness}" springref="0"' if stiffness else ""
     return (f'<joint name="{name}" axis="{axis}" range="{lim[0]} {lim[1]}" '
-            f'class="{servo}"/>')
+            f'class="{servo}"{extra}/>')
 
 
 def leg(side):
@@ -177,7 +185,7 @@ def build(waist=True):
       <geom type="box" size="0.03 {HIP_Y + 0.012:.4f} 0.012" mass="{M['pelvis']}" material="scuro"/>
       {legs}
       <body name="busto" pos="0 0 0.005">
-        {j("vita_beccheggio", "0 1 0", (-10, 60), "sts") if waist else ""}
+        {j("vita_beccheggio", "0 1 0", (-10, 60), "sts", WAIST_SPRING) if waist else ""}
         <geom type="box" size="0.04 {D['busto_larg']/2 - 0.02:.4f} {TORSO_H/2:.4f}" pos="0 0 {TORSO_H/2:.4f}" mass="{M['torso_frame']}" material="crema"/>
         <geom name="batteria" type="box" size="0.02 0.03 0.03" pos="-0.02 0 0.03" mass="{M['battery']}" material="scuro"/>
         <geom type="cylinder" fromto="0.041 0 {TORSO_H*0.62:.4f} 0.048 0 {TORSO_H*0.62:.4f}" size="0.008" mass="0.001" material="rosso"/>

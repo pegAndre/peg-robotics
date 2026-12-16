@@ -42,6 +42,7 @@
 | 21 | Energia | Pulsante STOP rosso a fungo 16-22 mm + interruttore generale + fusibile | 1 set | 10-15 EUR |
 | 22 | Banco | Alimentatore da banco 12 V 10 A (per sviluppo senza batteria) | 1 | 20-30 EUR |
 | 23 | Struttura | Barre o tubi in alluminio 6 mm (busto), 1 m | 1 | 5-10 EUR |
+| 23b | Struttura | Molla torsionale di compensazione per la vita (circa 1,25 N.m/rad, 60-70 gradi di corsa) | 1-2 | 5-15 EUR |
 | 24 | Struttura | Cuscinetti 6x10x3 e 8x12x3.5 (giunti passivi) | 20 | 10-15 EUR |
 | 25 | Struttura | Viteria M2/M2,5/M3 inox + inserti filettati a caldo | kit | 20-30 EUR |
 | 26 | Struttura | Filamento PETG (o PLA+) 2 kg, TPU 95A 0,5 kg, PA-CF o PETG-CF 0,5 kg | - | 70-100 EUR |

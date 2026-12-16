@@ -4,10 +4,10 @@
 
 ## Esito
 
-**Fattibile.** Con le proporzioni della foto 20 il robot sta in piedi, regge l'appoggio su un piede e raccoglie oggetti piatti da terra in simulazione, con coppie statiche sotto il 40% della nominale dei servo. Servono quattro scelte progettuali:
+**Fattibile.** Con le proporzioni della foto 20 il robot sta in piedi, regge l'appoggio su un piede e raccoglie oggetti piatti da terra in simulazione, con coppie statiche sotto il 70% della nominale dei servo, e tutte le 20 mosse animate dello studio movimenti rientrano nei limiti di coppia e velocita' dei servo. Servono quattro scelte progettuali:
 
 1. **Altezza 46 cm invece di 42**, mantenendo le proporzioni della foto: a 42 cm la coscia sarebbe di 5,2 cm, troppo corta per contenere il servo STS3215 (corpo di 45 mm). A 46 cm diventa 5,7 cm, al limite ma realizzabile.
-2. **Un giunto in vita** (busto che si piega in avanti, 1 servo in piu'): senza, le gambe corte e la testa grande della foto 20 impediscono di arrivare a terra. In accovacciata stabile la punta delle dita resta a circa 4,5 cm dal suolo. Con la vita piegata di 60 gradi arriva a **1 cm**.
+2. **Un giunto in vita** (busto che si piega in avanti, 1 servo in piu'): senza, le gambe corte e la testa grande della foto 20 impediscono di arrivare a terra. In accovacciata stabile la punta delle dita resta a circa 4,5 cm dal suolo. Con la vita piegata di 60 gradi arriva a **1 cm**. In quella posa la gravita' chiede alla vita 1,36 N.m (sopra la nominale del servo): si aggiunge una **molla torsionale di compensazione** (circa 1,25 N.m/rad, scarica a busto dritto) che la riduce a quasi zero.
 3. **Computer nel busto e servo grande anche per il rollio del collo**: la testa della foto 20 e' grande (13,5 x 16,3 cm), quindi va tenuta leggera e il collo deve reggerla anche quando il corpo si inclina.
 4. **Pinze con servo STS3215** (un micro servo non stringe abbastanza).
 
@@ -61,14 +61,15 @@ Modello `sim/scimmietta_v3.xml`: 27 giunti, attuatori di posizione con la coppia
 |---|---|---|---|---|
 | In piedi, ginocchia piegate 30 gradi | stabile, baricentro a 21,8 cm | ginocchio | 0,16 | 16% |
 | Appoggio su un piede (bacino inclinato, altra gamba sollevata di 5 cm) | stabile | ginocchio d'appoggio | 0,30 | 31% |
-| Raccolta da terra: accovacciata + vita a 60 gradi, oggetto 100 g | stabile, dita a 1,1 cm da terra | caviglia | 0,31 | 31% |
+| Raccolta da terra: accovacciata + vita a 60 gradi, oggetto 100 g, con molla in vita | stabile, dita a 1,1 cm da terra | anca beccheggio | 0,68 | 69% |
+| Stessa posa **senza** molla in vita | stabile | vita | 1,36 | 139% |
 | Braccio teso in avanti con oggetto 100 g | stabile | vita | 0,38 | 39% |
 | Testa inclinata in avanti al massimo | stabile | vita | 0,21 | 21% |
 
 Immagini e video: `sim/risultati/` (in piedi, appoggio singolo, accovacciata con video della raccolta, braccio teso).
 
 Cosa ci dice: da fermo il robot lavora con ampio margine. Due scoperte che hanno cambiato il progetto:
-- **Raccolta da terra**: senza giunto in vita, la posa stabile piu' bassa (ricerca su 216 combinazioni di anca, ginocchio, caviglia, spalla e gomito) lascia le dita a 4,4-4,8 cm da terra. Con la vita: 1,1 cm, coppie sotto 0,3 N.m.
+- **Raccolta da terra**: senza giunto in vita, la posa stabile piu' bassa (ricerca su 216 combinazioni di anca, ginocchio, caviglia, spalla e gomito) lascia le dita a 4,4-4,8 cm da terra. Con la vita: 1,1 cm. Correzione del 16 dicembre: nella prima versione la coppia della vita risultava bassa perche' il giunto era appoggiato al fine corsa e la reazione del fine corsa non veniva contata (segnalato dal thread movimenti). Contandola, la vita deve reggere 1,36 N.m: da qui la molla di compensazione, con cui la vita scende a circa 0 e il giunto piu' caricato diventa l'anca (0,68 N.m, 69%).
 - **Appoggio singolo**: le caviglie della foto 20 (come Microduck e Open Duck) non hanno il rollio, quindi per stare su un piede il bacino si inclina di circa 25 gradi. In camminata succede in modo dinamico e molto meno marcato, ma il collo deve compensare: il rollio del collo con un micro servo arriva a meta' della sua coppia di stallo, per questo diventa uno STS3215.
 
 ## 4. Coppie in camminata (stima analitica, da confermare con RL)
@@ -99,13 +100,20 @@ Per tenere 100 g servono circa 2.0 N di chiusura: un SCS0009 ne da' 2.5 N (margi
 
 Le 16 mosse e 4 routine dello studio movimenti (`movimenti/traiettorie/`, PR 3) sono state passate nella dinamica inversa del modello: per ogni istante si calcola la coppia che ogni servo deve dare e la si confronta con quella che il servo riesce a dare **a quella velocita'** (curva coppia-velocita': lo STS3215 a 12 V fa 2,94 N.m da fermo e zero a 45 giri/min, cioe' 4,7 rad/s).
 
-Risultato: **le coppie vanno bene, il limite vero e' la velocita' dei servo.**
+Risultato della prima passata: **le coppie andavano bene, il limite vero era la velocita' dei servo.** Il thread movimenti ha poi corretto le mosse (commit 548089b): con le nuove traiettorie e la molla in vita **tutte le 20 mosse e routine risultano OK** (uso massimo 51%, velocita' massima 78% di quella a vuoto).
+
+Prima passata (traiettorie originali):
 
 - **Coppie**: picchi sotto 0,92 N.m su tutti i giunti delle gambe (sotto la nominale), 1,8 N.m solo sulla vita nella mossa "raccoglie".
 - **Camminata a 0,10 m/s**: le ginocchia girano al 94% della velocita' massima del servo, e a quella velocita' la coppia disponibile non basta (uso 139%). Cosi' com'e' non si puo' fare: va rallentato il passo (circa 0,06-0,07 m/s, oppure passi piu' corti a cadenza piu' bassa) o vanno valutati servo con rapporto di riduzione piu' basso (piu' veloci, meno coppia) per anche e ginocchia, da verificare con Feetech.
 - **"Raccoglie"**: la vita regge 1,8 N.m di picco e 1,2 N.m medi (sopra la nominale: si scalderebbe). Con la posa di raccolta trovata in `sim/prove_statiche.py` (ginocchia piu' piegate, baricentro sopra i piedi) la vita scende sotto 0,1 N.m: conviene usare quella.
 - **Orecchie**: gli scatti rapidi di "si/no" e delle routine superano la curva dei micro servo SCS0009 (uso 109%): basta renderli un po' piu' lenti.
 - Tutte le altre mosse espressive (ascolta, cerca, curioso, indica, porge, scatta foto, si siede, sveglia, respiro) sono **OK**.
+
+Correzioni applicate (seconda passata, tutte **OK**):
+- camminata rallentata a 0,067 m/s con passi da 4 cm ogni 0,6 s: anca al 64% della velocita' a vuoto, uso 21%. Conta la lunghezza del passo piu' della cadenza;
+- raccolta con la molla in vita: vita scarica, uso massimo 15%;
+- scatti delle orecchie piu' morbidi.
 
 Nota sulle caviglie: senza rollio di caviglia (come Microduck e Open Duck) la camminata animata fa dondolare il bacino fino a 17 gradi. Aggiungere il rollio di caviglia (2 servo, circa +110 g e +50 EUR) ridurrebbe il dondolio; la scelta si fa dopo la prima camminata RL.
 

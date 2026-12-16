@@ -5,10 +5,11 @@ Modello fisico della scimmietta con le **proporzioni della foto 20** (`docs/conc
 | File | Cosa fa |
 |---|---|
 | `scimmietta.py` | genera il modello MJCF dalle misure di `tools/fattibilita.py` |
-| `scimmietta_v3.xml` | modello di riferimento: 27 giunti (con giunto in vita), 2,68 kg, servo STS3215 e SCS0009 con i loro limiti di coppia |
+| `scimmietta_v3.xml` | modello di riferimento: 27 giunti (con giunto in vita e molla di compensazione da 1,25 N.m/rad), 2,68 kg, servo STS3215 e SCS0009 con i loro limiti di coppia |
 | `scimmietta_v3_senza_vita.xml` | variante senza giunto in vita, per confronto |
 | `posture.py` | posture di riferimento e utilita' (caricamento, rendering) |
-| `prove_statiche.py` | prove quasi-statiche: in piedi, appoggio singolo, raccolta da terra, braccio teso, testa inclinata |
+| `prove_statiche.py` | prove quasi-statiche: in piedi, appoggio singolo, raccolta da terra, braccio teso, testa inclinata (coppie contate includendo i fine corsa) |
+| `coppie_mosse.py` | dinamica inversa sulle traiettorie di `movimenti/traiettorie/` con la curva coppia-velocita' dei servo |
 | `risultati/` | tabelle delle coppie, immagini e video delle prove |
 
 ## Uso

@@ -78,7 +78,7 @@
         </body>
       </body>
       <body name="busto" pos="0 0 0.005">
-        <joint name="vita_beccheggio" axis="0 1 0" range="-10 60" class="sts"/>
+        <joint name="vita_beccheggio" axis="0 1 0" range="-10 60" class="sts" stiffness="1.25" springref="0"/>
         <geom type="box" size="0.04 0.0400 0.0683" pos="0 0 0.0683" mass="0.52" material="crema"/>
         <geom name="batteria" type="box" size="0.02 0.03 0.03" pos="-0.02 0 0.03" mass="0.16" material="scuro"/>
         <geom type="cylinder" fromto="0.041 0 0.0847 0.048 0 0.0847" size="0.008" mass="0.001" material="rosso"/>

@@ -21,6 +21,21 @@ STALL, RATED = 30 * 0.0981, 10 * 0.0981
 VIDEO = "--video" in sys.argv
 
 
+def joint_torques(m, d):
+    """Coppia che il giunto deve reggere: forza dell'attuatore piu' l'eventuale
+    reazione del fine corsa (se il giunto e' appoggiato al fine corsa, quella
+    coppia nella realta' la deve dare il servo o una battuta meccanica)."""
+    tau = d.actuator_force.copy()
+    for i in range(d.nefc):
+        if d.efc_type[i] == mujoco.mjtConstraint.mjCNSTR_LIMIT_JOINT:
+            jid = d.efc_id[i]
+            name = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_JOINT, jid)
+            aid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_ACTUATOR, name)
+            if aid >= 0:
+                tau[aid] += d.efc_force[i] * d.efc_J[i * m.nv + m.jnt_dofadr[jid]]
+    return tau
+
+
 def run(m, d, secs, frames=None, r=None, every=20, cam=None):
     """Simula e restituisce le coppie medie dell'ultimo mezzo secondo."""
     n = int(secs / m.opt.timestep)
@@ -28,7 +43,7 @@ def run(m, d, secs, frames=None, r=None, every=20, cam=None):
     for i in range(n):
         mujoco.mj_step(m, d)
         if i >= n - int(0.5 / m.opt.timestep):
-            acc += np.abs(d.actuator_force)
+            acc += np.abs(joint_torques(m, d))
             cnt += 1
         if frames is not None and i % every == 0:
             frames.append(P.snap(r, m, d, **(cam or {})))
