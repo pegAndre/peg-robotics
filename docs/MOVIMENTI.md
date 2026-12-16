@@ -1,14 +1,14 @@
 # Studio dei movimenti: cosa puo' fare la scimmietta
 
-> Versione 1.1 (16 dicembre 2026): camminata rallentata e raccolta corretta dopo la verifica delle coppie con la dinamica inversa. Robot: scimmietta v3 con visiera, proporzioni della foto 20 (`docs/concept/20-foto-ia-visiera-cammina.png`), 46 cm, 2,7 kg, 27 giunti con lo stesso scheletro della simulazione (`sim/scimmietta_v3.xml`). Video, GIF e numeri sono generati dal codice in `movimenti/` (istruzioni in `movimenti/README.md`). Come i comportamenti usano queste mosse: `docs/COMPORTAMENTI.md`.
+> Versione 1.2 (16 dicembre 2026): camminata rallentata dopo la verifica delle coppie con la dinamica inversa, e molla di compensazione in vita. Robot: scimmietta v3 con visiera, proporzioni della foto 20 (`docs/concept/20-foto-ia-visiera-cammina.png`), 46 cm, 2,7 kg, 27 giunti con lo stesso scheletro della simulazione (`sim/scimmietta_v3.xml`). Video, GIF e numeri sono generati dal codice in `movimenti/` (istruzioni in `movimenti/README.md`). Come i comportamenti usano queste mosse: `docs/COMPORTAMENTI.md`.
 
 ## In breve
 
 - **16 mosse e 4 routine** (le attivita' quotidiane) animate in MuJoCo, ognuna con un video di pochi secondi. Tutte restano in equilibrio: il punto di appoggio dinamico (ZMP) non esce mai dai piedi, con almeno **13 mm di margine**.
-- **I servo ce la fanno**: con la dinamica inversa (coppie richieste confrontate con la curva coppia-velocita' dei servo, [COPPIE_MOSSE.md](movimenti/COPPIE_MOSSE.md)) tutte le mosse sono OK, tranne la raccolta da terra che e' **al limite per la vita** (sezione 4.4).
+- **I servo ce la fanno**: con la dinamica inversa (coppie richieste confrontate con la curva coppia-velocita' dei servo, [COPPIE_MOSSE.md](movimenti/COPPIE_MOSSE.md)) **tutte le 20 mosse e routine sono OK**, a patto di mettere una **molla di compensazione in vita** (1,25 N.m/rad, gia' nel modello di simulazione e nella BOM): senza, la raccolta da terra chiede al servo della vita 1,7 N.m (sezione 4.4).
 - **La camminata va a 0,067 m/s** (passi da 4 cm ogni 0,6 s). A 0,10 m/s le ginocchia non ce la facevano: chiedevano il 139% della coppia disponibile a quella velocita'. A limitare e' la lunghezza del passo, non la cadenza (sezione 4.2).
 - **Le gambe non hanno il rollio di caviglia** (5 giunti per gamba, come Open Duck). Quindi il piede resta piatto solo se la gamba sta nel suo piano verticale, e il peso si sposta da un piede all'altro **dondolando bacino e busto di circa 14 gradi**: un'andatura "a pinguino". Il collo compensa meta' del dondolio, cosi' la camera resta piu' dritta. E' la scoperta piu' importante per il disegno delle gambe (sezione 4.1).
-- **Raccogliere da terra si puo', ma al limite**: vita a 60 gradi (il massimo), ginocchia a 91 gradi, bacino 5,6 cm piu' basso. Il servo della vita regge 1,7 N.m per circa 3 secondi (il 57% dello stallo, sopra la coppia nominale): conviene una molla che compensi il peso del busto o un servo piu' forte in vita.
+- **Raccogliere da terra si puo'**: vita a 60 gradi (il massimo), ginocchia a 91 gradi, bacino 5,6 cm piu' basso. Senza molla il servo della vita dovrebbe reggere 1,7 N.m per circa 3 secondi (sopra la coppia nominale); con la molla usa al massimo il 15% della coppia disponibile.
 - Testa, orecchie e coda hanno margine: nessun servo della parte espressiva supera il 61% della velocita'.
 - Tre piccole modifiche ai fine corsa renderebbero le mosse piu' comode: collo in giu' fino a 45 gradi, spalla verso l'interno fino a -20 gradi, vita fino a 65 gradi (sezione 4.6).
 
@@ -67,7 +67,7 @@ Ogni routine e' una catena delle mosse qui sopra, nello stesso ordine dell'alber
 | **Dove ho lasciato...?** | ascolta la domanda, ci pensa, indica la direzione ("Le ho viste vicino al divano alle 18:40"), si gira, cammina, cerca con lo sguardo, indica le chiavi ("Eccole!"), festa | 37 s | [![routine_dove_ho_lasciato](movimenti/video/routine_dove_ho_lasciato.jpg)](movimenti/video/routine_dove_ho_lasciato.mp4) |
 | **Riordino e "portami..."** | cerca le chiavi a terra, cammina, le raccoglie, si gira e cammina con l'oggetto in mano, lo posa nella cesta, festa | 37 s | [![routine_riordino](movimenti/video/routine_riordino.jpg)](movimenti/video/routine_riordino.mp4) |
 
-Tutte e quattro passano la verifica: ZMP sempre dentro i piedi con almeno 13 mm di margine, e coppie OK nella dinamica inversa; il Riordino e' "al limite" solo per la vita, durante la raccolta.
+Tutte e quattro passano la verifica: ZMP sempre dentro i piedi con almeno 13 mm di margine, e coppie OK nella dinamica inversa (con la molla in vita).
 
 ## 4. Cosa abbiamo imparato sul corpo
 
@@ -121,12 +121,12 @@ E' la mossa al limite del corpo, ma sta in equilibrio con largo margine (ZMP +38
 
 - vita a 60 gradi (il suo massimo), ginocchia a 91 gradi, anca a -94 gradi (massimo -100);
 - bacino 5,6 cm piu' basso e 7 cm piu' indietro che da fermo, per bilanciare busto e testa in avanti;
-- **la vita regge il busto piegato**: 1,7 N.m di picco per circa 3 secondi, cioe' il 57% della coppia di stallo e il 172% della nominale (0,98 N.m), con una media di 1,1 N.m sugli 8 secondi della mossa. Il braccio sinistro portato indietro come contrappeso la abbassa da 1,8 a 1,7 N.m; scendere di piu' con le ginocchia e piegare meno la vita la abbassa poco (1,5 N.m) ma fa girare troppo in fretta il gomito;
+- **la vita regge il busto piegato**: senza aiuti servono 1,7 N.m di picco per circa 3 secondi, cioe' il 57% della coppia di stallo e il 172% della nominale (0,98 N.m). Il braccio sinistro portato indietro come contrappeso la abbassa da 1,8 a 1,7 N.m; scendere di piu' con le ginocchia e piegare meno la vita la abbassa poco (1,5 N.m) ma fa girare troppo in fretta il gomito. La soluzione e' la molla qui sotto;
 - l'oggetto deve stare **3-4 cm davanti alle punte dei piedi, sotto la spalla destra**: la camminata deve fermarsi nel punto giusto con un errore di circa 2 cm, altrimenti serve un passettino di correzione;
 - il collo arriva a fine corsa (35 gradi in giu') per guardare l'oggetto, e la spalla destra a fine corsa verso l'interno (-10 gradi); la mano arriva a 4 mm dal bersaglio, che le tre dita della pinza recuperano;
 - gli ultimi centimetri della mano verso l'oggetto e la risalita sono lenti (0,8-0,9 s): vicino al braccio teso il gomito deve girare molto per poco spostamento.
 
-Proposta per la vita, da scegliere con il thread della simulazione: una **molla di compensazione** (torsione o elastico tra busto e bacino, circa 1 N.m a 60 gradi e quasi nulla da dritto), che scarica il servo proprio quando serve; in alternativa un servo piu' forte solo in vita (classe 50 kg.cm).
+**Molla di compensazione in vita** (decisa con il thread della simulazione): molla torsionale tra busto e bacino, a riposo con il busto dritto, rigidezza 1,25 N.m/rad, cioe' circa 1,3 N.m a 60 gradi e niente da dritto. Scarica il servo proprio quando il busto e' piegato: in simulazione 1,0 N.m/rad lascia 0,3 N.m residui, 1,6 sovracompensa. Con 1,25 N.m/rad nella raccolta la vita scende a 0,39 N.m di picco (15% della coppia disponibile). E' gia' in `sim/scimmietta_v3.xml`, nel modello delle animazioni e nella BOM (5-15 EUR).
 
 ### 4.5 Guardare, indicare, porgere
 
@@ -162,5 +162,5 @@ Non coperto da questo studio:
 Prossimi passi:
 
 1. Simulazione fisica delle mosse con le gambe usando le traiettorie in `movimenti/traiettorie/`.
-2. Decidere i fine corsa della sezione 4.6, la molla in vita (sezione 4.4) e, dopo la policy RL, il rollio di caviglia (sezione 4.1).
+2. Decidere i fine corsa della sezione 4.6 e, dopo la policy RL, il rollio di caviglia (sezione 4.1). Provare al banco la molla in vita (sezione 4.4).
 3. Portare `movimenti/linguaggio.py` (espressioni e LED) sul display ST7789 e sui LED veri al banco.

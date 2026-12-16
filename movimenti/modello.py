@@ -48,6 +48,10 @@ L_UA, L_FA, L_HAND = D["braccio"], D["avambraccio"], D["mano"]
 FOOT_L, FOOT_W = D["piede_lung"], D["piede_larg"]
 FOOT_X = 0.012                       # centro del piede davanti alla caviglia
 
+# molla torsionale di compensazione in vita (N.m/rad, riposo a busto dritto), come sim/scimmietta.py:
+# scarica il servo della vita quando il busto e' piegato per raccogliere da terra
+MOLLA_VITA = 1.25
+
 # masse (kg) come sim/scimmietta.py
 M = dict(pelvis=0.09, torso_frame=0.52, battery=0.16, tail=0.06,
          neck_yaw=0.07, neck_pitch=0.115, head=0.26, ear=0.02,
@@ -95,9 +99,11 @@ def I(pos, mass, r=0.02):
     return f'<inertial pos="{f(pos)}" mass="{mass:.4g}" diaginertia="{i:.2e} {i:.2e} {i:.2e}"/>'
 
 
-def J(name, axis, lim, servo):
+def J(name, axis, lim, servo, molla=0.0):
+    """giunto motorizzato; molla = rigidezza (N.m/rad) di una molla con riposo a 0 gradi"""
     GIUNTI[name] = servo
-    return f'<joint name="{name}" axis="{axis}" range="{lim[0]} {lim[1]}"/>'
+    extra = f' stiffness="{molla}" springref="0"' if molla else ""
+    return f'<joint name="{name}" axis="{axis}" range="{lim[0]} {lim[1]}"{extra}/>'
 
 
 def Jp(name, axis, lim):
@@ -276,7 +282,7 @@ def busto():
         for x in (0.030, -0.030) for y in (0.047, -0.047))
     return f'''
       <body name="busto" pos="0 0 {TORSO_OFF}">
-        {J("vita_beccheggio", "0 1 0", LIM["waist"], "STS3215")}
+        {J("vita_beccheggio", "0 1 0", LIM["waist"], "STS3215", molla=MOLLA_VITA)}
         <inertial pos="-0.004 0 {TORSO_H/2-0.01:.4f}" mass="{M['torso_frame']+M['battery']:.3f}" diaginertia="8e-4 7e-4 5e-4"/>
         {RB((0, 0, TORSO_H/2), (0.032, 0.046, TORSO_H/2-0.004), 'scuro')}
         {RB((0.012, 0, TORSO_H/2-0.004), (0.026, 0.041, TORSO_H/2-0.012), 'crema', e=0.3)}

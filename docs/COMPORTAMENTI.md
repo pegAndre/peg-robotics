@@ -29,7 +29,7 @@ Regola d'oro: **l'LLM propone, gli strati 1-3 decidono**. Un comando a voce non 
 | Canale | Hardware | Chi lo usa di solito | Note di convivenza |
 |---|---|---|---|
 | Gambe (10 giunti) | 10 STS3215, bus gambe | compito (camminare, accovacciarsi) | la camminata e' una policy RL che riceve solo `move(v, w)`; le altre mosse delle gambe sono keyframe |
-| Vita (1) | 1 STS3215 | compito (raccogliere, guardare in alto) | serve a raccogliere da terra (60 gradi, al limite di coppia: restare giu' il meno possibile) e a guardare in alto (-8 gradi) |
+| Vita (1) | 1 STS3215 | compito (raccogliere, guardare in alto) | serve a raccogliere da terra (60 gradi, aiutata da una molla che regge il busto piegato) e a guardare in alto (-8 gradi) |
 | Braccio destro (4) + pinza | 4 STS3215 + 1 SCS0009 (polso) | compito: prendere, portare, porgere, indicare | e' il braccio "da lavoro" |
 | Braccio sinistro (4) + pinza | idem | carattere e equilibrio: salutare, indicare, bilanciare | se il destro tiene un oggetto, i gesti li fa il sinistro |
 | Collo (3) | 3 STS3215 | compito quando serve la camera, altrimenti carattere | **la camera si muove con la testa**; mentre cammina il rollio del collo compensa meta' del dondolio del busto |

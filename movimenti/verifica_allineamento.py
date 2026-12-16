@@ -4,7 +4,7 @@ Uso:
     python movimenti/verifica_allineamento.py [percorso/sim/scimmietta_v3.xml]
 
 Confronta, per ogni giunto motorizzato del modello di simulazione: esistenza, asse,
-limiti e posizione del giunto nella posa zero; poi la massa totale e la posizione del
+limiti, molla e posizione del giunto nella posa zero; poi la massa totale e la posizione del
 baricentro nella posa zero. Le traiettorie delle mosse (angoli per nome di giunto) e
 le verifiche di equilibrio valgono per tutti e due i modelli solo se il controllo passa.
 """
@@ -31,7 +31,8 @@ def giunti(path):
         n = m.joint(i).name
         b = m.jnt_bodyid[i]
         R = d.xmat[b].reshape(3, 3)
-        out[n] = dict(asse=R @ m.jnt_axis[i], pos=d.xanchor[i] - base, lim=np.degrees(m.jnt_range[i]))
+        out[n] = dict(asse=R @ m.jnt_axis[i], pos=d.xanchor[i] - base, lim=np.degrees(m.jnt_range[i]),
+                      molla=float(m.jnt_stiffness[i]))
     return out
 
 
@@ -58,10 +59,12 @@ def main():
         dp = np.linalg.norm(ga["pos"] - gs["pos"]) * 1000
         da = np.degrees(np.arccos(np.clip(np.dot(ga["asse"], gs["asse"]), -1, 1)))
         dl = np.abs(ga["lim"] - gs["lim"]).max()
-        stato = "ok" if dp < 1.0 and da < 0.5 and dl < 0.5 else "DIVERSO"
+        dk = abs(ga["molla"] - gs["molla"])
+        stato = "ok" if dp < 1.0 and da < 0.5 and dl < 0.5 and dk < 0.01 else "DIVERSO"
         if stato != "ok":
             errori += 1
-        print(f"{n:22s} {stato:8s} posizione {dp:5.1f} mm  asse {da:5.1f} gradi  limiti {dl:5.1f} gradi")
+        molla = f"  molla {ga['molla']:.2f}/{gs['molla']:.2f} N.m/rad" if ga["molla"] or gs["molla"] else ""
+        print(f"{n:22s} {stato:8s} posizione {dp:5.1f} mm  asse {da:5.1f} gradi  limiti {dl:5.1f} gradi{molla}")
     extra = sorted(set(a) - set(s) - {n for n in a if n.startswith(("dito", "coda_seg"))})
     if extra:
         print("Solo nel modello animazioni (motorizzati):", ", ".join(extra))

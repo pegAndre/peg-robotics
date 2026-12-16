@@ -123,7 +123,7 @@
       </body>
       
       <body name="busto" pos="0 0 0.005">
-        <joint name="vita_beccheggio" axis="0 1 0" range="-10 60"/>
+        <joint name="vita_beccheggio" axis="0 1 0" range="-10 60" stiffness="1.25" springref="0"/>
         <inertial pos="-0.004 0 0.0583" mass="0.680" diaginertia="8e-4 7e-4 5e-4"/>
         <geom type="mesh" mesh="rb6" pos="0.0000 0.0000 0.0683" material="scuro" />
         <geom type="mesh" mesh="rb7" pos="0.0120 0.0000 0.0643" material="crema" />
