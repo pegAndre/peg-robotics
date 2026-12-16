@@ -160,7 +160,7 @@ class Respiro(Mossa):
 # Le gambe hanno 5 giunti (anca x3, ginocchio, caviglia di beccheggio) come Open Duck: senza rollio di
 # caviglia il piede resta piatto solo se la gamba sta nel suo piano verticale, quindi il peso si sposta
 # di lato inclinando bacino e busto sull'anca (dondolio "a pinguino"), non traslando il bacino.
-ZMP_LATO = 0.75        # ZMP voluto durante l'appoggio singolo: frazione della distanza del piede dal centro
+ZMP_LATO = 0.6         # ZMP voluto durante l'appoggio singolo: frazione della distanza del piede dal centro
 ROLLIO_BACINO_W = 0.3  # peso (debole) del rollio del bacino nella IK: e' libero di dondolare
 COMPENSA_TESTA = 0.5   # il collo compensa meta' del dondolio per tenere la camera piu' dritta
 
@@ -197,15 +197,15 @@ def presa_tenuta(c, lato):
 
 class Cammina(Mossa):
     nome, titolo, attivita = "cammina", "Cammina", "Base"
-    descr = ("Camminata lenta (0,10 m/s) a piedi sempre piatti: senza rollio di caviglia il peso passa da un piede "
+    descr = ("Camminata lenta (circa 0,07 m/s) a piedi sempre piatti: senza rollio di caviglia il peso passa da un piede "
              "all'altro dondolando bacino e busto sull'anca; braccia vicine al corpo, collo che compensa meta' del "
              "dondolio e guarda il pavimento davanti.")
     passi = 10
-    s = 0.05          # distanza tra un appoggio e il successivo (m)
-    Ts = 0.50         # durata di un passo (s)
+    s = 0.04          # distanza tra un appoggio e il successivo (m)
+    Ts = 0.60         # durata di un passo (s)
     alza = 0.010      # altezza del piede in volo (m)
     ds = 0.08         # frazione del passo in doppio appoggio, all'inizio e alla fine
-    abbassa = 0.020   # bacino piu' basso che da fermo: ginocchia piegate, gamba mai tesa
+    abbassa = 0.025   # bacino piu' basso che da fermo: ginocchia piegate, gamba mai tesa
     t0 = 0.6          # spostamento iniziale del peso
     camera = dict(az=130, el=-10, dist=1.05, alt=0.22)
     oggetto_in_mano = None
@@ -301,6 +301,7 @@ class Gira(Mossa):
     Ts = 0.6
     ds = 0.12
     alza = 0.010
+    abbassa = 0.020
     t0 = 0.6
     camera = dict(az=150, el=-14, dist=0.95, alt=0.22)
     espr = "neutro"
@@ -355,7 +356,7 @@ class Gira(Mossa):
         pyaw = 0.5 * (yaw["sx"] + yaw["dx"])
         sw = by / 0.02
         avanti = ease(t / 0.6) * (1 - ease((t - (self.durata - 1.2)) / 0.9))
-        zb = Z - 0.008 * ease(t / 0.5) * (1 - ease((t - self.durata + 0.5) / 0.5))
+        zb = Z - self.abbassa * ease(t / 0.5) * (1 - ease((t - self.durata + 0.5) / 0.5))
         g = {"collo_imbardata": 0.6 * math.degrees(A - pyaw) * avanti, "coda": -12 * sw,
              "vita_beccheggio": 3, "collo_beccheggio": 6}
         if self.oggetto_in_mano:
@@ -377,7 +378,7 @@ class Saluta(Mossa):
     camera = dict(az=165, el=-8, dist=0.9, alt=0.26)
 
     def posa(self, c, t, o):
-        su = finestra(t, 0.3, 4.4, 1.0)
+        su = finestra(t, 0.3, 4.6, 1.3)
         w = math.sin(2 * math.pi * 1.4 * (t - 1.0)) * finestra(t, 1.0, 3.9, 0.4)
         g = {"spalla_beccheggio_dx": -10 - 140 * su, "spalla_rollio_dx": 12 + 18 * su + 10 * w, "gomito_dx": 25 + 30 * su,
              "polso_dx": 28 * w, "pinza_dx": 10 + 35 * su,
@@ -399,7 +400,9 @@ class SiNo(Mossa):
         si = 12 * math.sin(2 * math.pi * 1.6 * (t - 0.3)) * finestra(t, 0.3, 1.9, 0.25)
         no = 20 * math.sin(2 * math.pi * 1.3 * (t - 2.3)) * finestra(t, 2.3, 3.9, 0.25)
         g = {"collo_beccheggio": si, "collo_imbardata": no, "coda": 8 * math.sin(2 * math.pi * 0.6 * t)}
-        g.update(orecchie_giunti(15 + 0.8 * si if t < 2.1 else -15, 15 + 0.8 * si if t < 2.1 else -15))
+        b = ease((t - 1.9) / 0.4)          # orecchie da "contente" a "giu'" senza scatti
+        e = (15 + 0.8 * si) * (1 - b) - 15 * b
+        g.update(orecchie_giunti(e, e))
         self.in_piedi(c, o, g)
         return stato(espressione="felice" if t < 2.1 else "triste", voce="Si'!" if 0.3 < t < 1.9 else ("No..." if 2.3 < t < 3.9 else None),
                      sensori=("Microfoni", "Camera: volto"), nota="Collo: si' = beccheggio, no = imbardata")
@@ -472,31 +475,35 @@ class ScattaFoto(Mossa):
 class Raccoglie(Mossa):
     nome, titolo, attivita = "raccoglie", "Si accovaccia e raccoglie le chiavi", "Riordino / portami"
     descr = "Guarda l'oggetto, si accovaccia piegando ginocchia e vita (60 gradi, il massimo), allunga la mano destra, chiude la pinza e si rialza tenendolo davanti al petto."
-    durata = 8.0
+    durata = 8.3
     ogg = (0.09, -0.074)
     camera = dict(az=115, el=-14, dist=0.85, alt=0.18)
+    vita_max = 60.0       # gradi di vita in fondo alla discesa
+    giu_z = 0.055         # quanto scende il bacino (m)
+    braccio_sx = 30.0     # braccio sinistro: negativo = in avanti, positivo = indietro (contrappeso)
 
     def posa(self, c, t, o):
         ox, oy = self.ogg
-        giu = finestra(t, 1.1, 6.6, 1.6)
-        vita = 60 * giu
-        z = Z - 0.055 * giu
+        giu = finestra(t, 1.1, 6.9, 1.6)
+        vita = self.vita_max * giu
+        z = Z - self.giu_z * giu
         riposo = (MANO_RIPOSO[0], -MANO_RIPOSO[1], MANO_RIPOSO[2])
         sopra = (ox - 0.005, oy, 0.06)
         presa = (ox, oy, 0.014)
         petto = (0.09, -0.085, 0.22)
-        mano = K((0, riposo), (1.1, riposo), (2.9, sopra), (3.6, presa), (4.4, presa), (5.0, sopra), (6.8, petto))(t)
-        pinza = K((0, 10), (1.6, 10), (2.6, 55), (3.8, 55), (4.3, 8))(t)
+        # ultimi centimetri lenti: vicino al braccio teso il gomito deve girare in fretta
+        mano = K((0, riposo), (1.1, riposo), (2.8, sopra), (3.7, presa), (4.5, presa), (5.3, sopra), (7.0, petto))(t)
+        pinza = K((0, 10), (1.6, 10), (2.6, 55), (3.9, 55), (4.4, 8))(t)
         g = {"vita_beccheggio": vita, "pinza_dx": pinza, "polso_dx": 0, "coda": 10 * math.sin(2 * math.pi * 0.5 * t) + 8 * giu,
-             "spalla_beccheggio_sx": -10 - 25 * giu, "spalla_rollio_sx": 25 * giu, "gomito_sx": 25 + 20 * giu}
+             "spalla_beccheggio_sx": -10 + self.braccio_sx * giu, "spalla_rollio_sx": 25 * giu, "gomito_sx": 25 + 20 * giu}
         g.update(orecchie_giunti(20, 20))
         self.in_piedi(c, o, g, mani={"dx": mano}, z=z, com=(COM_X, 0.0), iters=16)
         b = ease((t - 5.0) / 1.6)
         guardo = tuple(np.array(o.w(ox, oy, 0.0)) * (1 - b) + np.array(o.w(0.6, 0.0, 0.32)) * b)
-        c.guarda(guardo, peso=min(1.0, t / 0.8) * (1 - ease((t - 6.6) / 1.0)))
-        in_mano = t >= 4.25
+        c.guarda(guardo, peso=min(1.0, t / 0.8) * (1 - ease((t - 6.9) / 1.0)))
+        in_mano = t >= 4.35
         return stato(espressione="concentrato" if 0.8 < t < 4.6 else ("felice" if t > 5.6 else "neutro"), coda="lavora",
-                     voce="Preso!" if 5.8 < t < 7.6 else None, oggetto_mano="dx" if in_mano else None,
+                     voce="Preso!" if 5.8 < t < 7.9 else None, oggetto_mano="dx" if in_mano else None,
                      oggetto=None if in_mano else ("mondo", o.w(ox, oy, 0.002), o.yaw + 0.6),
                      sensori=("Camera: chiavi", "Visione: posa di presa", "Corrente pinza", "IMU"),
                      nota="Vita 60 gradi + ginocchia: la mano arriva a terra con il baricentro sopra i piedi")
@@ -620,7 +627,7 @@ class Festa(Mossa):
         b = 0.6 * math.sin(2 * math.pi * 1.6 * (t - 0.2)) * a
         g = {"spalla_beccheggio_sx": -10 - 120 * a + 10 * b, "spalla_beccheggio_dx": -10 - 120 * a - 10 * b,
              "spalla_rollio_sx": 12 + 30 * a, "spalla_rollio_dx": 12 + 30 * a, "gomito_sx": 25 + 20 * a, "gomito_dx": 25 + 20 * a,
-             "collo_rollio": 10 * b, "coda": 30 * math.sin(2 * math.pi * 2.2 * t) * a, "pinza_sx": 10 + 30 * a, "pinza_dx": 10 + 30 * a}
+             "collo_rollio": 10 * b, "coda": 25 * math.sin(2 * math.pi * 1.8 * t) * a, "pinza_sx": 10 + 30 * a, "pinza_dx": 10 + 30 * a}
         g.update(orecchie_giunti(30 * a, 30 * a))
         self.in_piedi(c, o, g, z=Z - 0.010 * a * (0.5 + 0.5 * math.sin(2 * math.pi * 2.4 * t)))
         return stato(espressione="felice", coda="ok", coda_onda=10 * a, voce="Evviva!" if 0.6 < t < 2.8 else None,

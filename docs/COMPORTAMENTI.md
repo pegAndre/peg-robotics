@@ -1,6 +1,6 @@
 # Studio dei comportamenti: come si incastrano nel corpo
 
-> Versione 1.0 (16 dicembre 2026). Robot: scimmietta v3 con visiera, proporzioni della foto 20 (`docs/concept/20-foto-ia-visiera-cammina.png`), 46 cm, 27 giunti (scheletro di `sim/`). Le mosse citate sono in `docs/MOVIMENTI.md` e nei video `docs/movimenti/video/`. Il vocabolario espressivo (visiera, LED, orecchie) e' codice: `movimenti/linguaggio.py`.
+> Versione 1.1 (16 dicembre 2026). Robot: scimmietta v3 con visiera, proporzioni della foto 20 (`docs/concept/20-foto-ia-visiera-cammina.png`), 46 cm, 27 giunti (scheletro di `sim/`). Le mosse citate sono in `docs/MOVIMENTI.md` e nei video `docs/movimenti/video/`. Il vocabolario espressivo (visiera, LED, orecchie) e' codice: `movimenti/linguaggio.py`.
 
 ## In breve
 
@@ -9,7 +9,7 @@
 - Tre vincoli del corpo decidono molte regole:
   1. **La camera e' nella visiera**: ogni gesto della testa sposta l'inquadratura. Quando un compito usa la camera (foto, ricerca, presa), il collo e' del compito e le emozioni passano solo da visiera, orecchie e coda.
   2. **I microfoni sono nelle orecchie, che si muovono**: mentre ascolta, le orecchie si fermano "attente" in avanti e la coda smette di scodinzolare (meno rumore dei servo, direzione del suono stabile).
-  3. **Camminare usa quasi tutta la velocita' dei servo delle gambe** (87-88%, vedi `docs/MOVIMENTI.md`) e, senza rollio di caviglia, **fa dondolare il busto fino a 17 gradi**: mentre cammina le braccia restano vicine al corpo e fanno solo piccoli gesti, le foto si scattano da fermo e non si cammina mentre si raccoglie.
+  3. **La camminata e' lenta** (0,067 m/s, limitata dalle ginocchia, vedi `docs/MOVIMENTI.md`) e, senza rollio di caviglia, **fa dondolare il busto di circa 14 gradi**: mentre cammina le braccia restano vicine al corpo e fanno solo piccoli gesti, le foto si scattano da fermo e non si cammina mentre si raccoglie. Per i compiti conta piu' la pazienza che la velocita': 5 metri in poco piu' di un minuto.
 - Le 4 attivita' quotidiane sono **alberi di comportamento** costruiti con le stesse 16 mosse; ogni attivita' ha la sua gestione degli errori (persona non trovata, oggetto non trovato, caduta, batteria bassa).
 
 ## 1. Architettura a strati
@@ -29,7 +29,7 @@ Regola d'oro: **l'LLM propone, gli strati 1-3 decidono**. Un comando a voce non 
 | Canale | Hardware | Chi lo usa di solito | Note di convivenza |
 |---|---|---|---|
 | Gambe (10 giunti) | 10 STS3215, bus gambe | compito (camminare, accovacciarsi) | la camminata e' una policy RL che riceve solo `move(v, w)`; le altre mosse delle gambe sono keyframe |
-| Vita (1) | 1 STS3215 | compito (raccogliere, guardare in alto) | serve a raccogliere da terra (60 gradi) e a guardare in alto (-8 gradi) |
+| Vita (1) | 1 STS3215 | compito (raccogliere, guardare in alto) | serve a raccogliere da terra (60 gradi, al limite di coppia: restare giu' il meno possibile) e a guardare in alto (-8 gradi) |
 | Braccio destro (4) + pinza | 4 STS3215 + 1 SCS0009 (polso) | compito: prendere, portare, porgere, indicare | e' il braccio "da lavoro" |
 | Braccio sinistro (4) + pinza | idem | carattere e equilibrio: salutare, indicare, bilanciare | se il destro tiene un oggetto, i gesti li fa il sinistro |
 | Collo (3) | 3 STS3215 | compito quando serve la camera, altrimenti carattere | **la camera si muove con la testa**; mentre cammina il rollio del collo compensa meta' del dondolio del busto |
