@@ -51,7 +51,7 @@ Proporzioni chiave: testa circa un terzo dell'altezza, gambe corte (anca a un te
 | gamba dx: 5x STS3215 + struttura + piede con gommino | 375 g |
 | **Totale** | **2675 g** |
 
-I servo pesano circa 1,25 kg (22 STS3215 e 5 SCS0009): quasi meta' del robot. Il modello MuJoCo usa le stesse masse (2,68 kg). Il bilancio va aggiornato con le masse reali del CAD.
+I servo pesano circa 1,28 kg (22 STS3215 da circa 55 g e 5 SCS0009 da circa 13 g): quasi meta' del robot. Il modello MuJoCo usa le stesse masse (2,68 kg). Il bilancio va aggiornato con le masse reali del CAD.
 
 ## 3. Verifica in simulazione MuJoCo (prove statiche)
 
@@ -92,6 +92,22 @@ Nessun caso critico. Il piu' delicato e' il **rollio d'anca** in appoggio singol
 
 ### Presa
 Per tenere 100 g servono circa 2.0 N di chiusura: un SCS0009 ne da' 2.5 N (margine troppo basso), uno STS3215 circa 25 N, da limitare in corrente per non stringere troppo.
+
+## 4b. Verifica sulle mosse animate (dinamica inversa)
+
+> Aggiunta il 16 dicembre 2026. Script `sim/coppie_mosse.py`, risultati completi in `sim/risultati/coppie_mosse.md`.
+
+Le 16 mosse e 4 routine dello studio movimenti (`movimenti/traiettorie/`, PR 3) sono state passate nella dinamica inversa del modello: per ogni istante si calcola la coppia che ogni servo deve dare e la si confronta con quella che il servo riesce a dare **a quella velocita'** (curva coppia-velocita': lo STS3215 a 12 V fa 2,94 N.m da fermo e zero a 45 giri/min, cioe' 4,7 rad/s).
+
+Risultato: **le coppie vanno bene, il limite vero e' la velocita' dei servo.**
+
+- **Coppie**: picchi sotto 0,92 N.m su tutti i giunti delle gambe (sotto la nominale), 1,8 N.m solo sulla vita nella mossa "raccoglie".
+- **Camminata a 0,10 m/s**: le ginocchia girano al 94% della velocita' massima del servo, e a quella velocita' la coppia disponibile non basta (uso 139%). Cosi' com'e' non si puo' fare: va rallentato il passo (circa 0,06-0,07 m/s, oppure passi piu' corti a cadenza piu' bassa) o vanno valutati servo con rapporto di riduzione piu' basso (piu' veloci, meno coppia) per anche e ginocchia, da verificare con Feetech.
+- **"Raccoglie"**: la vita regge 1,8 N.m di picco e 1,2 N.m medi (sopra la nominale: si scalderebbe). Con la posa di raccolta trovata in `sim/prove_statiche.py` (ginocchia piu' piegate, baricentro sopra i piedi) la vita scende sotto 0,1 N.m: conviene usare quella.
+- **Orecchie**: gli scatti rapidi di "si/no" e delle routine superano la curva dei micro servo SCS0009 (uso 109%): basta renderli un po' piu' lenti.
+- Tutte le altre mosse espressive (ascolta, cerca, curioso, indica, porge, scatta foto, si siede, sveglia, respiro) sono **OK**.
+
+Nota sulle caviglie: senza rollio di caviglia (come Microduck e Open Duck) la camminata animata fa dondolare il bacino fino a 17 gradi. Aggiungere il rollio di caviglia (2 servo, circa +110 g e +50 EUR) ridurrebbe il dondolio; la scelta si fa dopo la prima camminata RL.
 
 ## 5. Energia e autonomia
 
