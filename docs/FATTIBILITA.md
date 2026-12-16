@@ -1,0 +1,132 @@
+# Studio di fattibilita' ingegneristico: scimmietta bipede v3
+
+> Versione 2.0 (16 dicembre 2026). Proporzioni della **foto 20** approvata da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`). Calcoli in `tools/fattibilita.py`, verifica fisica in MuJoCo in `sim/` (risultati in `sim/risultati/prove_statiche.md`).
+
+## Esito
+
+**Fattibile.** Con le proporzioni della foto 20 il robot sta in piedi, regge l'appoggio su un piede e raccoglie oggetti piatti da terra in simulazione, con coppie statiche sotto il 40% della nominale dei servo. Servono quattro scelte progettuali:
+
+1. **Altezza 46 cm invece di 42**, mantenendo le proporzioni della foto: a 42 cm la coscia sarebbe di 5,2 cm, troppo corta per contenere il servo STS3215 (corpo di 45 mm). A 46 cm diventa 5,7 cm, al limite ma realizzabile.
+2. **Un giunto in vita** (busto che si piega in avanti, 1 servo in piu'): senza, le gambe corte e la testa grande della foto 20 impediscono di arrivare a terra. In accovacciata stabile la punta delle dita resta a circa 4,5 cm dal suolo. Con la vita piegata di 60 gradi arriva a **1 cm**.
+3. **Computer nel busto e servo grande anche per il rollio del collo**: la testa della foto 20 e' grande (13,5 x 16,3 cm), quindi va tenuta leggera e il collo deve reggerla anche quando il corpo si inclina.
+4. **Pinze con servo STS3215** (un micro servo non stringe abbastanza).
+
+Budget: **circa 1.340-1.955 EUR** (2 servo grandi in piu' rispetto alla versione precedente).
+
+Resta da verificare la **camminata dinamica** con RL: e' li' che si vedranno i picchi veri di coppia su anca e caviglia.
+
+## 1. Proporzioni della foto 20
+
+Misurate in pixel sulla foto (altezza totale con antenna = 690 px) e scalate a 46 cm.
+
+| Parte | Misura |
+|---|---|
+| Altezza totale (con antenna) | 46 cm |
+| Testa | 13,5 cm alta, 16,3 cm larga, 22,3 cm con le orecchie |
+| Busto | 13,7 cm alto, 12 cm largo, spalle 21,7 cm |
+| Anca da terra | 15,3 cm (coscia 5,7, stinco 6,3, caviglia 3,3) |
+| Distanza tra le anche | 7,7 cm |
+| Piede | 9,3 x 6 cm, suola in gomma |
+| Braccio | 6,3 + avambraccio 5,3 + mano 5,3 cm |
+
+Proporzioni chiave: testa circa un terzo dell'altezza, gambe corte (anca a un terzo dell'altezza), braccia lunghe che arrivano a meta' coscia. E' la "faccia" del personaggio, ma rende piu' difficile l'equilibrio e la raccolta da terra: da qui le scelte 1 e 2.
+
+## 2. Bilancio di massa
+
+| Parte | Massa |
+|---|---|
+| testa grande (foto 20): guscio, visiera, display, camera, audio | 260 g |
+| collo: 3x STS3215 + staffe | 185 g |
+| orecchie: 2x SCS0009 + gusci | 40 g |
+| busto: Raspberry Pi 5 + AI HAT+ 2 + dissipatore | 110 g |
+| busto: batteria 3S1P 18650 (Molicel P28A) + BMS | 160 g |
+| busto: elettronica (bus servo, step-down, IMU, ToF, cablaggi) | 120 g |
+| busto: telaio 4 barre alluminio + gusci + pulsante STOP | 220 g |
+| vita: 1x STS3215 + staffa | 70 g |
+| coda segmentata lunga + 1x SCS0009 + LED | 60 g |
+| braccio sx: 4x STS3215 (pinza inclusa) + 1x SCS0009 + struttura | 305 g |
+| braccio dx: 4x STS3215 (pinza inclusa) + 1x SCS0009 + struttura | 305 g |
+| bacino: staffe anca + cablaggi | 90 g |
+| gamba sx: 5x STS3215 + struttura + piede con gommino | 375 g |
+| gamba dx: 5x STS3215 + struttura + piede con gommino | 375 g |
+| **Totale** | **2675 g** |
+
+I servo pesano circa 1,25 kg (22 STS3215 e 5 SCS0009): quasi meta' del robot. Il modello MuJoCo usa le stesse masse (2,68 kg). Il bilancio va aggiornato con le masse reali del CAD.
+
+## 3. Verifica in simulazione MuJoCo (prove statiche)
+
+Modello `sim/scimmietta_v3.xml`: 27 giunti, attuatori di posizione con la coppia di stallo dei servo reali, attrito dei piedi in gomma. Coppie misurate a regime (N.m) contro la nominale dello STS3215 12 V (0,98 N.m):
+
+| Prova | Esito | Giunto piu' caricato | Coppia | % nominale |
+|---|---|---|---|---|
+| In piedi, ginocchia piegate 30 gradi | stabile, baricentro a 21,8 cm | ginocchio | 0,16 | 16% |
+| Appoggio su un piede (bacino inclinato, altra gamba sollevata di 5 cm) | stabile | ginocchio d'appoggio | 0,30 | 31% |
+| Raccolta da terra: accovacciata + vita a 60 gradi, oggetto 100 g | stabile, dita a 1,1 cm da terra | caviglia | 0,31 | 31% |
+| Braccio teso in avanti con oggetto 100 g | stabile | vita | 0,38 | 39% |
+| Testa inclinata in avanti al massimo | stabile | vita | 0,21 | 21% |
+
+Immagini e video: `sim/risultati/` (in piedi, appoggio singolo, accovacciata con video della raccolta, braccio teso).
+
+Cosa ci dice: da fermo il robot lavora con ampio margine. Due scoperte che hanno cambiato il progetto:
+- **Raccolta da terra**: senza giunto in vita, la posa stabile piu' bassa (ricerca su 216 combinazioni di anca, ginocchio, caviglia, spalla e gomito) lascia le dita a 4,4-4,8 cm da terra. Con la vita: 1,1 cm, coppie sotto 0,3 N.m.
+- **Appoggio singolo**: le caviglie della foto 20 (come Microduck e Open Duck) non hanno il rollio, quindi per stare su un piede il bacino si inclina di circa 25 gradi. In camminata succede in modo dinamico e molto meno marcato, ma il collo deve compensare: il rollio del collo con un micro servo arriva a meta' della sua coppia di stallo, per questo diventa uno STS3215.
+
+## 4. Coppie in camminata (stima analitica, da confermare con RL)
+
+Fattore dinamico x2 sui casi statici peggiori. Criterio: OK sotto la nominale (0,98 N.m); *margine ridotto* sotto il 60% dello stallo (1,76 N.m).
+
+| Caso | Giunto | Statico (N.m) | Picco (N.m) | Esito |
+|---|---|---|---|---|
+| Appoggio singolo, ginocchio piegato 30 gradi | ginocchio (STS3215 12V) | 0.41 | 0.81 | OK |
+| Appoggio singolo, baricentro a 2 cm avanti/indietro | caviglia beccheggio (STS3215 12V) | 0.52 | 1.03 | margine ridotto |
+| Appoggio singolo, baricentro spostato sopra il piede d'appoggio | anca rollio (STS3215 12V) | 0.86 | 1.73 | margine ridotto |
+| Accovacciata profonda per raccogliere (ginocchio 100 gradi), su 2 gambe | ginocchio (STS3215 12V) | 0.59 | 1.18 | margine ridotto |
+| Busto piegato in avanti di 40 gradi per raccogliere, su 2 gambe | anca beccheggio (STS3215 12V) | 0.61 | 1.21 | margine ridotto |
+| Rialzata da terra: braccia che spingono (40% del peso) | spalla beccheggio (STS3215 12V) | 0.43 | 0.87 | OK |
+| Braccio teso orizzontale con oggetto da 100 g | spalla beccheggio (STS3215 12V) | 0.36 | 0.72 | OK |
+| Avambraccio orizzontale con oggetto da 100 g | gomito (STS3215 12V) | 0.14 | 0.27 | OK |
+| Polso con pinza e oggetto da 100 g | polso rotazione (SCS0009 6V) | 0.01 | 0.03 | OK |
+| Collo: testa grande inclinata in avanti, baricentro testa a 4 cm | collo beccheggio (STS3215 12V) | 0.12 | 0.24 | OK |
+
+Nessun caso critico. Il piu' delicato e' il **rollio d'anca** in appoggio singolo (picco stimato 1,7 N.m, sotto il 60% dello stallo). La simulazione statica mostra che, con il baricentro sopra il piede, la coppia reale e' molto piu' bassa: la policy RL dovra' imparare proprio questo. Contromisure: penalita' di coppia nella policy, controllo della temperatura dei servo, piano B con servo Feetech piu' forti su anca e caviglia.
+
+### Presa
+Per tenere 100 g servono circa 2.0 N di chiusura: un SCS0009 ne da' 2.5 N (margine troppo basso), uno STS3215 circa 25 N, da limitare in corrente per non stringere troppo.
+
+## 5. Energia e autonomia
+
+| Consumo | Potenza media |
+|---|---|
+| Raspberry Pi 5 + AI HAT+ 2 (medio) | 8.0 W |
+| Display, camera, audio, LED | 2.0 W |
+| Servo in camminata (30% del tempo) | 10.5 W |
+| Servo fermo in piedi o gesti (70% del tempo) | 5.6 W |
+| **Totale medio** | **26.1 W** |
+
+Batteria 3S1P Molicel P28A (18650, 2.800 mAh, fino a 35 A): 30 Wh, circa 160 g. Autonomia **circa 59 minuti** di uso misto. Con 3S2P (+150 g) circa 2 ore.
+
+## 6. Elettronica e calcolo
+
+- **Tre bus servo**: gambe e vita (11 STS3215), braccia e collo (11 STS3215), micro servo SCS0009 a 6 V (polsi, orecchie, coda). Lettura e scrittura sincronizzate a 50 Hz.
+- **Raspberry Pi 5 8 GB nel busto** per policy di camminata, controllo, sensori e logica. **AI HAT+ 2** dalla Fase 4 per la visione a bordo.
+- **Voce e LLM** via cloud nell'MVP.
+- **Sensori**: 2 IMU (busto e testa), ToF 8x8 sul petto, camera nella visiera, microfoni nelle orecchie, contatti nei piedi.
+- **Visiera**: display LCD a barra dietro acrilico fumé curvo (un display curvo vero a questa scala e' raro e costoso).
+
+## 7. Rischi principali
+
+| Rischio | Probabilita' | Impatto | Mitigazione / piano B |
+|---|---|---|---|
+| Camminata reale diversa dalla simulazione | media | alto | partire da `microduck_rl` / Open Duck; misura di ritardi e attriti dei servo al banco; randomizzazione in sim; prove con robot appeso |
+| Gambe corte della foto 20: passi brevi, camminata lenta (circa 0,1 m/s) | alta | medio | accettato per l'aspetto; se serve, +1 cm di stinco |
+| Spazio per i servo nella coscia da 5,7 cm | media | medio | servo montati in asse con la gamba, verifica nel CAD in Fase 1; piano B: altezza 48 cm |
+| Testa grande: oscillazioni in camminata | media | medio | testa leggera (computer nel busto), IMU in testa, collo con servo grandi |
+| Servo di anca e caviglia al limite in camminata | media | medio | penalita' di coppia nella policy, controllo temperatura, servo piu' forti |
+| Rotture nelle cadute | alta | medio | paraurti in TPU, servo morbidi in caduta, parti stampate sostituibili, 2 servo di scorta |
+| Costi oltre il budget | media | medio | acquisti a tappe, AI HAT+ 2 solo in Fase 4 |
+
+## 8. Prossime verifiche
+
+1. **Camminata RL in MuJoCo** sul modello `sim/scimmietta_v3.xml`, training su GPU in cloud (Hugging Face Jobs): misurare coppie di picco e velocita'. Esito atteso: picchi sotto 1,8 N.m.
+2. **Banco prova di una gamba** (5 servo + struttura stampata): temperatura e corrente in accovacciata.
+3. **CAD in Fusion** con le masse reali: aggiornare `tools/fattibilita.py` e il modello di simulazione.

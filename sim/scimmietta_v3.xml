@@ -1,0 +1,199 @@
+<mujoco model="scimmietta_v3">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <visual><global offwidth="1280" offheight="720"/></visual>
+  <default>
+    <geom contype="1" conaffinity="0" condim="3" friction="0.8 0.02 0.002"/>
+    <joint damping="0.3" armature="0.01" frictionloss="0.03"/>
+    <default class="sts">
+      <joint/>
+      <position kp="18.0" forcerange="-2.943 2.943" kv="0.4"/>
+    </default>
+    <default class="scs">
+      <joint armature="0.001" damping="0.02" frictionloss="0.005"/>
+      <position kp="1.5" forcerange="-0.226 0.226" kv="0.02"/>
+    </default>
+  </default>
+  <asset>
+    <texture name="griglia" type="2d" builtin="checker" rgb1="0.82 0.83 0.85" rgb2="0.76 0.77 0.8" width="300" height="300"/>
+    <material name="pavimento" texture="griglia" texrepeat="8 8" reflectance="0.05"/>
+    <material name="caramello" rgba="0.55 0.36 0.2 1"/>
+    <material name="crema" rgba="0.92 0.86 0.72 1"/>
+    <material name="scuro" rgba="0.12 0.12 0.13 1"/>
+    <material name="alluminio" rgba="0.75 0.76 0.78 1" specular="0.8"/>
+    <material name="visiera" rgba="0.02 0.02 0.03 1" specular="1"/>
+    <material name="rosso" rgba="0.8 0.05 0.03 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0.6 -0.6 1.5" dir="-0.4 0.4 -1" diffuse="0.8 0.8 0.8"/>
+    <light pos="-0.6 0.6 1.2" dir="0.4 -0.4 -1" diffuse="0.3 0.3 0.3"/>
+    <geom name="pavimento" type="plane" size="3 3 0.05" material="pavimento" contype="1" conaffinity="1"/>
+    <body name="bacino" pos="0 0 0.1733">
+      <freejoint name="radice"/>
+      <site name="imu" pos="0 0 0" size="0.005"/>
+      <geom type="box" size="0.03 0.0503 0.012" mass="0.09" material="scuro"/>
+      
+      <body name="anca_yaw_sx" pos="0 0.0383 -0.0200">
+        <joint name="anca_imbardata_sx" axis="0 0 1" range="-30 30" class="sts"/>
+        <geom type="box" size="0.018 0.014 0.012" pos="0 0 0.012" mass="0.07" material="scuro"/>
+        <body name="anca_roll_sx">
+          <joint name="anca_rollio_sx" axis="1 0 0" range="-30 30" class="sts"/>
+          <geom type="box" size="0.02 0.015 0.012" mass="0.07" material="scuro"/>
+          <body name="coscia_sx">
+            <joint name="anca_beccheggio_sx" axis="0 1 0" range="-100 50" class="sts"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.0567" size="0.019" mass="0.1" material="caramello"/>
+            <body name="stinco_sx" pos="0 0 -0.0567">
+              <joint name="ginocchio_sx" axis="0 1 0" range="-5 130" class="sts"/>
+              <geom type="capsule" fromto="0 0 0 0 0 -0.0633" size="0.017" mass="0.075" material="caramello"/>
+              <body name="piede_sx" pos="0 0 -0.0633">
+                <joint name="caviglia_sx" axis="0 1 0" range="-60 60" class="sts"/>
+                <geom name="piede_sx" type="box" size="0.0467 0.0300 0.006"
+                      pos="0.012 0 -0.0273" mass="0.06" material="crema" friction="1.0 0.02 0.002"/>
+                <site name="pianta_sx" pos="0.012 0 -0.0333" size="0.005"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="anca_yaw_dx" pos="0 -0.0383 -0.0200">
+        <joint name="anca_imbardata_dx" axis="0 0 1" range="-30 30" class="sts"/>
+        <geom type="box" size="0.018 0.014 0.012" pos="0 0 0.012" mass="0.07" material="scuro"/>
+        <body name="anca_roll_dx">
+          <joint name="anca_rollio_dx" axis="1 0 0" range="-30 30" class="sts"/>
+          <geom type="box" size="0.02 0.015 0.012" mass="0.07" material="scuro"/>
+          <body name="coscia_dx">
+            <joint name="anca_beccheggio_dx" axis="0 1 0" range="-100 50" class="sts"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.0567" size="0.019" mass="0.1" material="caramello"/>
+            <body name="stinco_dx" pos="0 0 -0.0567">
+              <joint name="ginocchio_dx" axis="0 1 0" range="-5 130" class="sts"/>
+              <geom type="capsule" fromto="0 0 0 0 0 -0.0633" size="0.017" mass="0.075" material="caramello"/>
+              <body name="piede_dx" pos="0 0 -0.0633">
+                <joint name="caviglia_dx" axis="0 1 0" range="-60 60" class="sts"/>
+                <geom name="piede_dx" type="box" size="0.0467 0.0300 0.006"
+                      pos="0.012 0 -0.0273" mass="0.06" material="crema" friction="1.0 0.02 0.002"/>
+                <site name="pianta_dx" pos="0.012 0 -0.0333" size="0.005"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="busto" pos="0 0 0.005">
+        <joint name="vita_beccheggio" axis="0 1 0" range="-10 60" class="sts"/>
+        <geom type="box" size="0.04 0.0400 0.0683" pos="0 0 0.0683" mass="0.52" material="crema"/>
+        <geom name="batteria" type="box" size="0.02 0.03 0.03" pos="-0.02 0 0.03" mass="0.16" material="scuro"/>
+        <geom type="cylinder" fromto="0.041 0 0.0847 0.048 0 0.0847" size="0.008" mass="0.001" material="rosso"/>
+        <geom type="capsule" fromto="0.03 0.0420 0.01 0.03 0.0420 0.1267" size="0.003" mass="0.001" material="alluminio"/>
+        <geom type="capsule" fromto="0.03 -0.0420 0.01 0.03 -0.0420 0.1267" size="0.003" mass="0.001" material="alluminio"/>
+        <body name="coda" pos="-0.045 0 0.02">
+          <joint name="coda" axis="0 0 1" range="-45 45" class="scs"/>
+          <geom type="capsule" fromto="0 0 0 -0.07 0 0.02" size="0.009" mass="0.030" material="caramello"/>
+          <geom type="capsule" fromto="-0.07 0 0.02 -0.09 0 0.1" size="0.008" mass="0.021" material="caramello"/>
+          <geom type="capsule" fromto="-0.09 0 0.1 -0.07 0 0.14" size="0.007" mass="0.009" material="caramello"/>
+        </body>
+        
+        <body name="spalla_sx" pos="0 0.0863 0.1117">
+          <joint name="spalla_beccheggio_sx" axis="0 1 0" range="-180 60" class="sts"/>
+          <geom type="sphere" size="0.022" mass="0.07" material="caramello"/>
+          <body name="braccio_sx">
+            <joint name="spalla_rollio_sx" axis="1 0 0" range="-10 100" class="sts"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.0633" size="0.016" mass="0.08" material="caramello"/>
+            <body name="avambraccio_sx" pos="0 0 -0.0633">
+              <joint name="gomito_sx" axis="0 -1 0" range="-5 130" class="sts"/>
+              <geom type="capsule" fromto="0 0 0 0 0 -0.0533" size="0.015" mass="0.07" material="caramello"/>
+              <body name="mano_sx" pos="0 0 -0.0533">
+                <joint name="polso_sx" axis="0 0 1" range="-90 90" class="scs"/>
+                <geom type="cylinder" fromto="0 0 0 0 0 -0.02" size="0.017" mass="0.065" material="scuro"/>
+                <geom type="capsule" fromto="0.008 0 -0.02 0.008 0 -0.0533" size="0.006" mass="0.01" material="scuro"/>
+                <body name="dito_sx" pos="-0.008 0 -0.02">
+                  <joint name="pinza_sx" axis="0 1 0" range="0 60" class="sts"/>
+                  <geom type="capsule" fromto="0 0 0 0 0 -0.0333" size="0.006" mass="0.01" material="scuro"/>
+                </body>
+                <site name="presa_sx" pos="0 0 -0.0533" size="0.006"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="spalla_dx" pos="0 -0.0863 0.1117">
+          <joint name="spalla_beccheggio_dx" axis="0 1 0" range="-180 60" class="sts"/>
+          <geom type="sphere" size="0.022" mass="0.07" material="caramello"/>
+          <body name="braccio_dx">
+            <joint name="spalla_rollio_dx" axis="-1 0 0" range="-10 100" class="sts"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.0633" size="0.016" mass="0.08" material="caramello"/>
+            <body name="avambraccio_dx" pos="0 0 -0.0633">
+              <joint name="gomito_dx" axis="0 -1 0" range="-5 130" class="sts"/>
+              <geom type="capsule" fromto="0 0 0 0 0 -0.0533" size="0.015" mass="0.07" material="caramello"/>
+              <body name="mano_dx" pos="0 0 -0.0533">
+                <joint name="polso_dx" axis="0 0 1" range="-90 90" class="scs"/>
+                <geom type="cylinder" fromto="0 0 0 0 0 -0.02" size="0.017" mass="0.065" material="scuro"/>
+                <geom type="capsule" fromto="0.008 0 -0.02 0.008 0 -0.0533" size="0.006" mass="0.01" material="scuro"/>
+                <body name="dito_dx" pos="-0.008 0 -0.02">
+                  <joint name="pinza_dx" axis="0 1 0" range="0 60" class="sts"/>
+                  <geom type="capsule" fromto="0 0 0 0 0 -0.0333" size="0.006" mass="0.01" material="scuro"/>
+                </body>
+                <site name="presa_dx" pos="0 0 -0.0533" size="0.006"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        
+        <body name="collo_yaw" pos="0 0 0.1447">
+          <joint name="collo_imbardata" axis="0 0 1" range="-80 80" class="sts"/>
+          <geom type="cylinder" size="0.022 0.008" mass="0.07" material="alluminio"/>
+          <body name="collo_pitch">
+            <joint name="collo_beccheggio" axis="0 1 0" range="-35 35" class="sts"/>
+            <joint name="collo_rollio" axis="1 0 0" range="-25 25" class="sts"/>
+            <geom type="box" size="0.015 0.02 0.01" pos="0 0 0.01" mass="0.115" material="scuro"/>
+            <body name="testa" pos="0 0 0.0737">
+              <geom type="ellipsoid" size="0.0677 0.0817 0.0677" mass="0.26" material="caramello"/>
+              <geom type="ellipsoid" size="0.01 0.0539 0.0217" pos="0.0637 0 0.008" mass="0.001" material="visiera"/>
+              <geom type="cylinder" fromto="0 0 0.0627 0 0 0.0797" size="0.003" mass="0.001" material="scuro"/>
+              <site name="camera" pos="0.0677 0 0.008" size="0.004"/>
+              <body name="orecchio_sx" pos="0 0.0817 0.005">
+                <joint name="orecchio_sx" axis="0 0 1" range="-40 40" class="scs"/>
+                <geom type="cylinder" fromto="0 0 0 0 0.012 0" size="0.028" mass="0.02" material="caramello"/>
+              </body>
+              <body name="orecchio_dx" pos="0 -0.0817 0.005">
+                <joint name="orecchio_dx" axis="0 0 1" range="-40 40" class="scs"/>
+                <geom type="cylinder" fromto="0 0 0 0 -0.012 0" size="0.028" mass="0.02" material="caramello"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="anca_imbardata_sx" joint="anca_imbardata_sx" class="sts" ctrlrange="-30 30"/>
+    <position name="anca_rollio_sx" joint="anca_rollio_sx" class="sts" ctrlrange="-30 30"/>
+    <position name="anca_beccheggio_sx" joint="anca_beccheggio_sx" class="sts" ctrlrange="-100 50"/>
+    <position name="ginocchio_sx" joint="ginocchio_sx" class="sts" ctrlrange="-5 130"/>
+    <position name="caviglia_sx" joint="caviglia_sx" class="sts" ctrlrange="-60 60"/>
+    <position name="anca_imbardata_dx" joint="anca_imbardata_dx" class="sts" ctrlrange="-30 30"/>
+    <position name="anca_rollio_dx" joint="anca_rollio_dx" class="sts" ctrlrange="-30 30"/>
+    <position name="anca_beccheggio_dx" joint="anca_beccheggio_dx" class="sts" ctrlrange="-100 50"/>
+    <position name="ginocchio_dx" joint="ginocchio_dx" class="sts" ctrlrange="-5 130"/>
+    <position name="caviglia_dx" joint="caviglia_dx" class="sts" ctrlrange="-60 60"/>
+    <position name="spalla_beccheggio_sx" joint="spalla_beccheggio_sx" class="sts" ctrlrange="-180 60"/>
+    <position name="spalla_rollio_sx" joint="spalla_rollio_sx" class="sts" ctrlrange="-10 100"/>
+    <position name="gomito_sx" joint="gomito_sx" class="sts" ctrlrange="-5 130"/>
+    <position name="polso_sx" joint="polso_sx" class="scs" ctrlrange="-90 90"/>
+    <position name="pinza_sx" joint="pinza_sx" class="sts" ctrlrange="0 60"/>
+    <position name="spalla_beccheggio_dx" joint="spalla_beccheggio_dx" class="sts" ctrlrange="-180 60"/>
+    <position name="spalla_rollio_dx" joint="spalla_rollio_dx" class="sts" ctrlrange="-10 100"/>
+    <position name="gomito_dx" joint="gomito_dx" class="sts" ctrlrange="-5 130"/>
+    <position name="polso_dx" joint="polso_dx" class="scs" ctrlrange="-90 90"/>
+    <position name="pinza_dx" joint="pinza_dx" class="sts" ctrlrange="0 60"/>
+    <position name="collo_imbardata" joint="collo_imbardata" class="sts" ctrlrange="-80 80"/>
+    <position name="collo_beccheggio" joint="collo_beccheggio" class="sts" ctrlrange="-35 35"/>
+    <position name="collo_rollio" joint="collo_rollio" class="sts" ctrlrange="-25 25"/>
+    <position name="orecchio_sx" joint="orecchio_sx" class="scs" ctrlrange="-40 40"/>
+    <position name="orecchio_dx" joint="orecchio_dx" class="scs" ctrlrange="-40 40"/>
+    <position name="vita_beccheggio" joint="vita_beccheggio" class="sts" ctrlrange="-10 60"/>
+    <position name="coda" joint="coda" class="scs" ctrlrange="-45 45"/>
+  </actuator>
+  <sensor>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_acc" site="imu"/>
+  </sensor>
+</mujoco>
