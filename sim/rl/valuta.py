@@ -18,7 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from env_cammina import LEGS, CamminaEnv  # noqa: E402
+from env_cammina import CONFIG, LEGS, CamminaEnv  # noqa: E402
 
 COMANDI = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
 
@@ -54,6 +54,7 @@ def episodio(pol, env, secondi, comando=None, video=None):
         lim = env.m.actuator_forcerange[env.leg_a, 1]
         sat.append(np.abs(env.d.actuator_force[env.leg_a]) >= 0.98 * lim)
         if video is not None and k % 2 == 0:
+            env.m.light_pos[:, :2] = env.luci0[:, :2] + env.d.qpos[:2]
             video.append((env.render(), env.cmd[0], np.mean(vx[-10:])))
         if term:
             caduto = True
@@ -87,6 +88,7 @@ if __name__ == "__main__":
     righe = []
     picchi_tq = np.zeros(10)
     picchi_qd = np.zeros(10)
+    rms = np.zeros(10)
     vmax = 0.0
     for c in COMANDI:
         # nominale: modello completo, 2 ms, senza disturbi
@@ -107,9 +109,12 @@ if __name__ == "__main__":
             picchi_qd = np.maximum(picchi_qd, np.percentile(r["qd"], 99, axis=0))
             if cad == 0:
                 vmax = max(vmax, v)
-        righe.append((c, v, float(np.mean(np.abs(r["wz"][150:]))) if not r["caduto"] else float("nan"),
+        righe.append((c, v, float(np.mean(r["wz"][150:])) if not r["caduto"] else float("nan"),
                       r["caduto"], cad, float(np.mean(vs)) if vs else float("nan"),
-                      float(r["sat"].mean() * 100), float(r["tq"].max())))
+                      float(r["sat"].mean() * 100), float(np.percentile(r["tq"], 99, axis=0).max()),
+                      float(np.sqrt(np.mean(r["tq"] ** 2, axis=0)).max())))
+        if not r["caduto"]:
+            rms = np.maximum(rms, np.sqrt(np.mean(r["tq"] ** 2, axis=0)))
         print(f"cmd {c:.1f}: v {v:.3f} m/s  caduto {r['caduto']}  cadute con disturbi {cad}/{a.prove}  "
               f"saturazione {r['sat'].mean()*100:.0f}%", flush=True)
 
@@ -117,17 +122,20 @@ if __name__ == "__main__":
     nome = os.path.basename(os.path.normpath(a.run))
     md = [f"# Valutazione camminata: {nome} (servo gambe {a.servo.upper()})", "",
           "Modello completo (33 gradi di liberta'), fisica a 2 ms, policy deterministica.",
-          f"Coppia di stallo {env.stall:.2f} N.m, velocita' a vuoto {env.w0:.1f} rad/s.", "",
-          "| comando (m/s) | velocita' reale (m/s) | rotazione residua (rad/s) | caduto (nominale) | "
-          f"cadute con disturbi (su {a.prove}) | velocita' con disturbi (m/s) | tempo in saturazione (%) | coppia max (N.m) |",
-          "|---|---|---|---|---|---|---|---|"]
-    for c, v, w, cd, cad, vd, sat, tmax in righe:
-        md.append(f"| {c:.1f} | {v:.3f} | {w:.2f} | {'si' if cd else 'no'} | {cad} | {vd:.3f} | {sat:.0f} | {tmax:.2f} |")
+          "Servo per giunto (sx e dx): " + ", ".join(f"{n.rsplit('_', 1)[0]} {s.upper()}" for n, s in zip(LEGS[:5], CONFIG[a.servo])) + ".",
+          "STS3215: stallo 2,94 N.m, nominale 0,98 N.m, 4,7 rad/s a vuoto. STS3250: stallo 4,91 N.m, nominale 1,57 N.m, 7,9 rad/s a vuoto.", "",
+          "| comando (m/s) | velocita' reale (m/s) | deriva in rotazione (rad/s) | caduto (nominale) | "
+          f"cadute con disturbi (su {a.prove}) | velocita' con disturbi (m/s) | tempo in saturazione (%) | "
+          "coppia di picco, 99 percentile (N.m) | coppia media RMS del giunto piu' caricato (N.m) |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for c, v, w, cd, cad, vd, sat, tmax, trms in righe:
+        md.append(f"| {c:.1f} | {v:.3f} | {w:.2f} | {'si' if cd else 'no'} | {cad} | {vd:.3f} | {sat:.0f} | {tmax:.2f} | {trms:.2f} |")
     md += ["", f"**Velocita' massima stabile (nessuna caduta, anche con disturbi): {vmax:.2f} m/s**", "",
            "Picchi (99 percentile) per giunto, su tutti i comandi senza cadute:", "",
-           "| giunto | coppia (N.m) | % dello stallo | velocita' (rad/s) | % della velocita' a vuoto |", "|---|---|---|---|---|"]
+           "| giunto | coppia di picco (N.m) | % dello stallo | coppia RMS max (N.m) | velocita' (rad/s) | % della velocita' a vuoto |",
+           "|---|---|---|---|---|---|"]
     for i, n in enumerate(LEGS):
-        md.append(f"| {n} | {picchi_tq[i]:.2f} | {picchi_tq[i]/env.stall*100:.0f} | {picchi_qd[i]:.1f} | {picchi_qd[i]/env.w0*100:.0f} |")
+        md.append(f"| {n} | {picchi_tq[i]:.2f} | {picchi_tq[i]/env.stall[i]*100:.0f} | {rms[i]:.2f} | {picchi_qd[i]:.1f} | {picchi_qd[i]/env.w0[i]*100:.0f} |")
     with open(os.path.join(a.run, "valutazione.md"), "w") as f:
         f.write("\n".join(md) + "\n")
     print("\n".join(md))
@@ -145,6 +153,11 @@ if __name__ == "__main__":
                 return [0.6, 0, 0]
             return [0.2, 0, 0.6]
         env = CamminaEnv(randomize=False, ridotto=False, sim_dt=0.002, servo=a.servo, render_mode="rgb_array")
+        # pavimento disegnato piu' grande (per la fisica e' gia' infinito) e luci che seguono il robot
+        mat = env.m.geom_matid[env.floor]
+        env.m.mat_texrepeat[mat] *= 50.0 / env.m.geom_size[env.floor, 0]
+        env.m.geom_size[env.floor, :2] = 50.0
+        env.luci0 = env.m.light_pos.copy()
         frames = []
         r = episodio(pol, env, 18.0, comando=cmd, video=frames)
         scrivi_video(frames, os.path.join(a.run, "camminata.mp4"))

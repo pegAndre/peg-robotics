@@ -10,7 +10,8 @@ Modello fisico della scimmietta con le **proporzioni della foto 20** (`docs/conc
 | `posture.py` | posture di riferimento e utilita' (caricamento, rendering) |
 | `prove_statiche.py` | prove quasi-statiche: in piedi, appoggio singolo, raccolta da terra, braccio teso, testa inclinata (coppie contate includendo i fine corsa) |
 | `coppie_mosse.py` | dinamica inversa sulle traiettorie di `movimenti/traiettorie/` con la curva coppia-velocita' dei servo |
-| `risultati/` | tabelle delle coppie, immagini e video delle prove |
+| `rl/` | allenamento della camminata con RL su CPU (gratis): ambiente, PPO, valutazione, policy allenate e video (vedi `rl/README.md`) |
+| `risultati/` | tabelle delle coppie, immagini e video delle prove; confronto dei servo in camminata in `risultati/camminata_rl.md` |
 
 ## Uso
 
@@ -31,4 +32,4 @@ Su Windows togliere `MUJOCO_GL=egl`. Per guardare il modello: `python -m mujoco.
 
 ## Prossimo passo
 
-Allenare la camminata con RL (MuJoCo Playground, partendo da `microduck_rl` / Open Duck) su GPU in cloud con Hugging Face Jobs, e misurare le coppie di picco reali in camminata.
+La camminata e' allenata (`rl/`, risultati in `risultati/camminata_rl.md`). Prossimi passi: rifare l'allenamento con i servo scelti e i parametri misurati al banco sulla gamba di prova (ritardo, attrito, gioco), poi provare la policy sul robot vero appeso.

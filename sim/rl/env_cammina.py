@@ -14,7 +14,9 @@
 - Comandi: velocita' avanti da -0,15 a 0,6 m/s (Microduck arriva a 0,4),
   laterale +/-0,1, rotazione +/-0,8 rad/s, oppure fermo. Dove i servo non bastano
   la policy impara ad andare il piu' veloce possibile.
-- servo='sts3215' (default) o 'sts3250' per confrontare i servo delle gambe.
+- servo='sts3215' (default), 'sts3250', 'misto' (STS3250 su anca beccheggio,
+  ginocchio e caviglia, STS3215 su anca imbardata e rollio) o 'caviglie' (STS3250
+  solo sulle caviglie) per confrontare i servo.
 """
 import math
 import os
@@ -37,6 +39,16 @@ SERVI = {
     "sts3215": dict(stall=30 * 0.0981, w0=math.radians(60) / 0.222, massa=0.055),
     "sts3250": dict(stall=50 * 0.0981, w0=math.radians(60) / 0.133, massa=0.0745),
 }
+# servo di ogni giunto della gamba (ordine di LEGS per un lato)
+CONFIG = {
+    "sts3215": ["sts3215"] * 5,
+    "sts3250": ["sts3250"] * 5,
+    "misto": ["sts3215", "sts3215", "sts3250", "sts3250", "sts3250"],
+    "caviglie": ["sts3215", "sts3215", "sts3215", "sts3215", "sts3250"],
+}
+# corpo che porta il servo di ciascun giunto (anca imbardata/rollio vicino al bacino,
+# anca beccheggio e ginocchio nella coscia, caviglia nello stinco)
+CORPO_SERVO = ["anca_yaw", "anca_roll", "coscia", "coscia", "stinco"]
 DT_CTRL = 0.02
 SIM_DT = 0.004          # s: passo di fisica (5 sottopassi per passo di controllo)
 GAIT_PERIOD = 0.5          # s: ciclo completo (due passi) del clock di fase
@@ -44,7 +56,7 @@ ACTION_SCALE = 0.4         # rad
 VX_MIN, VX_MAX, VY_MAX, WZ_MAX = -0.15, 0.60, 0.10, 0.8   # Microduck: fino a 0,4 m/s avanti
 
 
-def modello(servo_extra=0.0, ridotto=True):
+def modello(servo="sts3215", ridotto=True):
     """Carica il modello. ridotto=True blocca busto, braccia, testa, coda e orecchie
     nella posa di riposo (stessa massa e inerzia): 16 gradi di liberta' invece di 33,
     fisica circa due volte piu' veloce. La valutazione finale usa il modello completo."""
@@ -72,11 +84,12 @@ def modello(servo_extra=0.0, ridotto=True):
                 b.quat = qn
             s.delete(j)
     m = s.compile()
-    if servo_extra:
-        for side in ("sx", "dx"):
-            for b, n in (("anca_yaw", 1), ("anca_roll", 1), ("coscia", 2), ("stinco", 1)):
-                bid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, f"{b}_{side}")
-                m.body_mass[bid] += n * servo_extra
+    # il modello e' fatto con STS3215: aggiunge la massa in piu' dei servo diversi
+    for side in ("sx", "dx"):
+        for b, sv in zip(CORPO_SERVO, CONFIG[servo]):
+            extra = SERVI[sv]["massa"] - SERVI["sts3215"]["massa"]
+            if extra:
+                m.body_mass[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, f"{b}_{side}")] += extra
     return m
 
 
@@ -84,10 +97,12 @@ class CamminaEnv(gym.Env):
     metadata = {"render_modes": ["rgb_array"], "render_fps": 50}
 
     def __init__(self, randomize=True, seed=None, render_mode=None, episode_s=20.0, fixed_command=None, servo="sts3215",
-                 ridotto=True, sim_dt=None):
-        sv = SERVI[servo]
-        self.stall, self.w0 = sv["stall"], sv["w0"]
-        self.m = modello(sv["massa"] - SERVI["sts3215"]["massa"], ridotto)
+                 ridotto=True, sim_dt=None, k_coppie=0.02, k_liscia=0.02):
+        cfg = CONFIG[servo] * 2   # sx e dx
+        self.stall = np.array([SERVI[s]["stall"] for s in cfg])
+        self.w0 = np.array([SERVI[s]["w0"] for s in cfg])
+        self.m = modello(servo, ridotto)
+        self.k_coppie, self.k_liscia = k_coppie, k_liscia   # pesi delle penalita' su coppia e scatti
         self.d = mujoco.MjData(self.m)
         mujoco.mj_setConst(self.m, self.d)
         self.m.opt.timestep = sim_dt or SIM_DT
@@ -260,8 +275,8 @@ class CamminaEnv(gym.Env):
                 mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_SITE, self.feet_site[k], vel, 0)
                 slip += float(np.sum(vel[3:5] ** 2))
         r["scivolo"] = -2.0 * slip
-        r["azione_liscia"] = -0.02 * float(np.sum((action - self.last_action) ** 2))
-        r["coppie"] = -0.02 * tau_sq
+        r["azione_liscia"] = -self.k_liscia * float(np.sum((action - self.last_action) ** 2))
+        r["coppie"] = -self.k_coppie * tau_sq
         r["vel_giunti"] = -1e-3 * float(np.sum(d.qvel[self.leg_v] ** 2))
         r["vz"] = -2.0 * float(d.qvel[2] ** 2)
         r["rollio_beccheggio"] = -0.02 * float(np.sum(d.qvel[3:5] ** 2))

@@ -65,12 +65,14 @@ if __name__ == "__main__":
     ap.add_argument("--processi", type=int, default=4)
     ap.add_argument("--n_steps", type=int, default=128)
     ap.add_argument("--riprendi", default=None)
+    ap.add_argument("--k_coppie", type=float, default=0.02, help="peso della penalita' sulle coppie")
+    ap.add_argument("--k_liscia", type=float, default=0.02, help="peso della penalita' sugli scatti dell'azione")
     ap.add_argument("--thread", type=int, default=4, help="thread torch per l aggiornamento PPO")
     a = ap.parse_args()
     torch.set_num_threads(1)
     out = os.path.join(os.path.dirname(__file__), "runs", a.nome)
     os.makedirs(out, exist_ok=True)
-    venv = BatchedSubprocVecEnv([functools.partial(CamminaEnv, seed=1000 + i, servo=a.servo) for i in range(a.env)],
+    venv = BatchedSubprocVecEnv([functools.partial(CamminaEnv, seed=1000 + i, servo=a.servo, k_coppie=a.k_coppie, k_liscia=a.k_liscia) for i in range(a.env)],
                                 a.processi)
     venv = VecMonitor(venv)
     if a.riprendi:

@@ -1,19 +1,20 @@
 # Studio di fattibilita' ingegneristico: scimmietta bipede v3
 
-> Versione 2.0 (16 dicembre 2026). Proporzioni della **foto 20** approvata da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`). Calcoli in `tools/fattibilita.py`, verifica fisica in MuJoCo in `sim/` (risultati in `sim/risultati/prove_statiche.md`).
+> Versione 2.1 (19 dicembre 2026; la 2.0 e' del 16 dicembre). Proporzioni della **foto 20** approvata da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`). Calcoli in `tools/fattibilita.py`, verifica fisica in MuJoCo in `sim/` (risultati in `sim/risultati/prove_statiche.md`), camminata allenata con RL in `sim/rl/` (risultati in `sim/risultati/camminata_rl.md`).
 
 ## Esito
 
-**Fattibile.** Con le proporzioni della foto 20 il robot sta in piedi, regge l'appoggio su un piede e raccoglie oggetti piatti da terra in simulazione, con coppie statiche sotto il 70% della nominale dei servo, e tutte le 20 mosse animate dello studio movimenti rientrano nei limiti di coppia e velocita' dei servo. Servono quattro scelte progettuali:
+**Fattibile.** Con le proporzioni della foto 20 il robot sta in piedi, regge l'appoggio su un piede e raccoglie oggetti piatti da terra in simulazione, con coppie statiche sotto il 70% della nominale dei servo, e tutte le 20 mosse animate dello studio movimenti rientrano nei limiti di coppia e velocita' dei servo. Servono cinque scelte progettuali:
 
 1. **Altezza 46 cm invece di 42**, mantenendo le proporzioni della foto: a 42 cm la coscia sarebbe di 5,2 cm, troppo corta per contenere il servo STS3215 (corpo di 45 mm). A 46 cm diventa 5,7 cm, al limite ma realizzabile.
 2. **Un giunto in vita** (busto che si piega in avanti, 1 servo in piu'): senza, le gambe corte e la testa grande della foto 20 impediscono di arrivare a terra. In accovacciata stabile la punta delle dita resta a circa 4,5 cm dal suolo. Con la vita piegata di 60 gradi arriva a **1 cm**. In quella posa la gravita' chiede alla vita 1,36 N.m (sopra la nominale del servo): si aggiunge una **molla torsionale di compensazione** (circa 1,25 N.m/rad, scarica a busto dritto) che la riduce a quasi zero.
 3. **Computer nel busto e servo grande anche per il rollio del collo**: la testa della foto 20 e' grande (13,5 x 16,3 cm), quindi va tenuta leggera e il collo deve reggerla anche quando il corpo si inclina.
 4. **Pinze con servo STS3215** (un micro servo non stringe abbastanza).
+5. **STS3250 sulle caviglie** (proposta, da confermare): nella camminata allenata con RL le caviglie con STS3215 lavorano al 90% della coppia di stallo; con lo STS3250, stesse misure e 19,5 g in piu', scendono al 53%.
 
-Budget: **circa 1.340-1.955 EUR** (2 servo grandi in piu' rispetto alla versione precedente).
+Budget: **circa 1.610-2.210 EUR** con gli STS3250 sulle caviglie (1.340-1.955 EUR con soli STS3215).
 
-Resta da verificare la **camminata dinamica** con RL: e' li' che si vedranno i picchi veri di coppia su anca e caviglia.
+**Camminata dinamica verificata in simulazione** (19 dicembre 2026, sezione 4c): la policy allenata con RL cammina fino a **0,57 m/s** senza cadere, anche con spinte e parametri sbagliati di proposito. Microduck si allena fino a 0,4 m/s.
 
 ## 1. Proporzioni della foto 20
 
@@ -115,7 +116,24 @@ Correzioni applicate (seconda passata, tutte **OK**):
 - raccolta con la molla in vita: vita scarica, uso massimo 15%;
 - scatti delle orecchie piu' morbidi.
 
-Nota sulle caviglie: senza rollio di caviglia (come Microduck e Open Duck) la camminata animata fa dondolare il bacino fino a 17 gradi. Aggiungere il rollio di caviglia (2 servo, circa +110 g e +50 EUR) ridurrebbe il dondolio; la scelta si fa dopo la prima camminata RL.
+Nota sulle caviglie: senza rollio di caviglia (come Microduck e Open Duck) la camminata animata fa dondolare il bacino fino a 17 gradi. La camminata allenata con RL (sezione 4c) non ne ha bisogno: cammina fino a 0,57 m/s e regge le spinte. Il rollio di caviglia per ora non si aggiunge.
+
+## 4c. Camminata allenata con RL (19 dicembre 2026)
+
+Allenamento gratuito su CPU con PPO in MuJoCo (`sim/rl/`): 10 servo delle gambe a 50 Hz, servo modellati come motori DC con la loro retta coppia-velocita', comandi fino a 0,6 m/s, disturbi casuali su masse, attrito, guadagno dei servo, tensione della batteria, ritardo e spinte. Valutazione sul modello completo a 2 ms, 35 episodi da 10 s per configurazione.
+
+| Servo delle gambe | Velocita' massima senza cadute | Caviglia: picco (% stallo) | Caviglia: coppia media a 0,6 m/s | Costo in piu' |
+|---|---|---|---|---|
+| Tutte STS3215 | 0,56 m/s | 2,64 N.m (90%) | 1,09 N.m, sopra la nominale (0,98) | 0 |
+| **STS3250 sulle caviglie** | **0,57 m/s** | **2,60 N.m (53%)** | **1,12 N.m, sotto la nominale (1,57)** | **circa +260 EUR** |
+| STS3250 su anca beccheggio, ginocchio, caviglia | 0,49 m/s | 2,95 N.m (60%) | 1,03 N.m | circa +580 EUR |
+| Tutte STS3250 | 0,54 m/s (1 caduta su 35) | 3,17 N.m (65%) | 1,04 N.m | circa +890 EUR |
+
+- Tutte le configurazioni seguono i comandi fino a 0,4 m/s (errore massimo 0,035 m/s) e superano 0,49 m/s: **piu' veloce di Microduck** in simulazione.
+- Il limite delle caviglie e' la **coppia**: con STS3215 si scalderebbero sopra 0,5 m/s. Anca beccheggio e ginocchio sono limitati dalla **velocita'** (saturano il 15-19% del tempo ad alta velocita') ma con coppie medie sotto la nominale. Anca imbardata e rollio sotto il 52% dello stallo.
+- Con STS3250 sulle caviglie tutti gli STS3215 delle gambe restano sotto 1,7 N.m: il criterio della tappa 0 (picchi sotto 1,8 N.m) e' rispettato.
+- Limiti: e' simulazione; le coppie da fermi sono piu' alte di quelle statiche perche' la policy si aggiusta di continuo; il ciclo del passo e' fisso a 0,5 s.
+
 
 ## 5. Energia e autonomia
 
@@ -131,7 +149,7 @@ Batteria 3S1P Molicel P28A (18650, 2.800 mAh, fino a 35 A): 30 Wh, circa 160 g. 
 
 ## 6. Elettronica e calcolo
 
-- **Tre bus servo**: gambe e vita (11 STS3215), braccia e collo (11 STS3215), micro servo SCS0009 a 6 V (polsi, orecchie, coda). Lettura e scrittura sincronizzate a 50 Hz.
+- **Tre bus servo**: gambe e vita (9 STS3215 + 2 STS3250, stesso protocollo), braccia e collo (11 STS3215), micro servo SCS0009 a 6 V (polsi, orecchie, coda). Lettura e scrittura sincronizzate a 50 Hz.
 - **Raspberry Pi 5 8 GB nel busto** per policy di camminata, controllo, sensori e logica. **AI HAT+ 2** dalla Fase 4 per la visione a bordo.
 - **Voce e LLM** via cloud nell'MVP.
 - **Sensori**: 2 IMU (busto e testa), ToF 8x8 sul petto, camera nella visiera, microfoni nelle orecchie, contatti nei piedi.
@@ -142,15 +160,15 @@ Batteria 3S1P Molicel P28A (18650, 2.800 mAh, fino a 35 A): 30 Wh, circa 160 g. 
 | Rischio | Probabilita' | Impatto | Mitigazione / piano B |
 |---|---|---|---|
 | Camminata reale diversa dalla simulazione | media | alto | partire da `microduck_rl` / Open Duck; misura di ritardi e attriti dei servo al banco; randomizzazione in sim; prove con robot appeso |
-| Gambe corte della foto 20: passi brevi, camminata lenta (circa 0,1 m/s) | alta | medio | accettato per l'aspetto; se serve, +1 cm di stinco |
+| Velocita' ottenuta solo in simulazione (0,57 m/s) | media | medio | gamba di prova per misurare ritardi, attriti e gioco dei servo veri, poi nuovo allenamento con quei numeri; in casa bastano 0,3 m/s |
 | Spazio per i servo nella coscia da 5,7 cm | media | medio | servo montati in asse con la gamba, verifica nel CAD in Fase 1; piano B: altezza 48 cm |
 | Testa grande: oscillazioni in camminata | media | medio | testa leggera (computer nel busto), IMU in testa, collo con servo grandi |
-| Servo di anca e caviglia al limite in camminata | media | medio | penalita' di coppia nella policy, controllo temperatura, servo piu' forti |
+| Servo di anca e caviglia al limite in camminata | media | medio | STS3250 sulle caviglie (53% dello stallo in simulazione), controllo temperatura; se anca e ginocchio risultano lenti al banco, STS3250 anche li' (+320 EUR) |
 | Rotture nelle cadute | alta | medio | paraurti in TPU, servo morbidi in caduta, parti stampate sostituibili, 2 servo di scorta |
 | Costi oltre il budget | media | medio | acquisti a tappe, AI HAT+ 2 solo in Fase 4 |
 
 ## 8. Prossime verifiche
 
-1. **Camminata RL in MuJoCo** sul modello `sim/scimmietta_v3.xml`, training su GPU in cloud (Hugging Face Jobs): misurare coppie di picco e velocita'. Esito atteso: picchi sotto 1,8 N.m.
+1. **Camminata RL in MuJoCo**: **fatta** (19 dicembre 2026, gratis su CPU, sezione 4c). Prossimo: rifare l'allenamento con i servo scelti e i dati misurati al banco, e aggiungere una modalita' "fermo" piu' tranquilla.
 2. **Banco prova di una gamba** (5 servo + struttura stampata): temperatura e corrente in accovacciata.
 3. **CAD in Fusion** con le masse reali: aggiornare `tools/fattibilita.py` e il modello di simulazione.

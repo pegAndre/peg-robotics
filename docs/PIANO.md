@@ -1,6 +1,6 @@
 # Piano di lavoro Peg Robotics
 
-> Stato: **v0.8** (16 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D, versione con le gambe** (scimmietta bipede tipo Microduck, realistica, agile, che sposta oggetti leggeri). Andrea ha scelto il **bipede piccolo** (15 dicembre 2026) e ha approvato il **design v3 con visiera** (16 dicembre 2026, `docs/concept/20-foto-ia-visiera-cammina.png`). Andrea vuole le **proporzioni della foto 20**. Studio di fattibilita' v2: **fattibile** a 46 cm con un giunto in vita (`docs/FATTIBILITA.md`); modello MuJoCo in `sim/`.
+> Stato: **v0.9** (19 dicembre 2026). Andrea vuole un mix: simpatico come Microduck ma utile. Direzione scelta: **ipotesi D, versione con le gambe** (scimmietta bipede tipo Microduck, realistica, agile, che sposta oggetti leggeri). Andrea ha scelto il **bipede piccolo** (15 dicembre 2026) e ha approvato il **design v3 con visiera** (16 dicembre 2026, `docs/concept/20-foto-ia-visiera-cammina.png`). Andrea vuole le **proporzioni della foto 20**. Studio di fattibilita' v2: **fattibile** a 46 cm con un giunto in vita (`docs/FATTIBILITA.md`); modello MuJoCo in `sim/`. Andrea vuole che cammini **piu' veloce di Microduck** e per ora solo risorse gratuite: la camminata allenata con RL gratis su CPU arriva a **0,57 m/s** in simulazione (Microduck si allena fino a 0,4 m/s), con la proposta di **STS3250 sulle caviglie** (`sim/risultati/camminata_rl.md`).
 
 ## Obiettivo
 
@@ -35,7 +35,7 @@ Riferimento: [Microduck](https://cnx-software.com/2026/08/28/microduck-a-duck-li
 - **Braccia**: due braccia a 4 gradi di liberta' + pinza a tre dita. Spostano oggetti leggeri (fino a circa 100 g) presi da terra o da superfici basse, e servono per gesti espressivi e per rialzarsi dopo una caduta.
 - **Agilita'**: camminata e rotazione allenate con RL in MuJoCo, piu' movimenti "da scimmia": accovacciarsi per prendere, rialzarsi da terra, piccoli balzi in avanti, recupero dalle spinte.
 - **Testa**: visiera curva fumé con un display a barra per gli occhi, camera al centro, orecchie mobili con microfoni e altoparlante, antenna LED. Il computer sta nel busto per tenere leggera la testa.
-- **Budget indicativo**: 1.340-1.955 EUR (rivisto dallo studio di fattibilita': servono 22 servo grandi e 5 piccoli).
+- **Budget indicativo**: 1.610-2.210 EUR con gli STS3250 sulle caviglie (1.340-1.955 EUR con soli STS3215; servono 22 servo grandi e 5 piccoli).
 - **Tempi**: 8-10 mesi.
 
 ### Compromessi onesti delle gambe
@@ -44,7 +44,7 @@ Rispetto alla versione a ruote, con le gambe si guadagna molto fascino ma si per
 
 | | Ruote (v0.5) | Bipede piccolo (v0.6) |
 |---|---|---|
-| Velocita' | fino a 1 m/s | circa 0,1-0,2 m/s |
+| Velocita' | fino a 1 m/s | circa 0,3-0,5 m/s (0,57 m/s in simulazione) |
 | Autonomia | 2+ ore | 45-60 minuti |
 | Oggetti | fino a 300 g, anche dal tavolo | fino a circa 100 g, solo da terra o superfici basse |
 | Tappeti e soglie | ok fino a 1,5 cm | tappeti bassi ok, soglie oltre 1 cm difficili |
@@ -73,14 +73,14 @@ Alternative considerate e scartate per la prima versione:
 
 | Tappa | Cosa | Stima |
 |---|---|---|
-| A | Gamba di prova al banco | 210-305 EUR |
-| B | Robot che cammina (seconda gamba, vita, busto, batteria, Raspberry Pi 5) | 495-760 EUR |
+| A | Gamba di prova al banco | 295-380 EUR |
+| B | Robot che cammina (seconda gamba, vita, busto, batteria, Raspberry Pi 5) | 685-940 EUR |
 | C | Testa, collo, orecchie, coda | 240-350 EUR |
 | D | Braccia, pinze e braccio "leader" per insegnare le prese | 265-390 EUR |
 | E | AI HAT+ 2 (solo in Fase 4) | 130-150 EUR |
-| - | Training in cloud (Hugging Face Jobs) | 30-100 EUR |
+| - | Training: camminata gratis su CPU (fatto); prese con risorse gratuite finche' bastano | 0 EUR |
 
-Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Raspberry Pi 5 + AI HAT+ 2); niente GPU dedicata, il training si fa in cloud. Competenze: Python, elettronica, CAD e ML a buon livello.
+Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Raspberry Pi 5 + AI HAT+ 2); niente GPU dedicata: la camminata si allena gratis su CPU (`sim/rl/`). Competenze: Python, elettronica, CAD e ML a buon livello.
 
 ## Fasi e milestone
 
@@ -104,7 +104,7 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 - Ambiente MuJoCo con una stanza tipo (ostacoli, tappeto, soglia).
 - Policy di camminata del bipede allenata con RL partendo da `microduck_rl` (MuJoCo Playground), con randomizzazione di masse, attriti e ritardi dei servo per il passaggio al reale. Animazioni espressive della testa e del corpo provate in sim.
 - **Milestone M2**: video in simulazione: la scimmietta cammina per 2 minuti senza cadere, recupera da spinte laterali, si accovaccia e si rialza; codice in `sim/`.
-- Stato (16 dicembre 2026): modello MuJoCo v3 con le proporzioni della foto 20 **fatto** (`sim/scimmietta_v3.xml`), prove statiche superate (in piedi, su un piede, raccolta da terra). Prossimo: training RL della camminata.
+- Stato (19 dicembre 2026): modello MuJoCo v3 con le proporzioni della foto 20 **fatto** (`sim/scimmietta_v3.xml`), prove statiche superate (in piedi, su un piede, raccolta da terra). **Camminata RL fatta**, gratis su CPU (`sim/rl/`): fino a 0,57 m/s senza cadute, regge le spinte, confronto dei servo in `sim/risultati/camminata_rl.md`. Mancano: stanza con ostacoli, accovacciata e rialzata con la policy, nuovo allenamento con i dati del banco.
 
 ### Fase 3. Assemblaggio e firmware (3-4 settimane)
 - Montaggio meccanico ed elettrico, test di ogni motore e sensore.
@@ -120,7 +120,7 @@ Hardware: stampante 3D e saldatore disponibili; scheda di bordo da comprare (Ras
 ### Fase 4b. Manipolazione (4-6 settimane)
 - Braccia in simulazione MuJoCo (modello dal CAD), poi sul robot reale.
 - Teleoperazione con braccia "leader" e raccolta di dimostrazioni (50-100 per compito) con **LeRobot** di Hugging Face.
-- Training in cloud (Hugging Face Jobs) di policy di imitazione (es. ACT o modelli visione-linguaggio-azione come SmolVLA) per: accovacciarsi e prendere da terra, posare in una cesta bassa, porgere un oggetto.
+- Training (gratis finche' basta; cloud a pagamento solo con l'ok di Andrea) di policy di imitazione (es. ACT o modelli visione-linguaggio-azione come SmolVLA) per: accovacciarsi e prendere da terra, posare in una cesta bassa, porgere un oggetto.
 - **Milestone M4b**: il robot si accovaccia, prende e posa in una cesta bassa 5 oggetti leggeri diversi da terra con successo in almeno 7 casi su 10, e cammina 3 m tenendo un oggetto in mano.
 
 ### Fase 5. Voce e cervello (LLM) (2-3 settimane)
@@ -166,5 +166,5 @@ robot/      software di bordo (controllo, percezione, voce)
 1. ~~Quali cose concrete?~~ 3 attivita' approvate + riordino/"portami" aggiunto (richiesta: spostare oggetti, essere agile).
 2. ~~Ruote o bipede?~~ Risposta: gambe tipo Microduck. Scelto il bipede piccolo (35-45 cm). Scale o soglie: da verificare; si lavora su un piano.
 3. Budget: non ancora definito, si procede a tappe (vedi tabella).
-4. Hardware: Raspberry Pi 5 + AI HAT+ 2 da comprare; training in cloud (niente GPU locale).
+4. Hardware: Raspberry Pi 5 + AI HAT+ 2 da comprare; niente GPU locale, training gratis (la camminata gira su CPU).
 5. Competenze: abbastanza su tutto.

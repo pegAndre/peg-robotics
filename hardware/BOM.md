@@ -1,25 +1,27 @@
 # BOM: scimmietta bipede v3 (faccia a visiera)
 
-> Versione 0.4 (16 dicembre 2026). Allineata alle proporzioni della foto 20 approvata da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`, robot alto 46 cm) e allo studio di fattibilita' v2 (`docs/FATTIBILITA.md`), che aggiunge il giunto in vita e il rollio del collo con servo grande. **Prezzi indicativi** IVA inclusa, da verificare al momento dell'ordine: nel 2026 Raspberry Pi e Jetson sono rincarati per la crisi delle memorie. Fornitori e link in `hardware/ACQUISTI.md`.
+> Versione 0.5 (19 dicembre 2026). Allineata alle proporzioni della foto 20 approvata da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`, robot alto 46 cm) e allo studio di fattibilita' v2.1 (`docs/FATTIBILITA.md`), che aggiunge il giunto in vita, il rollio del collo con servo grande e, dalla camminata allenata con RL, **STS3250 sulle caviglie** (proposta da confermare con Andrea; confronto in `sim/risultati/camminata_rl.md`). **Prezzi indicativi** IVA inclusa, da verificare al momento dell'ordine: nel 2026 Raspberry Pi e Jetson sono rincarati per la crisi delle memorie. Fornitori e link in `hardware/ACQUISTI.md`.
 
 ## Riepilogo servo
 
 | Giunto | Q.ta' | Servo |
 |---|---|---|
-| Gambe: anca imbardata, anca rollio, anca beccheggio, ginocchio, caviglia | 2x5 = 10 | STS3215 12 V |
+| Gambe: anca imbardata, anca rollio, anca beccheggio, ginocchio | 2x4 = 8 | STS3215 12 V |
+| Gambe: caviglia | 2 | **STS3250 12 V** (50 kg.cm, piu' veloce; stesse misure dello STS3215) |
 | Braccia: spalla beccheggio, spalla rollio, gomito, pinza | 2x4 = 8 | STS3215 12 V |
 | Braccia: rotazione polso | 2 | SCS0009 6 V |
 | Vita (busto che si piega in avanti) | 1 | STS3215 12 V |
 | Collo: imbardata, beccheggio, inclinazione laterale | 3 | STS3215 12 V |
 | Orecchie | 2 | SCS0009 6 V |
 | Coda (scodinzolio) | 1 | SCS0009 6 V |
-| **Totale** | **27** | **22 STS3215 + 5 SCS0009** (+ scorte: 2 STS3215, 2 SCS0009) |
+| **Totale** | **27** | **20 STS3215 + 2 STS3250 + 5 SCS0009** (+ scorte: 2 STS3215, 1 STS3250, 2 SCS0009) |
 
 ## Lista componenti
 
 | # | Parte | Componente | Q.ta' | Prezzo indicativo |
 |---|---|---|---|---|
-| 1 | Servo | Feetech STS3215 12 V 30 kg.cm (C018 o C047) | 24 | 20-30 EUR cad. (480-720) |
+| 1 | Servo | Feetech STS3215 12 V 30 kg.cm (C018 o C047) | 22 | 20-30 EUR cad. (440-660) |
+| 1b | Servo | Feetech STS3250 12 V 50 kg.cm (C001), caviglie | 3 (2 + 1 scorta) | 104 EUR cad. (312) |
 | 2 | Servo | Feetech SCS0009 6 V 2,3 kg.cm | 7 | 8-14 EUR cad. (55-100) |
 | 3 | Servo | Adattatore bus servo USB (Waveshare Bus Servo Adapter A) | 3 | 10-15 EUR cad. (30-45) |
 | 4 | Calcolo | Raspberry Pi 5 8 GB + dissipatore attivo | 1 | 130-180 EUR |
@@ -54,11 +56,22 @@
 
 | Tappa | Cosa | Stima |
 |---|---|---|
-| A | Gamba di prova al banco | 210-305 EUR |
-| B | Robot che cammina (seconda gamba, vita, busto, batteria, Raspberry Pi) | 495-760 EUR |
+| A | Gamba di prova al banco (con 1 STS3250 per la caviglia) | 295-380 EUR |
+| B | Robot che cammina (seconda gamba, vita, busto, batteria, Raspberry Pi, 1 STS3250 di scorta) | 685-940 EUR |
 | C | Testa, collo (3 STS3215), orecchie, coda | 240-350 EUR |
 | D | Braccia, pinze, braccio leader | 265-390 EUR |
 | E | AI HAT+ 2 (Fase 4 percezione) | 130-150 EUR |
-| **Totale** | | **circa 1.340-1.955 EUR** |
+| **Totale** | | **circa 1.610-2.210 EUR** |
 
-Hardware gia' disponibile: stampante 3D e saldatore. Il training RL e i modelli di visione si allenano in cloud (Hugging Face Jobs, 30-100 EUR stimati).
+Hardware gia' disponibile: stampante 3D e saldatore. La camminata si allena **gratis su CPU** (`sim/rl/`, fatto il 19 dicembre 2026); anche per le prese si parte da risorse gratuite.
+
+## Alternative per i servo delle gambe
+
+Dalla camminata allenata con RL (`sim/risultati/camminata_rl.md`). Costi in piu' rispetto alla BOM v0.4 (solo STS3215), con 1 STS3250 di scorta.
+
+| Configurazione | Velocita' massima in simulazione | Caviglia (% dello stallo) | Costo in piu' |
+|---|---|---|---|
+| Tutte STS3215 (BOM v0.4) | 0,56 m/s | 90%, si scalda sopra 0,5 m/s | 0 |
+| **STS3250 sulle caviglie (questa BOM)** | **0,57 m/s** | **53%** | **circa +260 EUR** |
+| STS3250 su anca beccheggio, ginocchio e caviglia | 0,49 m/s, nessun giunto in saturazione | 60% | circa +580 EUR |
+| Tutte STS3250 | 0,54 m/s | 65% | circa +890 EUR |

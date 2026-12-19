@@ -1,12 +1,13 @@
 # Piano acquisti e stampa 3D: prototipo scimmietta v3
 
-> Versione 1.0 (16 dicembre 2026). Componenti e quantita' in `hardware/BOM.md`, motivazioni in `docs/FATTIBILITA.md`. Prezzi e disponibilita' **da ricontrollare al momento dell'ordine**. Regola: si compra una tappa alla volta, e si passa alla successiva solo quando la precedente ha superato la sua verifica.
+> Versione 1.1 (19 dicembre 2026; la 1.0 e' del 16 dicembre): STS3250 sulle caviglie, dalla camminata allenata con RL (proposta da confermare con Andrea). Componenti e quantita' in `hardware/BOM.md`, motivazioni in `docs/FATTIBILITA.md`. Prezzi e disponibilita' **da ricontrollare al momento dell'ordine**. Regola: si compra una tappa alla volta, e si passa alla successiva solo quando la precedente ha superato la sua verifica.
 
 ## Dove comprare
 
 | Categoria | Fornitore consigliato (Europa/Italia) | Alternative | Note |
 |---|---|---|---|
 | Servo Feetech STS3215 12 V, SCS0009 | [OpenELAB (sito italiano)](https://openelab.io/it/products/feetech-sts3215-c018-servo-12v), che ha anche l'[SCS0009](https://openelab.io/it/products/feetech-scs0009-ultra-compact-servo) | [RobotShop](https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215), Seeed Studio, store Feetech ufficiale su AliExpress (piu' economico, 2-4 settimane) | verificare che sia la versione **12 V** (C018 o C047), non la 7,4 V |
+| Servo Feetech STS3250 12 V (caviglie) | [OpenELAB (sito italiano)](https://openelab.io/it/products/feetech-sts3250-c001-ttl-servo), 103,95 EUR | store Feetech ufficiale su AliExpress | versione C001, 12 V; stesse misure dello STS3215 (45,2 x 24,7 x 35 mm) |
 | Adattatore bus servo | Waveshare (sito ufficiale o Amazon) | OpenELAB, Seeed | "Bus Servo Adapter (A)" |
 | Raspberry Pi 5 8 GB, Camera Module 3 Wide, AI HAT+ 2 | rivenditori ufficiali: [RS Components Italia](https://it.rs-online.com/web/p/raspberry-pi/0219255), Farnell Italia, Melopero | [OpenELAB](https://openelab.io/it/collections/boards-kits-ai), Kubii, The Pi Hut | evitare i rivenditori non ufficiali con sovrapprezzo |
 | Celle Molicel P28A | [NKON](https://eu.nkon.nl/molicel-inr18650-p28a-2800mah-35a.html) (Paesi Bassi, specializzato) | negozi di batterie per svapo/modellismo affidabili | comprare celle originali: niente marketplace anonimi |
@@ -19,15 +20,16 @@
 ## Tappe di acquisto
 
 ### Tappa 0 (gratis): verifiche prima di comprare
-- Modello MuJoCo della v3 con le proporzioni della foto 20: **fatto** (`sim/`), prove statiche superate. Manca la prima policy di camminata RL.
-- Esito richiesto: coppie di picco sotto 1,8 N.m su tutti i giunti delle gambe.
+- Modello MuJoCo della v3 con le proporzioni della foto 20: **fatto** (`sim/`), prove statiche superate.
+- Camminata allenata con RL, gratis su CPU: **fatta** (19 dicembre 2026, `sim/risultati/camminata_rl.md`). Fino a 0,57 m/s senza cadute.
+- Esito richiesto: coppie di picco sotto 1,8 N.m su tutti gli STS3215 delle gambe. **Superato con gli STS3250 sulle caviglie** (STS3215 sotto 1,7 N.m, caviglie al 53% dello stallo). Con soli STS3215 le caviglie arrivano a 2,6 N.m.
 
-### Tappa A: gamba di prova al banco (circa 210-305 EUR)
-- 6 STS3215 12 V (5 per una gamba + 1 scorta), 1 adattatore bus servo, alimentatore da banco 12 V 10 A, 1 kg PETG + 0,5 kg TPU, viteria, inserti, cuscinetti.
+### Tappa A: gamba di prova al banco (circa 295-380 EUR)
+- 5 STS3215 12 V (4 per una gamba + 1 scorta), 1 STS3250 12 V (caviglia), 1 adattatore bus servo, alimentatore da banco 12 V 10 A, 1 kg PETG + 0,5 kg TPU, viteria, inserti, cuscinetti.
 - Verifica: la gamba stampata regge il carico statico (zavorra di circa 1,2 kg) in accovacciata per 60 secondi senza superare 60 gradi C sui servo; misura di ritardi e attriti dei servo per la simulazione.
 
-### Tappa B: il robot cammina (circa 495-760 EUR)
-- 7 STS3215 12 V (seconda gamba, vita, 1 scorta), 1 adattatore, Raspberry Pi 5 8 GB + dissipatore + microSD, IMU BNO085 busto, ToF, contatti piedi, 4 celle P28A + BMS + caricatore, step-down 5 V, pulsante STOP, alluminio, resto del filamento, cavi, base di ricarica.
+### Tappa B: il robot cammina (circa 685-940 EUR)
+- 6 STS3215 12 V (seconda gamba, vita, 1 scorta), 2 STS3250 12 V (seconda caviglia + 1 scorta), 1 adattatore, Raspberry Pi 5 8 GB + dissipatore + microSD, IMU BNO085 busto, ToF, contatti piedi, 4 celle P28A + BMS + caricatore, step-down 5 V, pulsante STOP, alluminio, resto del filamento, cavi, base di ricarica.
 - Verifica: milestone M3 (cammina guidato 10 minuti, si rialza).
 
 ### Tappa C: testa, collo, orecchie, coda (circa 240-350 EUR)

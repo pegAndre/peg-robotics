@@ -1,6 +1,6 @@
 # Requisiti Peg Robotics (MVP)
 
-> Milestone **M0**, versione 1.4 (15 dicembre 2026). Approvati da Andrea: 3 attivita' quotidiane e architettura "testa comune + corpi intercambiabili". Aggiunti in v1.1: aspetto realistico da scimmietta, agilita' e manipolazione di oggetti nell'MVP (UC4). In v1.2: corpo **bipede piccolo tipo Microduck** al posto delle ruote (scelta di Andrea). In v1.3: allineati al design v3 con visiera approvato il 16 dicembre 2026 (`docs/concept/20-foto-ia-visiera-cammina.png`) e a `docs/FATTIBILITA.md`. In v1.4: proporzioni della foto 20 (46 cm) e giunto in vita.
+> Milestone **M0**, versione 1.5 (19 dicembre 2026). Approvati da Andrea: 3 attivita' quotidiane e architettura "testa comune + corpi intercambiabili". Aggiunti in v1.1: aspetto realistico da scimmietta, agilita' e manipolazione di oggetti nell'MVP (UC4). In v1.2: corpo **bipede piccolo tipo Microduck** al posto delle ruote (scelta di Andrea). In v1.3: allineati al design v3 con visiera approvato il 16 dicembre 2026 (`docs/concept/20-foto-ia-visiera-cammina.png`) e a `docs/FATTIBILITA.md`. In v1.4: proporzioni della foto 20 (46 cm) e giunto in vita. In v1.5: velocita' di camminata alzata (Andrea la vuole piu' veloce di Microduck), dopo la camminata allenata con RL.
 
 ## 1. Visione
 
@@ -56,7 +56,7 @@ Criteri di accettazione:
 | Altezza totale | circa 46 cm (antenna inclusa), proporzioni della foto 20 |
 | Peso totale | circa 2,7 kg (massimo 2,9 kg) |
 | Gradi di liberta' | 27: gambe 2x5, vita 1, braccia 2x(4 + pinza), collo 3, orecchie 2, coda 1 |
-| Velocita' di camminata | 0,1-0,2 m/s, rotazione di 90 gradi in meno di 4 s |
+| Velocita' di camminata | 0,3 m/s in casa, punta fino a 0,45 m/s (piu' veloce di Microduck, che si allena fino a 0,4 m/s; in simulazione 0,57 m/s); rotazione di 90 gradi in meno di 4 s |
 | Carico | fino a 100 g per pinza |
 | Autonomia | 45-60 minuti di uso misto, ritorno alla base sotto il 25% (si ricarica "sedendosi" sulla base) |
 | Ostacoli superabili | soglie fino a 1 cm, tappeti bassi |
