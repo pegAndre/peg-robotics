@@ -17,3 +17,6 @@ dist/
 
 # Segreti
 .env
+
+# Allenamenti RL: le cartelle di lavoro restano locali, le policy finali vanno in sim/rl/policy/
+sim/rl/runs/
