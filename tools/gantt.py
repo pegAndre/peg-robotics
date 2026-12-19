@@ -17,7 +17,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 OGGI = dt.date(2026, 12, 19)
-VERSIONE = "1.1"
+VERSIONE = "1.2"
 
 # Categorie, nell'ordine fisso della palette (slot 1-7, validati per daltonismo).
 CATEGORIE = {
@@ -77,14 +77,14 @@ TASKS = [
     Task("rl", S2, "Training RL della camminata (gratis su CPU)", "SIM", inizio=D(2026, 12, 19),
          fine=D(2026, 12, 19), stato="fatto", esito="fino a 0,57 m/s in simulazione, sim/risultati/camminata_rl.md"),
     Task("gate0", S2, "Verifica coppie di picco in camminata", "SIM", inizio=D(2026, 12, 19), fine=D(2026, 12, 19),
-         stato="fatto", esito="picchi sotto 1,8 N.m solo con STS3250 sulle caviglie (scelta da confermare)"),
+         stato="fatto", esito="picchi sotto 1,8 N.m con STS3250 sulle caviglie (scelta di Andrea)"),
     Task("sim_room", S2, "Stanza tipo, accovacciata e rialzata da terra", "SIM", 3, dopo=["gate0"]),
     Task("M2", S2, "M2 · Video: cammina 2 minuti in simulazione", milestone=True, dopo=["sim_room"]),
     Task("sim_cad", S2, "Modello di simulazione con le masse del CAD", "SIM", 1, dopo=["cad_busto"]),
     # ---- Tappa A ----
     Task("printA", SA, "Stampa gamba sx e supporto banco (14-20 h)", "STA", 2, dopo=["cad_gamba"]),
     Task("ordA", SA, "Ordine tappa A e consegna", "ACQ", 3, dopo=["gate0"],
-         esito="dopo la scelta dei servo delle caviglie: 5 STS3215, 1 STS3250, adattatore, filamenti"),
+         esito="5 STS3215, 1 STS3250, adattatore, alimentatore, filamenti"),
     Task("bancoA", SA, "Banco prova gamba: carico, temperatura, ritardi", "MON", 3, dopo=["ordA", "printA"],
          esito="regge 1,2 kg in accovacciata per 60 s sotto 60 gradi C"),
     Task("sim_real", SA, "Simulazione con i servo misurati, nuovo training", "SIM", 2, dopo=["bancoA"]),
@@ -279,8 +279,8 @@ def markdown(tasks: list[Task], per_id: dict[str, Task]) -> str:
         " alla tappa B, perché testa e software restano utili anche se le gambe cambiassero (piano B a ruote).",
         "- La Fase 5 (voce) è messa durante il training delle prese, che gira da solo in cloud.",
         "- La camminata è già allenata (19 dicembre, gratis su CPU, fino a 0,57 m/s in simulazione). La verifica"
-        " della tappa 0 passa solo con i servo STS3250 sulle caviglie: **la tappa A si ordina appena Andrea"
-        " conferma la scelta dei servo** (`sim/risultati/camminata_rl.md`). Da qui in poi il percorso critico è"
+        " della tappa 0 passa con i servo STS3250 sulle caviglie, scelti da Andrea il 19 dicembre: **la tappa A"
+        " si può ordinare subito** (`sim/risultati/camminata_rl.md`). Da qui in poi il percorso critico è"
         " il CAD della gamba, poi la stampa e il banco prova.",
         "- Anche il training delle prese usa solo risorse gratuite (CPU, Google Colab, Kaggle): le quote"
         " settimanali limitate possono allungarlo.",

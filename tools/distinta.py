@@ -77,7 +77,7 @@ class Stampa:
 STS = "Feetech STS3215 12 V 30 kg.cm"
 STS50 = "Feetech STS3250 12 V 50 kg.cm"
 STS50_SPEC = "versione C001; stesse misure dello STS3215, 19,5 g in più"
-STS50_NOTE = ("proposta dalla camminata RL, da confermare con Andrea: con soli STS3215 le caviglie arrivano"
+STS50_NOTE = ("scelta di Andrea del 19 dicembre, dalla camminata RL: con soli STS3215 le caviglie arrivano"
               " al 90% dello stallo e si scaldano")
 F_STS50 = "OpenELAB (IT) a 103,95 EUR, store Feetech su AliExpress"
 STS_SPEC = "versione 12 V (C018 o C047), non la 7,4 V"
@@ -314,7 +314,7 @@ def markdown() -> str:
     r = [
         "# Distinta pezzi punto per punto: scimmietta v3",
         "",
-        "> Versione 1.1 (19 dicembre 2026; la 1.0 è dello stesso giorno, prima della camminata RL). Generata da `tools/distinta.py` (stessi dati in"
+        "> Versione 1.2 (19 dicembre 2026, con gli STS3250 sulle caviglie scelti da Andrea). Generata da `tools/distinta.py` (stessi dati in"
         " `hardware/distinta_pezzi.csv`, da aprire con Excel o Google Sheets). Parte da `hardware/BOM.md` v0.5,"
         " `hardware/ACQUISTI.md` v1.1, `docs/FATTIBILITA.md` v2.1 e `sim/risultati/camminata_rl.md`. **Prezzi indicativi** IVA inclusa, da"
         " ricontrollare al momento dell'ordine. **Le parti da stampare sono provvisorie**: l'elenco definitivo,"
@@ -325,9 +325,9 @@ def markdown() -> str:
         f"- **Da acquistare: {len(ACQUISTI)} voci, {n_pezzi_comprati} pezzi, {eur(*tot)}** in 5 tappe.",
         f"- **Da stampare in 3D: {len(STAMPE)} parti diverse, {n_pezzi_stampati} pezzi, circa"
         f" {ore(*ore_tot)} di stampa.**",
-        "- **Caviglie con servo STS3250** (2 + 1 scorta, 104 EUR l'uno): è la proposta uscita dalla camminata"
-        " allenata con RL, **da confermare con Andrea**. Con soli STS3215 la verifica della tappa 0 non passa."
-        " Le alternative sono in fondo.",
+        "- **Caviglie con servo STS3250** (2 + 1 scorta, 104 EUR l'uno): scelta di Andrea del 19 dicembre, dopo"
+        " la camminata allenata con RL. Con soli STS3215 la verifica della tappa 0 non passa. Le alternative"
+        " considerate sono in fondo.",
         "- Già disponibili: stampante 3D, saldatore, PC. La camminata è stata allenata gratis su CPU e anche le"
         " prese useranno solo risorse gratuite: 0 EUR invece dei 30-100 EUR della BOM v0.4.",
         "",
@@ -335,7 +335,7 @@ def markdown() -> str:
         "|---|---|---|---|",
     ]
     quando = {
-        "A": "subito dopo la scelta dei servo delle caviglie: la camminata in simulazione è pronta",
+        "A": "subito: la camminata in simulazione è pronta e i servo delle caviglie sono scelti",
         "B": "la gamba di prova ha superato il banco",
         "C": "la gamba ha superato il banco e il CAD della testa è pronto",
         "D": "il robot cammina guidato (milestone M3)",
@@ -409,9 +409,10 @@ def markdown() -> str:
         "",
         "## Cose da decidere strada facendo",
         "",
-        "- **Servo delle caviglie** (da `sim/risultati/camminata_rl.md`, costi rispetto a tutte STS3215):",
+        "- ~~Servo delle caviglie~~: **deciso il 19 dicembre**, STS3250 solo sulle caviglie. Le opzioni"
+        " considerate (da `sim/risultati/camminata_rl.md`, costi rispetto a tutte STS3215):",
         "  - tutte STS3215: 0,56 m/s, caviglie al 90% dello stallo e calde sopra 0,5 m/s, 0 EUR in più;",
-        "  - **STS3250 solo sulle caviglie (questa distinta)**: 0,57 m/s, caviglie al 53%, circa +260 EUR;",
+        "  - **STS3250 solo sulle caviglie (scelta)**: 0,57 m/s, caviglie al 53%, circa +260 EUR;",
         "  - STS3250 su anca beccheggio, ginocchio e caviglia: 0,49 m/s, nessun giunto saturo, circa +580 EUR;",
         "  - tutte STS3250: 0,54 m/s, circa +890 EUR.",
         "- **Rollio di caviglia**: 2 servo in più (circa +110 g e +50 EUR), si decide dopo la prima camminata"

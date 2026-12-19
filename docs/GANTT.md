@@ -1,6 +1,6 @@
 # Gantt del progetto: scimmietta v3
 
-> Versione 1.1 (19 dic 2026). Generato da `tools/gantt.py`: per cambiare una durata o una
+> Versione 1.2 (19 dic 2026). Generato da `tools/gantt.py`: per cambiare una durata o una
 > dipendenza si modifica lo script e lo si rilancia (`python3 tools/gantt.py`). Fasi e milestone
 > da `docs/PIANO.md`, tappe di acquisto da `hardware/ACQUISTI.md`, pezzi in `hardware/DISTINTA_PEZZI.md`.
 
@@ -12,7 +12,7 @@
 - Ipotesi: una persona a tempo parziale; le settimane partono di lunedì. Le attività in parallelo sono quasi sempre un lavoro attivo più un'attesa (consegne, stampe, training).
 - Regola degli acquisti: si ordina una tappa solo quando la precedente ha superato la sua verifica. Unica eccezione voluta: la tappa C (testa) parte dopo il banco prova della gamba, in parallelo alla tappa B, perché testa e software restano utili anche se le gambe cambiassero (piano B a ruote).
 - La Fase 5 (voce) è messa durante il training delle prese, che gira da solo in cloud.
-- La camminata è già allenata (19 dicembre, gratis su CPU, fino a 0,57 m/s in simulazione). La verifica della tappa 0 passa solo con i servo STS3250 sulle caviglie: **la tappa A si ordina appena Andrea conferma la scelta dei servo** (`sim/risultati/camminata_rl.md`). Da qui in poi il percorso critico è il CAD della gamba, poi la stampa e il banco prova.
+- La camminata è già allenata (19 dicembre, gratis su CPU, fino a 0,57 m/s in simulazione). La verifica della tappa 0 passa con i servo STS3250 sulle caviglie, scelti da Andrea il 19 dicembre: **la tappa A si può ordinare subito** (`sim/risultati/camminata_rl.md`). Da qui in poi il percorso critico è il CAD della gamba, poi la stampa e il banco prova.
 - Anche il training delle prese usa solo risorse gratuite (CPU, Google Colab, Kaggle): le quote settimanali limitate possono allungarlo.
 
 ## Milestone
@@ -48,7 +48,7 @@
 | Attività | Tipo | Inizio | Fine | Durata | Dopo | Esito / verifica | Stato |
 |---|---|---|---|---|---|---|---|
 | Training RL della camminata (gratis su CPU) | Simulazione | 19 dic 2026 | 19 dic 2026 | 1 g | - | fino a 0,57 m/s in simulazione, sim/risultati/camminata_rl.md | fatto |
-| Verifica coppie di picco in camminata | Simulazione | 19 dic 2026 | 19 dic 2026 | 1 g | - | picchi sotto 1,8 N.m solo con STS3250 sulle caviglie (scelta da confermare) | fatto |
+| Verifica coppie di picco in camminata | Simulazione | 19 dic 2026 | 19 dic 2026 | 1 g | - | picchi sotto 1,8 N.m con STS3250 sulle caviglie (scelta di Andrea) | fatto |
 | Stanza tipo, accovacciata e rialzata da terra | Simulazione | 21 dic 2026 | 10 gen 2027 | 3 sett. | Verifica coppie di picco in camminata | - | - |
 | Modello di simulazione con le masse del CAD | Simulazione | 15 feb 2027 | 21 feb 2027 | 1 sett. | CAD: busto, vita con molla, gusci | - | - |
 
@@ -57,7 +57,7 @@
 | Attività | Tipo | Inizio | Fine | Durata | Dopo | Esito / verifica | Stato |
 |---|---|---|---|---|---|---|---|
 | Stampa gamba sx e supporto banco (14-20 h) | Stampa 3D | 18 gen 2027 | 31 gen 2027 | 2 sett. | CAD Fusion: gamba e bacino | - | - |
-| Ordine tappa A e consegna | Acquisti: ordine e consegna | 21 dic 2026 | 10 gen 2027 | 3 sett. | Verifica coppie di picco in camminata | dopo la scelta dei servo delle caviglie: 5 STS3215, 1 STS3250, adattatore, filamenti | - |
+| Ordine tappa A e consegna | Acquisti: ordine e consegna | 21 dic 2026 | 10 gen 2027 | 3 sett. | Verifica coppie di picco in camminata | 5 STS3215, 1 STS3250, adattatore, alimentatore, filamenti | - |
 | Banco prova gamba: carico, temperatura, ritardi | Montaggio, banco prova e firmware | 1 feb 2027 | 21 feb 2027 | 3 sett. | Ordine tappa A e consegna; Stampa gamba sx e supporto banco (14-20 h) | regge 1,2 kg in accovacciata per 60 s sotto 60 gradi C | - |
 | Simulazione con i servo misurati, nuovo training | Simulazione | 22 feb 2027 | 7 mar 2027 | 2 sett. | Banco prova gamba: carico, temperatura, ritardi | - | - |
 

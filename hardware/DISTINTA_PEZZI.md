@@ -1,17 +1,17 @@
 # Distinta pezzi punto per punto: scimmietta v3
 
-> Versione 1.1 (19 dicembre 2026; la 1.0 è dello stesso giorno, prima della camminata RL). Generata da `tools/distinta.py` (stessi dati in `hardware/distinta_pezzi.csv`, da aprire con Excel o Google Sheets). Parte da `hardware/BOM.md` v0.5, `hardware/ACQUISTI.md` v1.1, `docs/FATTIBILITA.md` v2.1 e `sim/risultati/camminata_rl.md`. **Prezzi indicativi** IVA inclusa, da ricontrollare al momento dell'ordine. **Le parti da stampare sono provvisorie**: l'elenco definitivo, con grammi e tempi esatti dello slicer, esce dal CAD Fusion. Date di ordini e stampe in `docs/GANTT.md`.
+> Versione 1.2 (19 dicembre 2026, con gli STS3250 sulle caviglie scelti da Andrea). Generata da `tools/distinta.py` (stessi dati in `hardware/distinta_pezzi.csv`, da aprire con Excel o Google Sheets). Parte da `hardware/BOM.md` v0.5, `hardware/ACQUISTI.md` v1.1, `docs/FATTIBILITA.md` v2.1 e `sim/risultati/camminata_rl.md`. **Prezzi indicativi** IVA inclusa, da ricontrollare al momento dell'ordine. **Le parti da stampare sono provvisorie**: l'elenco definitivo, con grammi e tempi esatti dello slicer, esce dal CAD Fusion. Date di ordini e stampe in `docs/GANTT.md`.
 
 ## Riepilogo
 
 - **Da acquistare: 59 voci, 124 pezzi, 1.651-2.317 EUR** in 5 tappe.
 - **Da stampare in 3D: 50 parti diverse, 110 pezzi, circa 89-125 h di stampa.**
-- **Caviglie con servo STS3250** (2 + 1 scorta, 104 EUR l'uno): è la proposta uscita dalla camminata allenata con RL, **da confermare con Andrea**. Con soli STS3215 la verifica della tappa 0 non passa. Le alternative sono in fondo.
+- **Caviglie con servo STS3250** (2 + 1 scorta, 104 EUR l'uno): scelta di Andrea del 19 dicembre, dopo la camminata allenata con RL. Con soli STS3215 la verifica della tappa 0 non passa. Le alternative considerate sono in fondo.
 - Già disponibili: stampante 3D, saldatore, PC. La camminata è stata allenata gratis su CPU e anche le prese useranno solo risorse gratuite: 0 EUR invece dei 30-100 EUR della BOM v0.4.
 
 | Tappa | Acquisti | Stampa 3D | Si ordina quando |
 |---|---|---|---|
-| Tappa A · Gamba di prova al banco | 339-464 EUR | 14-20 h | subito dopo la scelta dei servo delle caviglie: la camminata in simulazione è pronta |
+| Tappa A · Gamba di prova al banco | 339-464 EUR | 14-20 h | subito: la camminata in simulazione è pronta e i servo delle caviglie sono scelti |
 | Tappa B · Robot che cammina | 675-931 EUR | 36-51 h | la gamba di prova ha superato il banco |
 | Tappa C · Testa, collo, orecchie, coda | 223-352 EUR | 16-24 h | la gamba ha superato il banco e il CAD della testa è pronto |
 | Tappa D · Braccia, pinze, braccio leader | 284-420 EUR | 18-24 h | il robot cammina guidato (milestone M3) |
@@ -28,7 +28,7 @@ Rispetto alla BOM v0.5 (1.610-2.210 EUR) il totale è 1.651-2.317 EUR: entrano a
 | # | Pezzo | Specifica | Q.tà | Dove va | Prezzo | Dove comprarlo | Note |
 |---|---|---|---|---|---|---|---|
 | A01 | Feetech STS3215 12 V 30 kg.cm | versione 12 V (C018 o C047), non la 7,4 V | 5 | gamba sx: anca x3 e ginocchio (4) + 1 scorta | 100-150 EUR | OpenELAB (IT), RobotShop, store Feetech su AliExpress | - |
-| A01b | Feetech STS3250 12 V 50 kg.cm | versione C001; stesse misure dello STS3215, 19,5 g in più | 1 | caviglia sx | 104 EUR | OpenELAB (IT) a 103,95 EUR, store Feetech su AliExpress | proposta dalla camminata RL, da confermare con Andrea: con soli STS3215 le caviglie arrivano al 90% dello stallo e si scaldano |
+| A01b | Feetech STS3250 12 V 50 kg.cm | versione C001; stesse misure dello STS3215, 19,5 g in più | 1 | caviglia sx | 104 EUR | OpenELAB (IT) a 103,95 EUR, store Feetech su AliExpress | scelta di Andrea del 19 dicembre, dalla camminata RL: con soli STS3215 le caviglie arrivano al 90% dello stallo e si scaldano |
 | A02 | Adattatore bus servo | Waveshare Bus Servo Adapter (A), USB | 1 | bus 1: gambe e vita | 10-15 EUR | Waveshare (sito o Amazon), OpenELAB | - |
 | A03 | Alimentatore da banco 12 V 10 A | uscita a morsetti, per lavorare senza batteria | 1 | banco prova | 20-30 EUR | Amazon, AliExpress | - |
 | A04 | Filamento PETG-CF (o PA-CF) | bobina 0,5 kg, 1,75 mm | 1 | staffe dei giunti | 20-30 EUR | Prusament, Bambu Lab, Sunlu, Amazon | abrasivo: serve l'ugello A05; il PA-CF va asciugato e stampato chiuso |
@@ -47,7 +47,7 @@ Rispetto alla BOM v0.5 (1.610-2.210 EUR) il totale è 1.651-2.317 EUR: entrano a
 | # | Pezzo | Specifica | Q.tà | Dove va | Prezzo | Dove comprarlo | Note |
 |---|---|---|---|---|---|---|---|
 | B01 | Feetech STS3215 12 V 30 kg.cm | versione 12 V (C018 o C047), non la 7,4 V | 6 | gamba dx: anca x3 e ginocchio (4), vita (1), 1 scorta | 120-180 EUR | OpenELAB (IT), RobotShop, store Feetech su AliExpress | - |
-| B01b | Feetech STS3250 12 V 50 kg.cm | versione C001; stesse misure dello STS3215, 19,5 g in più | 2 | caviglia dx (1) + 1 scorta | 208 EUR | OpenELAB (IT) a 103,95 EUR, store Feetech su AliExpress | proposta dalla camminata RL, da confermare con Andrea: con soli STS3215 le caviglie arrivano al 90% dello stallo e si scaldano |
+| B01b | Feetech STS3250 12 V 50 kg.cm | versione C001; stesse misure dello STS3215, 19,5 g in più | 2 | caviglia dx (1) + 1 scorta | 208 EUR | OpenELAB (IT) a 103,95 EUR, store Feetech su AliExpress | scelta di Andrea del 19 dicembre, dalla camminata RL: con soli STS3215 le caviglie arrivano al 90% dello stallo e si scaldano |
 | B02 | Adattatore bus servo | Waveshare Bus Servo Adapter (A), USB | 1 | bus 2: braccia e collo (nei primi test divide le gambe) | 10-15 EUR | Waveshare (sito o Amazon), OpenELAB | - |
 | B03 | Raspberry Pi 5 8 GB | rivenditore ufficiale | 1 | busto | 120-165 EUR | RS Components Italia, Farnell, Melopero, OpenELAB | - |
 | B04 | Dissipatore attivo Raspberry Pi 5 | Active Cooler ufficiale | 1 | busto | 5-15 EUR | RS Components Italia, Farnell, Melopero, OpenELAB | - |
@@ -233,9 +233,9 @@ Stampante FDM con ugello da 0,4 mm. Le staffe dei giunti in PETG-CF o PA-CF (uge
 
 ## Cose da decidere strada facendo
 
-- **Servo delle caviglie** (da `sim/risultati/camminata_rl.md`, costi rispetto a tutte STS3215):
+- ~~Servo delle caviglie~~: **deciso il 19 dicembre**, STS3250 solo sulle caviglie. Le opzioni considerate (da `sim/risultati/camminata_rl.md`, costi rispetto a tutte STS3215):
   - tutte STS3215: 0,56 m/s, caviglie al 90% dello stallo e calde sopra 0,5 m/s, 0 EUR in più;
-  - **STS3250 solo sulle caviglie (questa distinta)**: 0,57 m/s, caviglie al 53%, circa +260 EUR;
+  - **STS3250 solo sulle caviglie (scelta)**: 0,57 m/s, caviglie al 53%, circa +260 EUR;
   - STS3250 su anca beccheggio, ginocchio e caviglia: 0,49 m/s, nessun giunto saturo, circa +580 EUR;
   - tutte STS3250: 0,54 m/s, circa +890 EUR.
 - **Rollio di caviglia**: 2 servo in più (circa +110 g e +50 EUR), si decide dopo la prima camminata RL (`docs/FATTIBILITA.md` sezione 4b). Non è nella distinta.
