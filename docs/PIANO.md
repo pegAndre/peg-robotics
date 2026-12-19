@@ -73,8 +73,8 @@ Alternative considerate e scartate per la prima versione:
 
 | Tappa | Cosa | Stima |
 |---|---|---|
-| A | Gamba di prova al banco | 295-380 EUR |
-| B | Robot che cammina (seconda gamba, vita, busto, batteria, Raspberry Pi 5) | 685-940 EUR |
+| A | Gamba di prova al banco (servo economici STS3215) | 210-305 EUR |
+| B | Robot che cammina (seconda gamba, vita, busto, batteria, Raspberry Pi 5, STS3250 sulle caviglie) | 765-1.010 EUR |
 | C | Testa, collo, orecchie, coda | 240-350 EUR |
 | D | Braccia, pinze e braccio "leader" per insegnare le prese | 265-390 EUR |
 | E | AI HAT+ 2 (solo in Fase 4) | 130-150 EUR |

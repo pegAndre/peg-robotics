@@ -1,6 +1,6 @@
 # Piano acquisti e stampa 3D: prototipo scimmietta v3
 
-> Versione 1.1 (19 dicembre 2026; la 1.0 e' del 16 dicembre): STS3250 sulle caviglie, dalla camminata allenata con RL (scelta di Andrea del 19 dicembre 2026). Componenti e quantita' in `hardware/BOM.md`, motivazioni in `docs/FATTIBILITA.md`. Prezzi e disponibilita' **da ricontrollare al momento dell'ordine**. Regola: si compra una tappa alla volta, e si passa alla successiva solo quando la precedente ha superato la sua verifica.
+> Versione 1.1 (19 dicembre 2026; la 1.0 e' del 16 dicembre): STS3250 sulle caviglie, dalla camminata allenata con RL, comprati dalla tappa B: la gamba di prova usa solo STS3215 (scelte di Andrea del 19 dicembre 2026). Componenti e quantita' in `hardware/BOM.md`, motivazioni in `docs/FATTIBILITA.md`. Prezzi e disponibilita' **da ricontrollare al momento dell'ordine**. Regola: si compra una tappa alla volta, e si passa alla successiva solo quando la precedente ha superato la sua verifica.
 
 ## Dove comprare
 
@@ -24,12 +24,13 @@
 - Camminata allenata con RL, gratis su CPU: **fatta** (19 dicembre 2026, `sim/risultati/camminata_rl.md`). Fino a 0,57 m/s senza cadute.
 - Esito richiesto: coppie di picco sotto 1,8 N.m su tutti gli STS3215 delle gambe. **Superato con gli STS3250 sulle caviglie** (STS3215 sotto 1,7 N.m, caviglie al 53% dello stallo). Con soli STS3215 le caviglie arrivano a 2,6 N.m.
 
-### Tappa A: gamba di prova al banco (circa 295-380 EUR)
-- 5 STS3215 12 V (4 per una gamba + 1 scorta), 1 STS3250 12 V (caviglia), 1 adattatore bus servo, alimentatore da banco 12 V 10 A, 1 kg PETG + 0,5 kg TPU, viteria, inserti, cuscinetti.
+### Tappa A: gamba di prova al banco (circa 210-305 EUR)
+- 6 STS3215 12 V (5 per una gamba, caviglia compresa, + 1 scorta), 1 adattatore bus servo, alimentatore da banco 12 V 10 A, 1 kg PETG + 0,5 kg TPU, viteria, inserti, cuscinetti.
+- Servo economici di prova (scelta di Andrea): lo STS3250 della caviglia arriva con la tappa B, ha le stesse misure e si monta al posto dello STS3215, che poi passa alle braccia o fa da scorta. Per le prove al banco la caviglia con STS3215 basta: il limite si vede solo camminando veloce.
 - Verifica: la gamba stampata regge il carico statico (zavorra di circa 1,2 kg) in accovacciata per 60 secondi senza superare 60 gradi C sui servo; misura di ritardi e attriti dei servo per la simulazione.
 
-### Tappa B: il robot cammina (circa 685-940 EUR)
-- 6 STS3215 12 V (seconda gamba, vita, 1 scorta), 2 STS3250 12 V (seconda caviglia + 1 scorta), 1 adattatore, Raspberry Pi 5 8 GB + dissipatore + microSD, IMU BNO085 busto, ToF, contatti piedi, 4 celle P28A + BMS + caricatore, step-down 5 V, pulsante STOP, alluminio, resto del filamento, cavi, base di ricarica.
+### Tappa B: il robot cammina (circa 765-1.010 EUR)
+- 5 STS3215 12 V (seconda gamba senza caviglia, vita), 3 STS3250 12 V (le due caviglie + 1 scorta), 1 adattatore, Raspberry Pi 5 8 GB + dissipatore + microSD, IMU BNO085 busto, ToF, contatti piedi, 4 celle P28A + BMS + caricatore, step-down 5 V, pulsante STOP, alluminio, resto del filamento, cavi, base di ricarica.
 - Verifica: milestone M3 (cammina guidato 10 minuti, si rialza).
 
 ### Tappa C: testa, collo, orecchie, coda (circa 240-350 EUR)
