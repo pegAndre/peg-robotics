@@ -17,6 +17,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 OGGI = dt.date(2026, 12, 19)
+VERSIONE = "1.1"
 
 # Categorie, nell'ordine fisso della palette (slot 1-7, validati per daltonismo).
 CATEGORIE = {
@@ -73,17 +74,17 @@ TASKS = [
     Task("cad_testa", S0, "CAD: testa, visiera, collo, orecchie, coda", "PROG", 4, dopo=["cad_busto"]),
     Task("cad_braccia", S0, "CAD: braccia, pinze, braccio leader", "PROG", 3, dopo=["cad_testa"]),
     # ---- Fase 2 ----
-    Task("rl", S2, "Training RL della camminata (risorse gratuite)", "SIM", inizio=D(2026, 12, 19),
-         fine=D(2027, 1, 17), stato="in corso", esito="policy che cammina in MuJoCo"),
-    Task("gate0", S2, "Verifica coppie di picco in camminata", "SIM", 1, dopo=["rl"],
-         esito="picchi sotto 1,8 N.m: via libera alla tappa A"),
-    Task("sim_room", S2, "Stanza tipo, spinte, accovacciata e rialzata", "SIM", 3, dopo=["gate0"]),
+    Task("rl", S2, "Training RL della camminata (gratis su CPU)", "SIM", inizio=D(2026, 12, 19),
+         fine=D(2026, 12, 19), stato="fatto", esito="fino a 0,57 m/s in simulazione, sim/risultati/camminata_rl.md"),
+    Task("gate0", S2, "Verifica coppie di picco in camminata", "SIM", inizio=D(2026, 12, 19), fine=D(2026, 12, 19),
+         stato="fatto", esito="picchi sotto 1,8 N.m solo con STS3250 sulle caviglie (scelta da confermare)"),
+    Task("sim_room", S2, "Stanza tipo, accovacciata e rialzata da terra", "SIM", 3, dopo=["gate0"]),
     Task("M2", S2, "M2 · Video: cammina 2 minuti in simulazione", milestone=True, dopo=["sim_room"]),
     Task("sim_cad", S2, "Modello di simulazione con le masse del CAD", "SIM", 1, dopo=["cad_busto"]),
     # ---- Tappa A ----
     Task("printA", SA, "Stampa gamba sx e supporto banco (14-20 h)", "STA", 2, dopo=["cad_gamba"]),
     Task("ordA", SA, "Ordine tappa A e consegna", "ACQ", 3, dopo=["gate0"],
-         esito="6 STS3215, adattatore, alimentatore, filamenti"),
+         esito="dopo la scelta dei servo delle caviglie: 5 STS3215, 1 STS3250, adattatore, filamenti"),
     Task("bancoA", SA, "Banco prova gamba: carico, temperatura, ritardi", "MON", 3, dopo=["ordA", "printA"],
          esito="regge 1,2 kg in accovacciata per 60 s sotto 60 gradi C"),
     Task("sim_real", SA, "Simulazione con i servo misurati, nuovo training", "SIM", 2, dopo=["bancoA"]),
@@ -144,6 +145,7 @@ def calcola(tasks: list[Task]) -> dict[str, Task]:
                 t.inizio = t.fine = ultima
                 continue
             t.inizio = max(t.inizio or ultima, ultima + dt.timedelta(days=1))
+            t.inizio += dt.timedelta(days=-t.inizio.weekday() % 7)  # si parte di lunedi'
         if t.fine is None:
             t.fine = t.inizio + dt.timedelta(days=round(t.settimane * 7) - 1)
     return per_id
@@ -239,7 +241,7 @@ def svg(tasks: list[Task], per_id: dict[str, Task]) -> str:
         opac = "0.45" if t.stato == "fatto" else "1"
         out.append(f'<rect x="{x0:.1f}" y="{y + 5}" width="{max(x1 - x0, 6):.1f}" height="13" rx="4" '
                    f'fill="{col}" fill-opacity="{opac}"/>')
-        testo = f"{data_breve(t.inizio)} – {data_breve(t.fine)}"
+        testo = data_breve(t.inizio) if t.inizio == t.fine else f"{data_breve(t.inizio)} – {data_breve(t.fine)}"
         out.append(f'<text x="{max(x1, x0 + 6) + 6:.1f}" y="{y + 16}" font-size="11" '
                    f'fill="#666666">{testo}</text>')
 
@@ -260,7 +262,7 @@ def markdown(tasks: list[Task], per_id: dict[str, Task]) -> str:
     r = [
         "# Gantt del progetto: scimmietta v3",
         "",
-        f"> Versione 1.0 ({data_breve(OGGI, True)}). Generato da `tools/gantt.py`: per cambiare una durata o una",
+        f"> Versione {VERSIONE} ({data_breve(OGGI, True)}). Generato da `tools/gantt.py`: per cambiare una durata o una",
         "> dipendenza si modifica lo script e lo si rilancia (`python3 tools/gantt.py`). Fasi e milestone",
         "> da `docs/PIANO.md`, tappe di acquisto da `hardware/ACQUISTI.md`, pezzi in `hardware/DISTINTA_PEZZI.md`.",
         "",
@@ -276,8 +278,12 @@ def markdown(tasks: list[Task], per_id: dict[str, Task]) -> str:
         " Unica eccezione voluta: la tappa C (testa) parte dopo il banco prova della gamba, in parallelo"
         " alla tappa B, perché testa e software restano utili anche se le gambe cambiassero (piano B a ruote).",
         "- La Fase 5 (voce) è messa durante il training delle prese, che gira da solo in cloud.",
-        "- Il training (camminata e prese) usa solo risorse gratuite (CPU, Google Colab, Kaggle): le quote"
-        " settimanali limitate possono allungare le fasi di simulazione.",
+        "- La camminata è già allenata (19 dicembre, gratis su CPU, fino a 0,57 m/s in simulazione). La verifica"
+        " della tappa 0 passa solo con i servo STS3250 sulle caviglie: **la tappa A si ordina appena Andrea"
+        " conferma la scelta dei servo** (`sim/risultati/camminata_rl.md`). Da qui in poi il percorso critico è"
+        " il CAD della gamba, poi la stampa e il banco prova.",
+        "- Anche il training delle prese usa solo risorse gratuite (CPU, Google Colab, Kaggle): le quote"
+        " settimanali limitate possono allungarlo.",
         "",
         "## Milestone",
         "",
@@ -305,9 +311,11 @@ def markdown(tasks: list[Task], per_id: dict[str, Task]) -> str:
         "",
         "| Rischio | Effetto sul piano | Cosa si fa |",
         "|---|---|---|",
-        "| La camminata RL non converge con le risorse gratuite | la tappa A slitta | simulazione ridotta"
-        " (meno ambienti in parallelo), partire da `microduck_rl` / Open Duck; se serve, chiedere ad Andrea"
-        " se usare qualche ora di GPU a pagamento |",
+        "| Al banco anca e ginocchio risultano troppo lenti con il carico vero | tappa B più cara, consegna"
+        " più lunga | 6 STS3250 su anca beccheggio, ginocchio e caviglia (circa +320 EUR,"
+        " `sim/risultati/camminata_rl.md`) |",
+        "| Il training delle prese non basta con le risorse gratuite | M4b slitta | meno dimostrazioni per"
+        " compito, modelli più piccoli; se serve, chiedere ad Andrea se usare qualche ora di GPU a pagamento |",
         "| Il banco prova della gamba non passa (servo troppo caldi) | tappa B ferma | servo Feetech più"
         " forti su anca e caviglia (vedi `docs/FATTIBILITA.md` sezione 7) |",
         "| Consegne lente (AliExpress 2-4 settimane) | tappe di acquisto più lunghe | ordinare servo e"
