@@ -10,7 +10,7 @@
 2. **Un giunto in vita** (busto che si piega in avanti, 1 servo in piu'): senza, le gambe corte e la testa grande della foto 20 impediscono di arrivare a terra. In accovacciata stabile la punta delle dita resta a circa 4,5 cm dal suolo. Con la vita piegata di 60 gradi arriva a **1 cm**. In quella posa la gravita' chiede alla vita 1,36 N.m (sopra la nominale del servo): si aggiunge una **molla torsionale di compensazione** (circa 1,25 N.m/rad, scarica a busto dritto) che la riduce a quasi zero.
 3. **Computer nel busto e servo grande anche per il rollio del collo**: la testa della foto 20 e' grande (13,5 x 16,3 cm), quindi va tenuta leggera e il collo deve reggerla anche quando il corpo si inclina.
 4. **Pinze con servo STS3215** (un micro servo non stringe abbastanza).
-5. **STS3250 sulle caviglie** (proposta, da confermare): nella camminata allenata con RL le caviglie con STS3215 lavorano al 90% della coppia di stallo; con lo STS3250, stesse misure e 19,5 g in piu', scendono al 53%.
+5. **STS3250 sulle caviglie** (scelti da Andrea il 19 dicembre 2026): nella camminata allenata con RL le caviglie con STS3215 lavorano al 90% della coppia di stallo; con lo STS3250, stesse misure e 19,5 g in piu', scendono al 53%.
 
 Budget: **circa 1.610-2.210 EUR** con gli STS3250 sulle caviglie (1.340-1.955 EUR con soli STS3215).
 

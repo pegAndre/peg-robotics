@@ -22,7 +22,7 @@ Costi in piu' rispetto alla BOM v0.4, con 1 STS3250 di scorta: STS3250 a 103,95 
 - **Anca imbardata e rollio** restano sotto il 52% dello stallo in tutte le configurazioni: STS3215 va bene.
 - **Con il criterio della tappa 0** (picchi sotto 1,8 N.m, il 60% dello stallo di uno STS3215): con STS3250 sulle caviglie tutti gli STS3215 delle gambe restano sotto 1,7 N.m, e le caviglie restano al 53% del loro stallo.
 
-## Proposta
+## Scelta (Andrea, 19 dicembre 2026)
 
 **STS3250 sulle due caviglie, STS3215 sul resto delle gambe** (circa +260 EUR con una caviglia di scorta, +39 g). Se al banco della tappa A anca e ginocchio risultano troppo lenti con il carico vero, si passa alla configurazione con 6 STS3250 (altri +320 EUR).
 

@@ -1,6 +1,6 @@
 # BOM: scimmietta bipede v3 (faccia a visiera)
 
-> Versione 0.5 (19 dicembre 2026). Allineata alle proporzioni della foto 20 approvata da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`, robot alto 46 cm) e allo studio di fattibilita' v2.1 (`docs/FATTIBILITA.md`), che aggiunge il giunto in vita, il rollio del collo con servo grande e, dalla camminata allenata con RL, **STS3250 sulle caviglie** (proposta da confermare con Andrea; confronto in `sim/risultati/camminata_rl.md`). **Prezzi indicativi** IVA inclusa, da verificare al momento dell'ordine: nel 2026 Raspberry Pi e Jetson sono rincarati per la crisi delle memorie. Fornitori e link in `hardware/ACQUISTI.md`.
+> Versione 0.5 (19 dicembre 2026). Allineata alle proporzioni della foto 20 approvata da Andrea (`docs/concept/20-foto-ia-visiera-cammina.png`, robot alto 46 cm) e allo studio di fattibilita' v2.1 (`docs/FATTIBILITA.md`), che aggiunge il giunto in vita, il rollio del collo con servo grande e, dalla camminata allenata con RL, **STS3250 sulle caviglie** (scelta di Andrea del 19 dicembre 2026; confronto in `sim/risultati/camminata_rl.md`). **Prezzi indicativi** IVA inclusa, da verificare al momento dell'ordine: nel 2026 Raspberry Pi e Jetson sono rincarati per la crisi delle memorie. Fornitori e link in `hardware/ACQUISTI.md`.
 
 ## Riepilogo servo
 

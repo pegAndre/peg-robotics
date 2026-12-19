@@ -1,6 +1,6 @@
 # Piano acquisti e stampa 3D: prototipo scimmietta v3
 
-> Versione 1.1 (19 dicembre 2026; la 1.0 e' del 16 dicembre): STS3250 sulle caviglie, dalla camminata allenata con RL (proposta da confermare con Andrea). Componenti e quantita' in `hardware/BOM.md`, motivazioni in `docs/FATTIBILITA.md`. Prezzi e disponibilita' **da ricontrollare al momento dell'ordine**. Regola: si compra una tappa alla volta, e si passa alla successiva solo quando la precedente ha superato la sua verifica.
+> Versione 1.1 (19 dicembre 2026; la 1.0 e' del 16 dicembre): STS3250 sulle caviglie, dalla camminata allenata con RL (scelta di Andrea del 19 dicembre 2026). Componenti e quantita' in `hardware/BOM.md`, motivazioni in `docs/FATTIBILITA.md`. Prezzi e disponibilita' **da ricontrollare al momento dell'ordine**. Regola: si compra una tappa alla volta, e si passa alla successiva solo quando la precedente ha superato la sua verifica.
 
 ## Dove comprare
 
