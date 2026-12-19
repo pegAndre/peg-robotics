@@ -110,7 +110,7 @@
 <text x="40" y="708" font-size="12.5" font-weight="400" fill="#191919">Software di bordo: bus servo 50 Hz, IMU, sicurezza</text>
 <rect x="707.2" y="697" width="100.8" height="13" rx="4" fill="#ee7fac" fill-opacity="1"/>
 <text x="814.0" y="708" font-size="11" fill="#666666">22 feb – 21 mar</text>
-<text x="40" y="731" font-size="12.5" font-weight="400" fill="#191919">Montaggio meccanico ed elettrico</text>
+<text x="40" y="731" font-size="12.5" font-weight="400" fill="#191919">Montaggio meccanico ed elettrico, STS3250 sulle caviglie</text>
 <rect x="782.8" y="720" width="50.4" height="13" rx="4" fill="#ee7fac" fill-opacity="1"/>
 <text x="839.2" y="731" font-size="11" fill="#666666">15 mar – 28 mar</text>
 <text x="40" y="754" font-size="12.5" font-weight="400" fill="#191919">Camminata reale: prove appeso, sim-to-real, guida a distanza</text>

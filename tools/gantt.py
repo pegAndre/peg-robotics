@@ -17,7 +17,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 OGGI = dt.date(2026, 12, 19)
-VERSIONE = "1.2"
+VERSIONE = "1.3"
 
 # Categorie, nell'ordine fisso della palette (slot 1-7, validati per daltonismo).
 CATEGORIE = {
@@ -84,18 +84,19 @@ TASKS = [
     # ---- Tappa A ----
     Task("printA", SA, "Stampa gamba sx e supporto banco (14-20 h)", "STA", 2, dopo=["cad_gamba"]),
     Task("ordA", SA, "Ordine tappa A e consegna", "ACQ", 3, dopo=["gate0"],
-         esito="5 STS3215, 1 STS3250, adattatore, alimentatore, filamenti"),
+         esito="motori economici di prova: 6 STS3215, adattatore, alimentatore, filamenti"),
     Task("bancoA", SA, "Banco prova gamba: carico, temperatura, ritardi", "MON", 3, dopo=["ordA", "printA"],
-         esito="regge 1,2 kg in accovacciata per 60 s sotto 60 gradi C"),
+         esito="regge 1,2 kg in accovacciata per 60 s sotto 60 gradi C; temperatura della caviglia"),
     Task("sim_real", SA, "Simulazione con i servo misurati, nuovo training", "SIM", 2, dopo=["bancoA"]),
     # ---- Tappa B + Fase 3 ----
     Task("ordB", SB, "Ordine tappa B e consegna", "ACQ", 3, dopo=["bancoA"],
-         esito="seconda gamba, Raspberry Pi 5, batteria, sensori"),
+         esito="seconda gamba, 3 STS3250 per le caviglie, Raspberry Pi 5, batteria, sensori"),
     Task("printB", SB, "Stampa gamba dx, bacino, busto, gusci, ricambi (36-51 h)", "STA", 3,
          dopo=["bancoA", "cad_busto"]),
     Task("sw_base", SB, "Software di bordo: bus servo 50 Hz, IMU, sicurezza", "MON", 4, dopo=["bancoA"],
          esito="arresto d'emergenza, limiti di temperatura e batteria"),
-    Task("montB", SB, "Montaggio meccanico ed elettrico", "MON", 2, dopo=["ordB", "printB"]),
+    Task("montB", SB, "Montaggio meccanico ed elettrico, STS3250 sulle caviglie", "MON", 2, dopo=["ordB", "printB"],
+         esito="lo STS3215 della caviglia di prova diventa una scorta"),
     Task("walk", SB, "Camminata reale: prove appeso, sim-to-real, guida a distanza", "MON", 5,
          dopo=["montB", "sim_real", "sw_base"]),
     Task("M3", SB, "M3 · Cammina guidato 10 minuti e si rialza", milestone=True, dopo=["walk"]),
@@ -278,9 +279,10 @@ def markdown(tasks: list[Task], per_id: dict[str, Task]) -> str:
         " Unica eccezione voluta: la tappa C (testa) parte dopo il banco prova della gamba, in parallelo"
         " alla tappa B, perché testa e software restano utili anche se le gambe cambiassero (piano B a ruote).",
         "- La Fase 5 (voce) è messa durante il training delle prese, che gira da solo in cloud.",
-        "- La camminata è già allenata (19 dicembre, gratis su CPU, fino a 0,57 m/s in simulazione). La verifica"
-        " della tappa 0 passa con i servo STS3250 sulle caviglie, scelti da Andrea il 19 dicembre: **la tappa A"
-        " si può ordinare subito** (`sim/risultati/camminata_rl.md`). Da qui in poi il percorso critico è"
+        "- La camminata è già allenata (19 dicembre, gratis su CPU, fino a 0,57 m/s in simulazione). Le caviglie"
+        " vogliono gli STS3250 (`sim/risultati/camminata_rl.md`), ma per scelta di Andrea **la gamba di prova"
+        " monta motori economici (STS3215) e si può ordinare subito**: gli STS3250 arrivano con la tappa B e si"
+        " montano nello stesso posto, perché hanno le stesse misure. Da qui in poi il percorso critico è"
         " il CAD della gamba, poi la stampa e il banco prova.",
         "- Anche il training delle prese usa solo risorse gratuite (CPU, Google Colab, Kaggle): le quote"
         " settimanali limitate possono allungarlo.",

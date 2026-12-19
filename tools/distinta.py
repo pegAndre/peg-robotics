@@ -5,7 +5,7 @@ Scrive hardware/DISTINTA_PEZZI.md e hardware/distinta_pezzi.csv (apribile con
 Excel o Google Sheets). I totali si calcolano qui: per cambiare un pezzo si
 modificano le liste ACQUISTI e STAMPE e si rilancia lo script.
 
-Fonti: hardware/BOM.md v0.5, hardware/ACQUISTI.md v1.1, docs/FATTIBILITA.md v2.1,
+Fonti: hardware/BOM.md v0.5, hardware/ACQUISTI.md v1.2, docs/FATTIBILITA.md v2.1,
 sim/risultati/camminata_rl.md.
 Prezzi indicativi IVA inclusa, da ricontrollare al momento dell'ordine.
 Le parti stampate sono provvisorie: l'elenco definitivo esce dal CAD Fusion.
@@ -87,8 +87,9 @@ BUS_SPEC = "Waveshare Bus Servo Adapter (A), USB"
 
 ACQUISTI = [
     # ---------------- Tappa A ----------------
-    Acquisto("A01", "A", STS, STS_SPEC, 5, "gamba sx: anca x3 e ginocchio (4) + 1 scorta", (100, 150), F_SERVO),
-    Acquisto("A01b", "A", STS50, STS50_SPEC, 1, "caviglia sx", (104, 104), F_STS50, note=STS50_NOTE),
+    Acquisto("A01", "A", STS, STS_SPEC, 6, "gamba sx, caviglia compresa (5) + 1 scorta", (120, 180), F_SERVO,
+             note="motori economici di prova: lo STS3215 della caviglia lascia il posto allo STS3250 nella"
+                  " tappa B e diventa una scorta"),
     Acquisto("A02", "A", BUS, BUS_SPEC, 1, "bus 1: gambe e vita", (10, 15), F_WAVE),
     Acquisto("A03", "A", "Alimentatore da banco 12 V 10 A", "uscita a morsetti, per lavorare senza batteria", 1,
              "banco prova", (20, 30), F_AMZ),
@@ -112,9 +113,10 @@ ACQUISTI = [
     Acquisto("A13", "A", "Cavi servo di ricambio", "3 pin, 10-20 cm", 10, "collegamenti tra servo",
              (5, 10), F_SERVO),
     # ---------------- Tappa B ----------------
-    Acquisto("B01", "B", STS, STS_SPEC, 6, "gamba dx: anca x3 e ginocchio (4), vita (1), 1 scorta",
-             (120, 180), F_SERVO),
-    Acquisto("B01b", "B", STS50, STS50_SPEC, 2, "caviglia dx (1) + 1 scorta", (208, 208), F_STS50, note=STS50_NOTE),
+    Acquisto("B01", "B", STS, STS_SPEC, 5, "gamba dx senza caviglia (4), vita (1)", (100, 150), F_SERVO,
+             note="la scorta è lo STS3215 tolto dalla caviglia della gamba di prova"),
+    Acquisto("B01b", "B", STS50, STS50_SPEC, 3, "caviglie sx e dx (2) + 1 scorta", (312, 312), F_STS50,
+             note=STS50_NOTE),
     Acquisto("B02", "B", BUS, BUS_SPEC, 1, "bus 2: braccia e collo (nei primi test divide le gambe)",
              (10, 15), F_WAVE),
     Acquisto("B03", "B", "Raspberry Pi 5 8 GB", "rivenditore ufficiale", 1, "busto", (120, 165), F_PI),
@@ -314,9 +316,9 @@ def markdown() -> str:
     r = [
         "# Distinta pezzi punto per punto: scimmietta v3",
         "",
-        "> Versione 1.2 (19 dicembre 2026, con gli STS3250 sulle caviglie scelti da Andrea). Generata da `tools/distinta.py` (stessi dati in"
+        "> Versione 1.3 (19 dicembre 2026: gamba di prova con motori economici, STS3250 sulle caviglie dalla tappa B). Generata da `tools/distinta.py` (stessi dati in"
         " `hardware/distinta_pezzi.csv`, da aprire con Excel o Google Sheets). Parte da `hardware/BOM.md` v0.5,"
-        " `hardware/ACQUISTI.md` v1.1, `docs/FATTIBILITA.md` v2.1 e `sim/risultati/camminata_rl.md`. **Prezzi indicativi** IVA inclusa, da"
+        " `hardware/ACQUISTI.md` v1.2, `docs/FATTIBILITA.md` v2.1 e `sim/risultati/camminata_rl.md`. **Prezzi indicativi** IVA inclusa, da"
         " ricontrollare al momento dell'ordine. **Le parti da stampare sono provvisorie**: l'elenco definitivo,"
         " con grammi e tempi esatti dello slicer, esce dal CAD Fusion. Date di ordini e stampe in `docs/GANTT.md`.",
         "",
@@ -325,8 +327,10 @@ def markdown() -> str:
         f"- **Da acquistare: {len(ACQUISTI)} voci, {n_pezzi_comprati} pezzi, {eur(*tot)}** in 5 tappe.",
         f"- **Da stampare in 3D: {len(STAMPE)} parti diverse, {n_pezzi_stampati} pezzi, circa"
         f" {ore(*ore_tot)} di stampa.**",
-        "- **Caviglie con servo STS3250** (2 + 1 scorta, 104 EUR l'uno): scelta di Andrea del 19 dicembre, dopo"
-        " la camminata allenata con RL. Con soli STS3215 la verifica della tappa 0 non passa. Le alternative"
+        "- **Prima motori economici, poi quelli performanti** (scelta di Andrea del 19 dicembre): la gamba di prova"
+        " della tappa A monta solo STS3215, caviglia compresa. I 3 STS3250 delle caviglie (2 + 1 scorta, 104 EUR"
+        " l'uno) arrivano con la tappa B e si montano al posto degli STS3215: hanno le stesse misure, quindi non"
+        " si ristampa niente. Con soli STS3215 la camminata in simulazione scalda le caviglie: le alternative"
         " considerate sono in fondo.",
         "- Già disponibili: stampante 3D, saldatore, PC. La camminata è stata allenata gratis su CPU e anche le"
         " prese useranno solo risorse gratuite: 0 EUR invece dei 30-100 EUR della BOM v0.4.",
@@ -335,7 +339,7 @@ def markdown() -> str:
         "|---|---|---|---|",
     ]
     quando = {
-        "A": "subito: la camminata in simulazione è pronta e i servo delle caviglie sono scelti",
+        "A": "subito: la camminata in simulazione è pronta",
         "B": "la gamba di prova ha superato il banco",
         "C": "la gamba ha superato il banco e il CAD della testa è pronto",
         "D": "il robot cammina guidato (milestone M3)",
@@ -409,7 +413,8 @@ def markdown() -> str:
         "",
         "## Cose da decidere strada facendo",
         "",
-        "- ~~Servo delle caviglie~~: **deciso il 19 dicembre**, STS3250 solo sulle caviglie. Le opzioni"
+        "- ~~Servo delle caviglie~~: **deciso il 19 dicembre**, STS3250 solo sulle caviglie, dalla tappa B. Le"
+        " opzioni"
         " considerate (da `sim/risultati/camminata_rl.md`, costi rispetto a tutte STS3215):",
         "  - tutte STS3215: 0,56 m/s, caviglie al 90% dello stallo e calde sopra 0,5 m/s, 0 EUR in più;",
         "  - **STS3250 solo sulle caviglie (scelta)**: 0,57 m/s, caviglie al 53%, circa +260 EUR;",

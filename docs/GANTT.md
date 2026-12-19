@@ -1,6 +1,6 @@
 # Gantt del progetto: scimmietta v3
 
-> Versione 1.2 (19 dic 2026). Generato da `tools/gantt.py`: per cambiare una durata o una
+> Versione 1.3 (19 dic 2026). Generato da `tools/gantt.py`: per cambiare una durata o una
 > dipendenza si modifica lo script e lo si rilancia (`python3 tools/gantt.py`). Fasi e milestone
 > da `docs/PIANO.md`, tappe di acquisto da `hardware/ACQUISTI.md`, pezzi in `hardware/DISTINTA_PEZZI.md`.
 
@@ -12,7 +12,7 @@
 - Ipotesi: una persona a tempo parziale; le settimane partono di lunedì. Le attività in parallelo sono quasi sempre un lavoro attivo più un'attesa (consegne, stampe, training).
 - Regola degli acquisti: si ordina una tappa solo quando la precedente ha superato la sua verifica. Unica eccezione voluta: la tappa C (testa) parte dopo il banco prova della gamba, in parallelo alla tappa B, perché testa e software restano utili anche se le gambe cambiassero (piano B a ruote).
 - La Fase 5 (voce) è messa durante il training delle prese, che gira da solo in cloud.
-- La camminata è già allenata (19 dicembre, gratis su CPU, fino a 0,57 m/s in simulazione). La verifica della tappa 0 passa con i servo STS3250 sulle caviglie, scelti da Andrea il 19 dicembre: **la tappa A si può ordinare subito** (`sim/risultati/camminata_rl.md`). Da qui in poi il percorso critico è il CAD della gamba, poi la stampa e il banco prova.
+- La camminata è già allenata (19 dicembre, gratis su CPU, fino a 0,57 m/s in simulazione). Le caviglie vogliono gli STS3250 (`sim/risultati/camminata_rl.md`), ma per scelta di Andrea **la gamba di prova monta motori economici (STS3215) e si può ordinare subito**: gli STS3250 arrivano con la tappa B e si montano nello stesso posto, perché hanno le stesse misure. Da qui in poi il percorso critico è il CAD della gamba, poi la stampa e il banco prova.
 - Anche il training delle prese usa solo risorse gratuite (CPU, Google Colab, Kaggle): le quote settimanali limitate possono allungarlo.
 
 ## Milestone
@@ -57,19 +57,19 @@
 | Attività | Tipo | Inizio | Fine | Durata | Dopo | Esito / verifica | Stato |
 |---|---|---|---|---|---|---|---|
 | Stampa gamba sx e supporto banco (14-20 h) | Stampa 3D | 18 gen 2027 | 31 gen 2027 | 2 sett. | CAD Fusion: gamba e bacino | - | - |
-| Ordine tappa A e consegna | Acquisti: ordine e consegna | 21 dic 2026 | 10 gen 2027 | 3 sett. | Verifica coppie di picco in camminata | 5 STS3215, 1 STS3250, adattatore, alimentatore, filamenti | - |
-| Banco prova gamba: carico, temperatura, ritardi | Montaggio, banco prova e firmware | 1 feb 2027 | 21 feb 2027 | 3 sett. | Ordine tappa A e consegna; Stampa gamba sx e supporto banco (14-20 h) | regge 1,2 kg in accovacciata per 60 s sotto 60 gradi C | - |
+| Ordine tappa A e consegna | Acquisti: ordine e consegna | 21 dic 2026 | 10 gen 2027 | 3 sett. | Verifica coppie di picco in camminata | motori economici di prova: 6 STS3215, adattatore, alimentatore, filamenti | - |
+| Banco prova gamba: carico, temperatura, ritardi | Montaggio, banco prova e firmware | 1 feb 2027 | 21 feb 2027 | 3 sett. | Ordine tappa A e consegna; Stampa gamba sx e supporto banco (14-20 h) | regge 1,2 kg in accovacciata per 60 s sotto 60 gradi C; temperatura della caviglia | - |
 | Simulazione con i servo misurati, nuovo training | Simulazione | 22 feb 2027 | 7 mar 2027 | 2 sett. | Banco prova gamba: carico, temperatura, ritardi | - | - |
 
 ### Tappa B + Fase 3 · Robot che cammina
 
 | Attività | Tipo | Inizio | Fine | Durata | Dopo | Esito / verifica | Stato |
 |---|---|---|---|---|---|---|---|
-| Ordine tappa B e consegna | Acquisti: ordine e consegna | 22 feb 2027 | 14 mar 2027 | 3 sett. | Banco prova gamba: carico, temperatura, ritardi | seconda gamba, Raspberry Pi 5, batteria, sensori | - |
+| Ordine tappa B e consegna | Acquisti: ordine e consegna | 22 feb 2027 | 14 mar 2027 | 3 sett. | Banco prova gamba: carico, temperatura, ritardi | seconda gamba, 3 STS3250 per le caviglie, Raspberry Pi 5, batteria, sensori | - |
 | Stampa gamba dx, bacino, busto, gusci, ricambi (36-51 h) | Stampa 3D | 22 feb 2027 | 14 mar 2027 | 3 sett. | Banco prova gamba: carico, temperatura, ritardi; CAD: busto, vita con molla, gusci | - | - |
 | Software di bordo: bus servo 50 Hz, IMU, sicurezza | Montaggio, banco prova e firmware | 22 feb 2027 | 21 mar 2027 | 4 sett. | Banco prova gamba: carico, temperatura, ritardi | arresto d'emergenza, limiti di temperatura e batteria | - |
-| Montaggio meccanico ed elettrico | Montaggio, banco prova e firmware | 15 mar 2027 | 28 mar 2027 | 2 sett. | Ordine tappa B e consegna; Stampa gamba dx, bacino, busto, gusci, ricambi (36-51 h) | - | - |
-| Camminata reale: prove appeso, sim-to-real, guida a distanza | Montaggio, banco prova e firmware | 29 mar 2027 | 2 mag 2027 | 5 sett. | Montaggio meccanico ed elettrico; Simulazione con i servo misurati, nuovo training; Software di bordo: bus servo 50 Hz, IMU, sicurezza | - | - |
+| Montaggio meccanico ed elettrico, STS3250 sulle caviglie | Montaggio, banco prova e firmware | 15 mar 2027 | 28 mar 2027 | 2 sett. | Ordine tappa B e consegna; Stampa gamba dx, bacino, busto, gusci, ricambi (36-51 h) | lo STS3215 della caviglia di prova diventa una scorta | - |
+| Camminata reale: prove appeso, sim-to-real, guida a distanza | Montaggio, banco prova e firmware | 29 mar 2027 | 2 mag 2027 | 5 sett. | Montaggio meccanico ed elettrico, STS3250 sulle caviglie; Simulazione con i servo misurati, nuovo training; Software di bordo: bus servo 50 Hz, IMU, sicurezza | - | - |
 
 ### Tappa C · Testa, collo, orecchie, coda
 
@@ -77,7 +77,7 @@
 |---|---|---|---|---|---|---|---|
 | Ordine tappa C e consegna | Acquisti: ordine e consegna | 15 mar 2027 | 4 apr 2027 | 3 sett. | CAD: testa, visiera, collo, orecchie, coda; Banco prova gamba: carico, temperatura, ritardi | servo collo e orecchie, camera, display, audio | - |
 | Stampa testa, visiera, collo, orecchie, coda (16-24 h) | Stampa 3D | 15 mar 2027 | 28 mar 2027 | 2 sett. | Stampa gamba dx, bacino, busto, gusci, ricambi (36-51 h); CAD: testa, visiera, collo, orecchie, coda | - | - |
-| Montaggio testa e collo, espressioni, segue un volto | Montaggio, banco prova e firmware | 5 apr 2027 | 18 apr 2027 | 2 sett. | Ordine tappa C e consegna; Stampa testa, visiera, collo, orecchie, coda (16-24 h); Montaggio meccanico ed elettrico | 6 espressioni sulla visiera, voce di prova | - |
+| Montaggio testa e collo, espressioni, segue un volto | Montaggio, banco prova e firmware | 5 apr 2027 | 18 apr 2027 | 2 sett. | Ordine tappa C e consegna; Stampa testa, visiera, collo, orecchie, coda (16-24 h); Montaggio meccanico ed elettrico, STS3250 sulle caviglie | 6 espressioni sulla visiera, voce di prova | - |
 
 ### Fase 4 · Percezione
 
